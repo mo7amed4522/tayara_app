@@ -135,4 +135,14 @@ class BxApiEndpoints {
   /// get my booking url endpoint
   /// [GET] endpoint for fetching my booking details results.
   static String get myBookingsUrl => '/api/${BxAppData.appVersion}/booking';
+
+  /// get my booking url endpoint
+  /// [GET] endpoint for fetching my booking details results.
+  static String get createCustomTripUrl =>
+      '/api/${BxAppData.appVersion}/custom-trip/templates';
+
+  /// get cutom trip model data url endpoint
+  /// [GET] endpoint for fetching cutom trip model data results.
+  static String get getCustomTripModelUrl =>
+      '/api/${BxAppData.appVersion}/catalog/public/custom-trip/template';
 }
