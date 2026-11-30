@@ -14,6 +14,7 @@ import 'package:tayara/core/network/bx_dio_client.dart';
 import 'package:tayara/core/network/interceptors/bx_network_exception.dart';
 import 'package:tayara/domain/model/request/bx_active_top_banner_ads_request.dart';
 import 'package:tayara/domain/model/request/bx_agent_profile_details_request.dart';
+import 'package:tayara/domain/model/request/bx_create_custom_trip_request.dart';
 import 'package:tayara/domain/model/request/bx_custom_search_request.dart';
 import 'package:tayara/domain/model/request/bx_get_destinations_request.dart';
 import 'package:tayara/domain/model/request/bx_get_explore_topic_request.dart';
@@ -28,6 +29,7 @@ import 'package:tayara/domain/model/request/bx_login_user_request.dart';
 import 'package:tayara/domain/model/request/bx_upsert_push_token_request.dart';
 import 'package:tayara/domain/model/response/bx_active_top_banner_ads_response.dart';
 import 'package:tayara/domain/model/response/bx_agent_profile_details_response.dart';
+import 'package:tayara/domain/model/response/bx_create_custom_trip_response.dart';
 import 'package:tayara/domain/model/response/bx_custom_search_response.dart';
 import 'package:tayara/domain/model/response/bx_get_destinations_response.dart';
 import 'package:tayara/domain/model/response/bx_get_explore_topic_response.dart';
@@ -43,6 +45,8 @@ import 'package:tayara/domain/model/response/bx_login_user_response.dart';
 import 'package:tayara/domain/model/response/bx_delete_user_data_response.dart';
 import 'package:tayara/domain/model/response/bx_update_user_data_response.dart';
 import 'package:tayara/domain/model/response/bx_upsert_push_token_response.dart';
+import 'package:tayara/domain/model/request/bx_get_custom_trip_model_request.dart';
+import 'package:tayara/domain/model/response/bx_get_custom_trip_model_response.dart';
 
 /// Defines the contract for remote API calls related to the core system
 /// functionalities: authentication, services, reservations, doctors,
@@ -166,6 +170,20 @@ abstract class BxSystemRemoteDataSource {
   /// Returns a [BxGetMyBookingListResponse] indicating success or failure.
   Future<BxGetMyBookingListResponse> fetchMyBookingList(
     BxGetMyBookingListRequest request,
+  );
+
+  /// Creates a custom trip template with the provided request.
+  ///
+  /// Returns a [BxCreateCustomTripResponse] indicating success or failure.
+  Future<BxCreateCustomTripResponse> createCustomTrip(
+    BxCreateCustomTripRequest request,
+  );
+
+  /// Fetches the custom trip model with the provided request.
+  ///
+  /// Returns a [BxGetCustomTripModelResponse] indicating success or failure.
+  Future<BxGetCustomTripModelResponse> fetchCustomTripModel(
+    BxGetCustomTripModelRequest request,
   );
 }
 
@@ -1061,6 +1079,121 @@ class BxSystemRemoteDataSourceImpl implements BxSystemRemoteDataSource {
         code: 2,
         data: null,
         msg: 'Unknown error occurred while fetching booking list.',
+      );
+    }
+  }
+
+  @override
+  Future<BxCreateCustomTripResponse> createCustomTrip(
+    BxCreateCustomTripRequest request,
+  ) async {
+    try {
+      final options = Options(
+        headers: {
+          'Content-Type': 'application/json',
+          'X-token': BxAppData.currentUser?.data?.token,
+        },
+      );
+      final response = await _dioClient.post(
+        BxApiEndpoints.createCustomTripUrl,
+        options: options,
+        data: request.toJson(),
+      );
+
+      if (response is Map<String, dynamic> && response['code'] == 0) {
+        return BxCreateCustomTripResponse.fromJson(response);
+      }
+
+      if (response is String) {
+        try {
+          final decoded = jsonDecode(response);
+          if (decoded is Map<String, dynamic>) {
+            return BxCreateCustomTripResponse.fromJson(decoded);
+          }
+        } catch (_) {}
+      }
+
+      final int code = (response is Map<String, dynamic>)
+          ? (response['code'] as int?) ?? 1
+          : 1;
+      final String? msg =
+          (response is Map<String, dynamic> && response['msg'] != null)
+          ? response['msg'] as String?
+          : null;
+      return BxCreateCustomTripResponse(
+        code: code,
+        data: null,
+        msg: msg ?? 'Unknown error occurred while creating custom trip.',
+      );
+    } on BxNetworkException catch (e) {
+      return BxCreateCustomTripResponse(
+        code: e.statusCode,
+        data: null,
+        msg: e.message,
+      );
+    } catch (e) {
+      return BxCreateCustomTripResponse(
+        code: 2,
+        data: null,
+        msg: 'Unknown error occurred while creating custom trip.',
+      );
+    }
+  }
+
+  @override
+  Future<BxGetCustomTripModelResponse> fetchCustomTripModel(
+    BxGetCustomTripModelRequest request,
+  ) async {
+    try {
+      final options = Options(headers: {'Content-Type': 'application/json'});
+      final queryParameter = {
+        'destinationCountryId': request.destinationCountryId,
+      };
+
+      final response = await _dioClient.get(
+        BxApiEndpoints.getCustomTripModelUrl,
+        options: options,
+        queryParameters: queryParameter,
+      );
+
+      if (response is Map<String, dynamic> && response['code'] == 0) {
+        return BxGetCustomTripModelResponse.fromJson(response);
+      }
+
+      if (response is String) {
+        try {
+          final decoded = jsonDecode(response);
+          if (decoded is Map<String, dynamic>) {
+            return BxGetCustomTripModelResponse.fromJson(decoded);
+          }
+        } catch (_) {
+          // Fall through to return failure below.
+        }
+      }
+
+      final int code = (response is Map<String, dynamic>)
+          ? (response['code'] as int?) ?? 1
+          : 1;
+      final String? msg =
+          (response is Map<String, dynamic> && response['msg'] != null)
+          ? response['msg'] as String?
+          : null;
+      return BxGetCustomTripModelResponse(
+        code: code,
+        data: null,
+        msg: msg ?? 'Unknown error occurred while fetching custom trip model.',
+      );
+    } on BxNetworkException catch (e) {
+      return BxGetCustomTripModelResponse(
+        code: e.statusCode,
+        data: null,
+        msg: e.message,
+      );
+    } catch (e) {
+      return BxGetCustomTripModelResponse(
+        code: 2,
+        data: null,
+        msg: 'Unknown error occurred while fetching custom trip model.',
       );
     }
   }

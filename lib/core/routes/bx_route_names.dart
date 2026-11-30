@@ -68,6 +68,10 @@ class BxRouteNames {
   /// Package detail screen route.
   static const String bxPackageDetailScreen = '/bx-package-detail-screen';
 
+  /// Package detail screen route.
+  static const String bxCreateCustomTripScreen =
+      '/bx-create-custom-trip-screen';
+
   /// Error screen route.
   static const String bxErrorScreen = '/bx-error-screen';
 
@@ -91,6 +95,7 @@ class BxRouteNames {
     bxTripDetailScreen,
     bxSearchScreen,
     bxPackageDetailScreen,
+    bxCreateCustomTripScreen,
     bxErrorScreen,
   ];
 
@@ -230,6 +235,8 @@ class BxRouteNames {
         return 'Bx-Search-Screen';
       case bxPackageDetailScreen:
         return 'Bx-Package-Detail-Screen';
+      case bxCreateCustomTripScreen:
+        return 'Bx-Create-Custom-Trip-Screen';
       default:
         return 'Bx-Error-screen';
     }

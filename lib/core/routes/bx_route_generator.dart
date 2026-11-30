@@ -16,6 +16,7 @@
 library;
 
 import 'package:tayara/core/routes/bx_route_names.dart';
+import 'package:tayara/presentation/views/bx_create_custome_trip_screen/bx_create_custome_trip_screen.dart';
 import 'package:tayara/presentation/views/bx_error_screen/bx_error_screen.dart';
 import 'package:tayara/presentation/views/bx_home_screen/bx_home_screen.dart';
 import 'package:tayara/presentation/views/bx_login_screen/bx_login_screen.dart';
@@ -99,6 +100,18 @@ class BxRouteGenerator {
             ? args['packageId'] as int
             : null;
         return _buildRoute(settings, BxPackageDetailScreen(packageId: id!));
+      case BxRouteNames.bxCreateCustomTripScreen:
+        final customTripArgs = settings.arguments;
+        final destinationCountryId =
+            (customTripArgs is Map && customTripArgs['destinationCountryId'] is int)
+            ? customTripArgs['destinationCountryId'] as int
+            : 0;
+        return _buildRoute(
+          settings,
+          BxCreateCustomTripScreen(
+            destinationCountryId: destinationCountryId,
+          ),
+        );
       // Default route
       default:
         return _buildRoute(settings, const BxErrorScreen());
@@ -350,6 +363,7 @@ class BxRouteGenerator {
       BxRouteNames.bxReviewTravelersScreen,
       BxRouteNames.bxSearchScreen,
       BxRouteNames.bxPackageDetailScreen,
+      BxRouteNames.bxCreateCustomTripScreen,
       BxRouteNames.bxErrorScreen,
     ];
 
@@ -398,6 +412,8 @@ class BxRouteGenerator {
         return 'Bx-Search-Screen';
       case BxRouteNames.bxPackageDetailScreen:
         return 'Bx-Package-Detail-Screen';
+      case BxRouteNames.bxCreateCustomTripScreen:
+        return 'Bx-Create-Custom-Trip-Screen';
       default:
         return 'Bx-Error-Screen';
     }
@@ -441,6 +457,8 @@ class BxRouteGenerator {
         return Icons.search;
       case BxRouteNames.bxPackageDetailScreen:
         return Icons.pause_circle_outline_rounded;
+      case BxRouteNames.bxCreateCustomTripScreen:
+        return Icons.credit_card_outlined;
       default:
         return Icons.error;
     }

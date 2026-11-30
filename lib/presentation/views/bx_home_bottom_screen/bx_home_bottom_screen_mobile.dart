@@ -71,6 +71,13 @@ class BxHomeBottomScreenMobile extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             _DestinationGrid(
+                              onTap: (destination) => BxAppRouter.push(
+                                context,
+                                BxRouteNames.bxCreateCustomTripScreen,
+                                arguments: {
+                                  'destinationCountryId': destination.id ?? 0,
+                                },
+                              ),
                               destinations: state.destinations,
                               selectedCategory: state.selectedCategory,
                             ),
@@ -553,8 +560,13 @@ class _AdPageView extends StatelessWidget {
 class _DestinationGrid extends StatelessWidget {
   final List<BxGetDestination> destinations;
   final String? selectedCategory;
+  final void Function(BxGetDestination destination) onTap;
 
-  const _DestinationGrid({required this.destinations, this.selectedCategory});
+  const _DestinationGrid({
+    required this.destinations,
+    this.selectedCategory,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -586,56 +598,59 @@ class _DestinationGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = filteredDestinations[index];
 
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // Gradient overlay
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.black.withOpacity(0.65),
-                    ],
-                    stops: const [0.5, 1.0],
+        return GestureDetector(
+          onTap: () => onTap(item),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // Gradient overlay
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withOpacity(0.65),
+                      ],
+                      stops: const [0.5, 1.0],
+                    ),
                   ),
                 ),
-              ),
-              // Text at bottom
-              Positioned(
-                left: 12,
-                right: 12,
-                bottom: 12,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      item.name ?? '',
-                      style: textTheme.titleSmall?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                // Text at bottom
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  bottom: 12,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.name ?? '',
+                        style: textTheme.titleSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      // Using the priceLabel getter from the model
-                      item.priceLabel ?? '',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: Colors.white.withOpacity(0.9),
-                        fontWeight: FontWeight.w500,
+                      const SizedBox(height: 2),
+                      Text(
+                        // Using the priceLabel getter from the model
+                        item.priceLabel ?? '',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: Colors.white.withOpacity(0.9),
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
