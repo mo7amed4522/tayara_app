@@ -1,28 +1,40 @@
 // Copyright (c) 2026 Tayara. All rights reserved.
 //
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:tayara/core/constant/bx_app_constant.dart';
 
 /// Centralised definition of the application's base URL and all REST API
 /// endpoint paths.
 ///
 /// All endpoints are relative to the base URL defined in [BxAppConfig].
-/// The classes are non‑instantiable and designed to be used statically
-/// throughout the application, avoiding hard‑coded URL strings.
+/// The classes are non-instantiable and designed to be used statically
+/// throughout the application, avoiding hard-coded URL strings.
+///
+/// Endpoint paths live in the `.env` asset (see [BxApiEndpoints]). Each
+/// path may contain the literal placeholder `{version}`, which is replaced
+/// with `APP_VERSION` from `.env` at read time. `flutter_dotenv` does not
+/// expand `${...}`, so `{version}` is used instead.
 ///
 /// File: lib/core/network/bx_api_endpoints.dart
 /// Architecture: Core Layer - Bx API Endpoints
 /// Purpose: Define the API endpoints for the application
 class BxAppConfig {
+  BxAppConfig._();
+
+  /// Reads a required, non-empty env value or throws [StateError].
+  static String _required(String key) {
+    final value = dotenv.env[key]?.trim();
+    if (value == null || value.isEmpty) {
+      throw StateError('Missing $key in the local .env file.');
+    }
+    return value;
+  }
+
   /// The backend API origin loaded from the local `.env` asset.
   ///
   /// This is public application configuration, not a secret. Do not store
   /// backend credentials or private keys in `.env`.
   static String get baseUrl {
-    final value = dotenv.env['API_BASE_URL']?.trim();
-    if (value == null || value.isEmpty) {
-      throw StateError('Missing API_BASE_URL in the local .env file.');
-    }
+    final value = _required('API_BASE_URL');
 
     final uri = Uri.tryParse(value);
     if (uri == null ||
@@ -33,116 +45,144 @@ class BxAppConfig {
 
     return value.endsWith('/') ? value.substring(0, value.length - 1) : value;
   }
+
+  /// API version segment (e.g. `v1`) loaded from `.env` as `APP_VERSION`.
+  ///
+  /// Substituted into every endpoint path that contains `{version}`.
+  static String get apiVersion => _required('APP_VERSION');
 }
 
 /// Provides static getters for every API endpoint used by the application.
 ///
-/// All paths are relative to [BxAppConfig.baseUrl].  Methods that require
-/// path or query parameters accept them as arguments and return the fully
-/// assembled relative URL.
+/// All paths are relative to [BxAppConfig.baseUrl]. Endpoint strings are
+/// sourced from the `.env` asset so a path change is one edit, not a code
+/// change. The `{version}` placeholder is expanded with
+/// [BxAppConfig.apiVersion] on every access, so bumping `APP_VERSION`
+/// in `.env` rolls the whole client to the new API version.
 ///
 /// This class cannot be instantiated.
 class BxApiEndpoints {
   BxApiEndpoints._();
 
+  /// Placeholder token used inside `.env` endpoint paths.
+  static const String _versionToken = '{version}';
+
   /// Convenience getter that returns the same value as [BxAppConfig.baseUrl].
   static String get baseUrl => BxAppConfig.baseUrl;
 
-  /// login url endpoint
+  /// Loads an endpoint path from `.env` and substitutes `{version}`.
+  ///
+  /// Throws [StateError] if the key is missing/empty. Throws
+  /// [FormatException] if the path does not start with `/`, which would
+  /// silently break URL joining with [baseUrl].
+  static String _path(String key) {
+    final raw = dotenv.env[key]?.trim();
+    if (raw == null || raw.isEmpty) {
+      throw StateError('Missing $key in the local .env file.');
+    }
+    if (!raw.startsWith('/')) {
+      throw FormatException('$key must be a path starting with "/".');
+    }
+    return raw.replaceAll(_versionToken, BxAppConfig.apiVersion);
+  }
+
+  // ---- Auth ----
+
+  /// Login url endpoint
   /// [POST] endpoint for user login.
-  static String get loginUrl =>
-      '/api/${BxAppData.appVersion}/user/firebase-login';
+  static String get loginUrl => _path('API_LOGIN_PATH');
 
-  /// login customer url endpoint
+  /// Login customer url endpoint
   /// [POST] endpoint for customer login.
-  static String get loginCustomerUrl =>
-      '/api/${BxAppData.appVersion}/user/login';
+  static String get loginCustomerUrl => _path('API_LOGIN_CUSTOMER_PATH');
 
-  /// upsert push notification token url endpoint
-  /// [POST] endpoint for upsert push notification token .
-  static String get upsertPushToken =>
-      '/api/${BxAppData.appVersion}/push/token';
+  // ---- Push ----
 
-  /// get user data url endpoint
+  /// Upsert push notification token url endpoint
+  /// [POST] endpoint for upsert push notification token.
+  static String get upsertPushToken => _path('API_UPSERT_PUSH_TOKEN_PATH');
+
+  // ---- User profile ----
+
+  /// Get user data url endpoint
   /// [GET] endpoint for customer data.
-  static String get getUserData => '/api/${BxAppData.appVersion}/user/profile';
+  static String get getUserData => _path('API_USER_PROFILE_GET_PATH');
 
-  /// update user data url endpoint
+  /// Update user data url endpoint
   /// [PUT] endpoint for update customer data.
   static String get updateUserProfileUrl =>
-      '/api/${BxAppData.appVersion}/user/profile';
+      _path('API_USER_PROFILE_UPDATE_PATH');
 
-  /// delete user data url endpoint
+  /// Delete user data url endpoint
   /// [DELETE] endpoint for delete customer data.
   static String get deleteUserAccountUrl =>
-      '/api/${BxAppData.appVersion}/user/profile';
+      _path('API_USER_PROFILE_DELETE_PATH');
 
-  /// home ads url endpoint
+  // ---- Customer / Home ----
+
+  /// Home ads url endpoint
   /// [GET] endpoint for fetching home ads.
-  static String get homeAdsUrl =>
-      '/api/${BxAppData.appVersion}/customer/home/ads';
+  static String get homeAdsUrl => _path('API_HOME_ADS_PATH');
 
-  /// home destinations url endpoint
+  /// Home destinations url endpoint
   /// [GET] endpoint for fetching home destinations.
-  static String get homeDestinationsUrl =>
-      '/api/${BxAppData.appVersion}/customer/home/destinations';
+  static String get homeDestinationsUrl => _path('API_HOME_DESTINATIONS_PATH');
 
-  /// home explore trips url endpoint
+  /// Home explore trips url endpoint
   /// [GET] endpoint for fetching home explore trips.
-  static String get homeExploreTripsUrl =>
-      '/api/${BxAppData.appVersion}/customer/explore/trips';
+  static String get homeExploreTripsUrl => _path('API_HOME_EXPLORE_TRIPS_PATH');
 
-  /// home get top deals url endpoint
+  /// Home get top deals url endpoint
   /// [GET] endpoint for fetching home get top deals.
-  static String get homeTopDealsUrl =>
-      '/api/${BxAppData.appVersion}/customer/home/deals';
+  static String get homeTopDealsUrl => _path('API_HOME_TOP_DEALS_PATH');
 
-  /// home get top agents url endpoint
+  /// Home get top agents url endpoint
   /// [GET] endpoint for fetching home get top agents.
-  static String get homeTopAgentsUrl =>
-      '/api/${BxAppData.appVersion}/customer/home/agents';
+  static String get homeTopAgentsUrl => _path('API_HOME_TOP_AGENTS_PATH');
 
-  /// home search url endpoint
+  /// Home search url endpoint
   /// [GET] endpoint for fetching home search results.
-  static String get homeSearchUrl =>
-      '/api/${BxAppData.appVersion}/customer/search';
+  static String get homeSearchUrl => _path('API_HOME_SEARCH_PATH');
 
-  /// home recommendation url endpoint
+  /// Home recommendation url endpoint
   /// [GET] endpoint for fetching home recommendation results.
   static String get homeRecommendationUrl =>
-      '/api/${BxAppData.appVersion}/customer/home/recommended';
+      _path('API_HOME_RECOMMENDATIONS_PATH');
 
-  /// home custom search url endpoint
+  /// Home custom search url endpoint
   /// [GET] endpoint for fetching custom search results.
-  static String get customSearchUrl =>
-      '/api/${BxAppData.appVersion}/customer/search';
+  static String get customSearchUrl => _path('API_CUSTOM_SEARCH_PATH');
 
-  /// agent profile detail url endpoint
+  // ---- Agent / Explore ----
+
+  /// Agent profile detail url endpoint
   /// [GET] endpoint for fetching agent profile detail results.
-  static String get agentProfileUrl =>
-      '/api/${BxAppData.appVersion}/customer/agent/detail';
+  static String get agentProfileUrl => _path('API_AGENT_PROFILE_PATH');
 
-  /// explore topic url endpoint
+  /// Explore topic url endpoint
   /// [GET] endpoint for fetching explore topic results.
-  static String get exploreTopic =>
-      '/api/${BxAppData.appVersion}/customer/explore/topics';
+  static String get exploreTopic => _path('API_EXPLORE_TOPICS_PATH');
 
-  /// package details url endpoint
+  // ---- Catalog ----
+
+  /// Package details url endpoint
   /// [GET] endpoint for fetching package details results.
-  static String get packageDetail =>
-      '/api/${BxAppData.appVersion}/catalog/public/packages/detail';
+  static String get packageDetail => _path('API_PACKAGE_DETAIL_PATH');
 
-  /// get my booking url endpoint
+  // ---- Booking ----
+
+  /// Get my booking url endpoint
   /// [GET] endpoint for fetching my booking details results.
-  static String get myBookingsUrl => '/api/${BxAppData.appVersion}/booking';
+  static String get myBookingsUrl => _path('API_MY_BOOKINGS_PATH');
 
-  /// get my booking url endpoint
-  /// [GET] endpoint for fetching my booking details results.
-  static String get createCustomTripUrl =>
-      '/api/${BxAppData.appVersion}/custom-trip/templates';
+  // ---- Custom trip ----
 
-  /// get cutom trip model data url endpoint
-  /// [GET] endpoint for fetching cutom trip model data results.
+  /// Create custom trip url endpoint
+  /// [POST] endpoint for creating a custom trip from a template.
+  static String get createCustomTripUrl => _path('API_CREATE_CUSTOM_TRIP_PATH');
+
+  /// Get custom trip model data url endpoint
+  /// [GET] endpoint for fetching custom trip model data results.
   static String get getCustomTripModelUrl =>
-      '/api/${BxAppData.appVersion}/catalog/public/custom-trip/template';
+      _path('API_CUSTOM_TRIP_TEMPLATE_LIST_PATH');
 }
