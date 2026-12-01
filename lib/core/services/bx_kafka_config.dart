@@ -215,7 +215,9 @@ class BxKafkaConfig {
     return BxKafkaConfig(
       baseUrl: resolvedBase,
       enabled: _asBool(read('KAFKA_ENABLED')) ?? true,
-      apiVersion: read('KAFKA_API_VERSION') ?? BxAppData.appVersion,
+      apiVersion: read('KAFKA_API_VERSION')!.isNotEmpty
+          ? read('KAFKA_API_VERSION')!
+          : 'v1',
       topics: BxKafkaTopics.fromEnvironment(read),
       restTimeout: Duration(
         seconds: _asInt(read('KAFKA_REST_TIMEOUT_SECONDS')) ?? 30,

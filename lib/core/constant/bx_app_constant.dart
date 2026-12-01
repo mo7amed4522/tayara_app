@@ -134,9 +134,6 @@ class BxAppData {
   /// The currently selected locale language code (e.g. 'en', 'ar').
   static String? langCode;
 
-  /// App version of url
-  static String appVersion = 'v1';
-
   /// The currently logged‑in user response, if any.
   static BxLoginUserResponse? currentUser;
 }
