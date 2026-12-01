@@ -120,9 +120,7 @@ class BxReviewWidget extends StatelessWidget {
                           const SizedBox(height: 12),
                           ElevatedButton(
                             onPressed: () => context
-                                .read<
-                                  BxCreateCustomTripScreenControllerBloc
-                                >()
+                                .read<BxCreateCustomTripScreenControllerBloc>()
                                 .add(
                                   BxLoadCustomTripModel(
                                     state.destinationCountryId ?? 0,

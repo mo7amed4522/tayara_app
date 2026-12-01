@@ -153,10 +153,9 @@ class BxCreateCustomTripWidgetTablet extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    BxCreateCustomTripScreenControllerState
-                                        .formatPrice(
-                                          state.getTotalEstimate(),
-                                        ),
+                                    BxCreateCustomTripScreenControllerState.formatPrice(
+                                      state.getTotalEstimate(),
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,

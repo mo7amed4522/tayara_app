@@ -103,14 +103,13 @@ class BxRouteGenerator {
       case BxRouteNames.bxCreateCustomTripScreen:
         final customTripArgs = settings.arguments;
         final destinationCountryId =
-            (customTripArgs is Map && customTripArgs['destinationCountryId'] is int)
+            (customTripArgs is Map &&
+                customTripArgs['destinationCountryId'] is int)
             ? customTripArgs['destinationCountryId'] as int
             : 0;
         return _buildRoute(
           settings,
-          BxCreateCustomTripScreen(
-            destinationCountryId: destinationCountryId,
-          ),
+          BxCreateCustomTripScreen(destinationCountryId: destinationCountryId),
         );
       // Default route
       default:

@@ -46,7 +46,9 @@ class BxItineraryWidget extends StatelessWidget {
                     onPressed: () => context
                         .read<BxCreateCustomTripScreenControllerBloc>()
                         .add(
-                          BxLoadCustomTripModel(state.destinationCountryId ?? 0),
+                          BxLoadCustomTripModel(
+                            state.destinationCountryId ?? 0,
+                          ),
                         ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: BxAppColors.primary,
