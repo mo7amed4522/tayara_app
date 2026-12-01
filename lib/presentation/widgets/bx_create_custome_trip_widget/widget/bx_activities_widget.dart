@@ -45,7 +45,9 @@ class BxActivitiesWidget extends StatelessWidget {
                     onPressed: () => context
                         .read<BxCreateCustomTripScreenControllerBloc>()
                         .add(
-                          BxLoadCustomTripModel(state.destinationCountryId ?? 0),
+                          BxLoadCustomTripModel(
+                            state.destinationCountryId ?? 0,
+                          ),
                         ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: BxAppColors.primary,
@@ -115,8 +117,8 @@ class BxActivitiesWidget extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: activity.image != null &&
-                                activity.image!.isNotEmpty
+                        child:
+                            activity.image != null && activity.image!.isNotEmpty
                             ? Image.network(
                                 activity.image!,
                                 width: 60,
@@ -332,10 +334,9 @@ class BxActivitiesWidget extends StatelessWidget {
                                 style: const TextStyle(fontSize: 13),
                               ),
                               Text(
-                                BxCreateCustomTripScreenControllerState
-                                    .formatPrice(
-                                      state.activityPrice(activityTitle),
-                                    ),
+                                BxCreateCustomTripScreenControllerState.formatPrice(
+                                  state.activityPrice(activityTitle),
+                                ),
                                 style: const TextStyle(
                                   color: BxAppColors.primary,
                                   fontWeight: FontWeight.bold,

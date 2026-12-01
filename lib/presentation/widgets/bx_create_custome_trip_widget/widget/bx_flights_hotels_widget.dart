@@ -43,7 +43,9 @@ class BxFlightsHotelsWidget extends StatelessWidget {
                     onPressed: () => context
                         .read<BxCreateCustomTripScreenControllerBloc>()
                         .add(
-                          BxLoadCustomTripModel(state.destinationCountryId ?? 0),
+                          BxLoadCustomTripModel(
+                            state.destinationCountryId ?? 0,
+                          ),
                         ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: BxAppColors.primary,
@@ -181,9 +183,10 @@ class BxFlightsHotelsWidget extends StatelessWidget {
                     return _RadioTile(
                       title: label,
                       subtitle: option.description ?? '',
-                      price: BxCreateCustomTripScreenControllerState.formatPrice(
-                        option.price,
-                      ),
+                      price:
+                          BxCreateCustomTripScreenControllerState.formatPrice(
+                            option.price,
+                          ),
                       value: label,
                       groupValue: state.selectedFlightClass,
                       onChanged: (v) => context

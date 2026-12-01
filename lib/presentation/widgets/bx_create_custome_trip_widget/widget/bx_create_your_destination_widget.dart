@@ -45,7 +45,9 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
                     onPressed: () => context
                         .read<BxCreateCustomTripScreenControllerBloc>()
                         .add(
-                          BxLoadCustomTripModel(state.destinationCountryId ?? 0),
+                          BxLoadCustomTripModel(
+                            state.destinationCountryId ?? 0,
+                          ),
                         ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: BxAppColors.primary,
@@ -169,8 +171,8 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
                               borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(14),
                               ),
-                              child: dest.image != null &&
-                                      dest.image!.isNotEmpty
+                              child:
+                                  dest.image != null && dest.image!.isNotEmpty
                                   ? Image.network(
                                       dest.image!,
                                       fit: BoxFit.cover,
