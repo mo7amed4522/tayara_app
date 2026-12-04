@@ -6,9 +6,9 @@
 //          swipe/tap does NOT re-fetch. PageView is NOT inside BlocBuilder
 //          (only bottom bar rebuilds). Tabs reuse blocs via BlocProvider.value.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:una/una.dart';
 import 'package:tayara/injection/bx_dependency_injector.dart';
 import 'package:tayara/presentation/bloc/bx_booking_bottom_screen_controller/bx_booking_bottom_screen_controller_bloc.dart';
 import 'package:tayara/presentation/bloc/bx_explore_bottom_screen_controller/bx_explore_bottom_screen_controller_bloc.dart';
@@ -104,9 +104,11 @@ class _BxHomeScreenViewState extends State<_BxHomeScreenView> {
       child:
           BlocListener<BxHomeScreenControllerBloc, BxHomeScreenControllerState>(
             listener: _onTabChanged,
-            child: BxResponsiveBuilder(
-              mobileBuilder: (context) => const BxHomeWidgetMobile(),
-              tabletBuilder: (context) => const BxHomeWidgetTablet(),
+            child: ResponsiveBuilder(
+              builder: (context, breakpoint) =>
+                  breakpoint >= UnaTheme.of(context).breakpoints.sm
+                  ? const BxHomeWidgetTablet()
+                  : const BxHomeWidgetMobile(),
             ),
           ),
     );

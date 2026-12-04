@@ -6,8 +6,9 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxBookingDetailWidgetMobile extends StatelessWidget {
   final String status;
@@ -15,8 +16,8 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     final statusColor = status == 'confirmed'
         ? BxAppColors.success
@@ -30,16 +31,15 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
         ? 'Pending'
         : 'Expired';
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: colorScheme.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: Text(
           'Booking Detail',
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: colorScheme.card,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -63,7 +63,7 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Bali Paradise 5D/4N',
-                    style: textTheme.titleLarge?.copyWith(
+                    style: textTheme.h3.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
                     ),
@@ -80,7 +80,7 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
                   ),
                   child: Text(
                     statusLabel,
-                    style: textTheme.labelMedium?.copyWith(
+                    style: textTheme.small.copyWith(
                       color: statusColor,
                       fontWeight: FontWeight.w600,
                     ),
@@ -91,8 +91,8 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Organized by Tayara Travel Agency',
-              style: textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurface.withOpacity(0.6),
+              style: textTheme.small.copyWith(
+                color: colorScheme.cardForeground.withOpacity(0.6),
               ),
             ),
             const SizedBox(height: 20),
@@ -111,22 +111,15 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
             _priceRow(context, 'Base Price', '\$1,000'),
             _priceRow(context, 'Service Fee', '\$150'),
             _priceRow(context, 'Taxes', '\$100'),
-            const Divider(height: 24),
+            const UnaDivider(),
             _priceRow(context, 'Total', '\$1,250', isTotal: true),
             const SizedBox(height: 24),
             // Action button
             SizedBox(
               width: double.infinity,
               height: 52,
-              child: ElevatedButton(
+              child: UnaButton(
                 onPressed: status == 'pending' ? () {} : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: BxAppColors.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: Text(
                   status == 'pending' ? 'Cancel Booking' : 'Booking Confirmed',
                   style: const TextStyle(
@@ -146,15 +139,13 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
   Widget _sectionTitle(BuildContext context, String title) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.bold,
-        fontFamily: 'lao-mn',
-      ),
+      style: UnaTheme.of(context).textTheme.h4
+          .copyWith(fontWeight: FontWeight.bold, fontFamily: 'lao-mn'),
     );
   }
 
   Widget _detailRow(BuildContext context, String label, String value) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -163,7 +154,7 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(0.6),
+              color: colorScheme.cardForeground.withOpacity(0.6),
               fontFamily: 'lao-mn',
             ),
           ),
@@ -179,7 +170,7 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
     String value, {
     bool isTotal = false,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -188,7 +179,9 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(isTotal ? 1.0 : 0.6),
+              color: colorScheme.cardForeground.withOpacity(
+                isTotal ? 1.0 : 0.6,
+              ),
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
               fontFamily: 'lao-mn',
             ),
@@ -196,7 +189,7 @@ class BxBookingDetailWidgetMobile extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              color: isTotal ? colorScheme.primary : colorScheme.onSurface,
+              color: isTotal ? colorScheme.primary : colorScheme.cardForeground,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
               fontSize: isTotal ? 18 : 14,
               fontFamily: 'lao-mn',

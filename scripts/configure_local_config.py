@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / ".env"
 LOCAL_XCCONFIG = ROOT / "ios" / "Flutter" / "Local.xcconfig"
+ANDROID_STRINGS = (
+    ROOT / "android" / "app" / "src" / "main" / "res" / "values" / "strings.xml"
+)
 
 
 def read_env() -> dict[str, str]:
@@ -24,15 +27,42 @@ def read_env() -> dict[str, str]:
 
 
 def main() -> None:
-    reversed_client_id = read_env().get("GOOGLE_REVERSED_CLIENT_ID", "")
+    env = read_env()
+    reversed_client_id = env.get("GOOGLE_REVERSED_CLIENT_ID", "")
+    facebook_app_id = env.get("FACEBOOK_APP_ID", "")
     if not reversed_client_id:
         raise SystemExit("Missing GOOGLE_REVERSED_CLIENT_ID in .env.")
 
     LOCAL_XCCONFIG.write_text(
-        f"GOOGLE_REVERSED_CLIENT_ID = {reversed_client_id}\n",
+        "GOOGLE_REVERSED_CLIENT_ID = "
+        f"{reversed_client_id}\n"
+        "FACEBOOK_APP_ID = "
+        f"{facebook_app_id}\n",
         encoding="utf-8",
     )
-    print("Generated ios/Flutter/Local.xcconfig from .env.")
+
+    if facebook_app_id:
+        if not facebook_app_id.isdigit():
+            raise SystemExit("FACEBOOK_APP_ID must contain digits only.")
+        ANDROID_STRINGS.write_text(
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
+            "<resources>\n"
+            f'    <string name="facebook_app_id">{facebook_app_id}</string>\n'
+            f'    <string name="fb_login_protocol_scheme">fb{facebook_app_id}</string>\n'
+            "</resources>\n",
+            encoding="utf-8",
+        )
+    else:
+        ANDROID_STRINGS.write_text(
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
+            "<resources>\n"
+            '    <string name="facebook_app_id"></string>\n'
+            '    <string name="fb_login_protocol_scheme">fb</string>\n'
+            "</resources>\n",
+            encoding="utf-8",
+        )
+
+    print("Generated local iOS and Android configuration from .env.")
 
 
 if __name__ == "__main__":

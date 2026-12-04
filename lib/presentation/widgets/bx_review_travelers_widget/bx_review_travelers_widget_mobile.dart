@@ -6,16 +6,17 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxReviewTravelersWidgetMobile extends StatelessWidget {
   const BxReviewTravelersWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     final reviews = const [
       {
@@ -23,53 +24,47 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
         'avatar': 'A',
         'rating': '5.0',
         'date': '2 weeks ago',
-        'text':
-            'Absolutely amazing trip! The guide was knowledgeable and the itinerary was well planned. Highly recommend!',
+        'text': 'Absolutely amazing trip! The guide was knowledgeable and the itinerary was well planned. Highly recommend!',
       },
       {
         'name': 'Sarah K.',
         'avatar': 'S',
         'rating': '4.5',
         'date': '1 month ago',
-        'text':
-            'Great experience overall. The hotels were comfortable and the activities were fun. Only minor issue was the flight schedule.',
+        'text': 'Great experience overall. The hotels were comfortable and the activities were fun. Only minor issue was the flight schedule.',
       },
       {
         'name': 'Mohamed R.',
         'avatar': 'M',
         'rating': '5.0',
         'date': '1 month ago',
-        'text':
-            'Best trip I have ever taken with Tayara. Everything was perfect from start to finish. Will definitely book again!',
+        'text': 'Best trip I have ever taken with Tayara. Everything was perfect from start to finish. Will definitely book again!',
       },
       {
         'name': 'Lisa T.',
         'avatar': 'L',
         'rating': '4.0',
         'date': '2 months ago',
-        'text':
-            'Good value for money. The destinations were beautiful and the group was friendly. Would love to see more free time in the itinerary.',
+        'text': 'Good value for money. The destinations were beautiful and the group was friendly. Would love to see more free time in the itinerary.',
       },
       {
         'name': 'Omar H.',
         'avatar': 'O',
         'rating': '5.0',
         'date': '3 months ago',
-        'text':
-            'Wonderful memories made on this trip. The local guides added so much value. Thank you Tayara!',
+        'text': 'Wonderful memories made on this trip. The local guides added so much value. Thank you Tayara!',
       },
     ];
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: colorScheme.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: Text(
           'Review Travelers',
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: colorScheme.card,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -80,7 +75,7 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               'All Reviews',
-              style: textTheme.titleSmall?.copyWith(
+              style: textTheme.h4.copyWith(
                 fontWeight: FontWeight.bold,
                 fontFamily: 'lao-mn',
               ),
@@ -102,12 +97,12 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
     );
   }
 
-  Widget _ratingSummary(BuildContext context, TextTheme textTheme) {
-    final colorScheme = Theme.of(context).colorScheme;
+  Widget _ratingSummary(BuildContext context, UnaTextTheme textTheme) {
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -123,7 +118,7 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
             children: [
               Text(
                 '4.8',
-                style: textTheme.displaySmall?.copyWith(
+                style: textTheme.h2.copyWith(
                   fontWeight: FontWeight.bold,
                   color: BxAppColors.primary,
                   fontFamily: 'lao-mn',
@@ -142,8 +137,8 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 'Based on 210 reviews',
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurface.withOpacity(0.5),
+                style: textTheme.small.copyWith(
+                  color: colorScheme.cardForeground.withOpacity(0.5),
                   fontFamily: 'lao-mn',
                 ),
               ),
@@ -167,7 +162,7 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
   }
 
   Widget _ratingBar(BuildContext context, String stars, int percentage) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
@@ -176,7 +171,7 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
             stars,
             style: TextStyle(
               fontSize: 12,
-              color: colorScheme.onSurface,
+              color: colorScheme.cardForeground,
               fontFamily: 'lao-mn',
             ),
           ),
@@ -189,7 +184,7 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: percentage / 100,
                 minHeight: 6,
-                backgroundColor: colorScheme.onSurface.withOpacity(0.1),
+                backgroundColor: colorScheme.cardForeground.withOpacity(0.1),
                 valueColor: AlwaysStoppedAnimation<Color>(BxAppColors.primary),
               ),
             ),
@@ -199,7 +194,7 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
             '$percentage%',
             style: TextStyle(
               fontSize: 11,
-              color: colorScheme.onSurface,
+              color: colorScheme.cardForeground,
               fontFamily: 'lao-mn',
             ),
           ),
@@ -222,15 +217,15 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
     required String date,
     required String text,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
     final ratingValue = double.parse(rating);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
@@ -272,15 +267,15 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
                   children: [
                     Text(
                       name,
-                      style: textTheme.bodyMedium?.copyWith(
+                      style: textTheme.p.copyWith(
                         fontWeight: FontWeight.w600,
                         fontFamily: 'lao-mn',
                       ),
                     ),
                     Text(
                       date,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withOpacity(0.4),
+                      style: textTheme.small.copyWith(
+                        color: colorScheme.cardForeground.withOpacity(0.4),
                         fontFamily: 'lao-mn',
                       ),
                     ),
@@ -298,8 +293,8 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       rating,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withOpacity(0.6),
+                      style: textTheme.small.copyWith(
+                        color: colorScheme.cardForeground.withOpacity(0.6),
                         fontFamily: 'lao-mn',
                       ),
                     ),
@@ -308,8 +303,8 @@ class BxReviewTravelersWidgetMobile extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   text,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurface.withOpacity(0.75),
+                  style: textTheme.p.copyWith(
+                    color: colorScheme.cardForeground.withOpacity(0.75),
                     fontFamily: 'lao-mn',
                     height: 1.4,
                   ),

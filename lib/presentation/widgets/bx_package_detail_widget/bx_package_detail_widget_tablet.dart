@@ -6,10 +6,11 @@
 
 // ignore_for_file: unnecessary_underscores, deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/domain/model/response/bx_get_package_detail_response.dart';
 import 'package:tayara/presentation/bloc/bx_package_detail_screen_controller/bx_package_detail_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 // ── Accent colors (shared with mobile) ───────────────────────
 const Color _green = Color(0xFF10B981);
@@ -49,45 +50,42 @@ class BxPackageDetailWidgetTablet extends StatelessWidget {
       builder: (context, state) {
         if (state.status == BxPackageDetailScreenControllerStatus.loading ||
             state.status == BxPackageDetailScreenControllerStatus.initial) {
-          return Scaffold(
+          return UnaScaffold(
             backgroundColor: p.isDark
                 ? const Color(0xFF0E0E10)
                 : const Color(0xFFF7F8FA),
-            body: const Center(child: CircularProgressIndicator()),
+            body: const Center(child: UnaSpinner()),
           );
         }
         final data = state.packageDetail?.data;
         if (state.status == BxPackageDetailScreenControllerStatus.failure ||
             data == null) {
-          return Scaffold(
+          return UnaScaffold(
             backgroundColor: p.isDark
                 ? const Color(0xFF0E0E10)
                 : const Color(0xFFF7F8FA),
             body: const _ErrorView(),
           );
         }
-        return _buildScaffold(context, p, data);
+        return _buildUnaScaffold(context, p, data);
       },
     );
   }
 
-  Widget _buildScaffold(
+  Widget _buildUnaScaffold(
     BuildContext context,
     _P p,
     BxGetPackageDetailData data,
   ) {
     final images = _imagesFor(data);
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: p.isDark
           ? const Color(0xFF0E0E10)
           : const Color(0xFFF7F8FA),
-      appBar: AppBar(
+      appBar: UnaAppBar(
         backgroundColor: p.card,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
         centerTitle: false,
-        titleSpacing: _gutter,
-        leading: IconButton(
+        leading: UnaIconButton(
           onPressed: () => Navigator.of(context).maybePop(),
           icon: Icon(Icons.arrow_back, color: p.textPrimary),
         ),
@@ -101,11 +99,11 @@ class BxPackageDetailWidgetTablet extends StatelessWidget {
           ),
         ),
         actions: [
-          IconButton(
+          UnaIconButton(
             onPressed: () {},
             icon: Icon(Icons.share_outlined, color: p.textPrimary),
           ),
-          IconButton(
+          UnaIconButton(
             onPressed: () {},
             icon: Icon(Icons.favorite_border, color: p.textPrimary),
           ),
@@ -565,7 +563,7 @@ class _SummaryPanel extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 16),
-        Divider(height: 1, thickness: 1, color: p.divider),
+        UnaDivider(thickness: 1, color: p.divider),
         const SizedBox(height: 14),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -606,16 +604,8 @@ class _SummaryPanel extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           height: 48,
-          child: ElevatedButton(
+          child: UnaButton(
             onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _blue,
-              foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
             child: const Text(
               'Book Now',
               style: TextStyle(
@@ -656,7 +646,7 @@ class _P {
   });
 
   factory _P.of(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = UnaTheme.of(context).brightness == Brightness.dark;
     return _P(
       isDark: isDark,
       card: isDark ? const Color(0xFF1A1A1C) : Colors.white,
@@ -1052,7 +1042,7 @@ class _ItineraryTile extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: Theme(
-          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          data: ThemeData(dividerColor: Colors.transparent),
           child: ExpansionTile(
             tilePadding: const EdgeInsets.symmetric(horizontal: 14),
             childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
@@ -1786,16 +1776,8 @@ class _ReviewFormState extends State<_ReviewForm> {
           SizedBox(
             width: double.infinity,
             height: 44,
-            child: ElevatedButton(
+            child: UnaButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _blue,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(26),
-                ),
-              ),
               child: const Text(
                 'Submit Review',
                 style: TextStyle(
@@ -2093,7 +2075,7 @@ class _BookingSummaryCard extends StatelessWidget {
           const SizedBox(height: 8),
           _summaryRow(p, 'Add-ons', '\$0'),
           const SizedBox(height: 12),
-          Divider(height: 1, color: p.divider),
+          UnaDivider(color: p.divider),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2133,16 +2115,8 @@ class _BookingSummaryCard extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             height: 45,
-            child: ElevatedButton(
+            child: UnaButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _blue,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
               child: const Text(
                 'Pay Now',
                 style: TextStyle(

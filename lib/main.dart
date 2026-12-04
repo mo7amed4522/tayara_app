@@ -8,7 +8,7 @@
 /// 4. Initializes Firebase via [DefaultFirebaseOptions.currentPlatform].
 /// 5. Initializes local notification plugin via [BxNotificationService].
 /// 6. Sets up the dependency injection container [BxDependencyInjector].
-/// 7. Launches the app inside a [ScreenUtilInit] to enable responsive UI.
+/// 7. Launches the app; theme and responsive layout come from una.
 ///
 /// File: lib/bx_main.dart
 /// Architecture: Main entry point for the application
@@ -24,8 +24,7 @@ import 'package:tayara/core/services/bx_firebase_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/widgets.dart';
 
 /// Initializes all necessary services, then launches the app.
 ///
@@ -62,14 +61,5 @@ void main() async {
   await BxDependencyInjector.instance.setup();
   BxFirebaseService.setNavigatorKey(BxAppWidget.navigatorKey);
   await BxFirebaseService().init();
-  runApp(
-    ScreenUtilInit(
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) {
-        return BxAppWidget();
-      },
-    ),
-  );
+  runApp(const BxAppWidget());
 }

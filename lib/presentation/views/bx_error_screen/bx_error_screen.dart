@@ -4,13 +4,14 @@
 // Architecture: Presentation Layer - Error Screen
 // Purpose: Screen that delegates to mobile/tablet error widgets
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:una/una.dart';
 
 class BxErrorScreen extends StatelessWidget {
   const BxErrorScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return const UnaScaffold(body: SizedBox.shrink());
   }
 }

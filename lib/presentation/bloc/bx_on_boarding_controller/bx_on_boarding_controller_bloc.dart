@@ -7,7 +7,7 @@
 // ignore_for_file: use_build_context_synchronously, prefer_initializing_formals
 
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/constant/bx_shared_preferences_keys.dart';
@@ -35,14 +35,12 @@ class BxOnBoardingControllerBloc
              ),
              BxOnBoardingPage(
                title: 'Choose Your Perfect Agency',
-               description:
-                   'Compare trusted agencies, ratings, and offers to find your best match.',
+               description: 'Compare trusted agencies, ratings, and offers to find your best match.',
                imagePath: BxAppConstant.onBoarding2,
              ),
              BxOnBoardingPage(
                title: 'Plan Your Trip Day by Day',
-               description:
-                   'Customize itineraries with hotels, activities, and highlights.',
+               description: 'Customize itineraries with hotels, activities, and highlights.',
                imagePath: BxAppConstant.onBoarding3,
              ),
              BxOnBoardingPage(
@@ -53,8 +51,7 @@ class BxOnBoardingControllerBloc
              ),
              BxOnBoardingPage(
                title: 'Let the Adventure Begin',
-               description:
-                   'Your journey starts here. Explore, book, and travel with ease.',
+               description: 'Your journey starts here. Explore, book, and travel with ease.',
                imagePath: BxAppConstant.onBoarding5,
              ),
            ],

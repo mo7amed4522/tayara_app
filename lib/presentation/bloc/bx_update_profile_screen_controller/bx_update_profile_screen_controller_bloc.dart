@@ -6,7 +6,7 @@
 // ignore_for_file: prefer_initializing_formals
 
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl_phone_selector/intl_phone_selector.dart';
@@ -201,8 +201,7 @@ class BxUpdateProfileScreenControllerBloc
     } catch (e) {
       emit(
         state.copyWith(
-          errorMessage:
-              'Could not open image picker. Please check permissions and try again.',
+          errorMessage: 'Could not open image picker. Please check permissions and try again.',
         ),
       );
     }

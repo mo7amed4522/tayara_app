@@ -5,9 +5,9 @@
 // Purpose: Screen that provides the agencies BLoC and delegates to
 //          mobile/tablet widgets
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:una/una.dart';
 import 'package:tayara/domain/usecase/bx_agent_profile_details_usecase.dart';
 import 'package:tayara/injection/bx_dependency_injector.dart';
 import 'package:tayara/presentation/bloc/bx_agencies_detail_screen_controller/bx_agencies_detail_screen_controller_bloc.dart';
@@ -31,9 +31,11 @@ class BxAgenciesScreen extends StatelessWidget {
             .get<BxAgentProfileDetailsUsecase>(),
       )..add(BxLoadAgentProfileDetails(agentId: resolvedAgentId)),
 
-      child: BxResponsiveBuilder(
-        mobileBuilder: (context) => const BxAgenciesWidgetMobile(),
-        tabletBuilder: (context) => const BxAgenciesWidgetTablet(),
+      child: ResponsiveBuilder(
+        builder: (context, breakpoint) =>
+            breakpoint >= UnaTheme.of(context).breakpoints.sm
+            ? const BxAgenciesWidgetTablet()
+            : const BxAgenciesWidgetMobile(),
       ),
     );
   }

@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Payment Widget (Tablet)
 // Purpose: Tablet UI for payment screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_payment_widget/bx_payment_widget_mobile.dart';
 
 class BxPaymentWidgetTablet extends StatelessWidget {

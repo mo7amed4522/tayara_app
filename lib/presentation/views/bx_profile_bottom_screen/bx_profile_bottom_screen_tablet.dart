@@ -6,19 +6,21 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 
 import '../../bloc/bx_profile_bottom_screen_controller/bx_profile_bottom_screen_controller_bloc.dart';
 import '../../bloc/bx_theme_controller/bx_theme_controller_bloc.dart';
 
+import 'package:una/una.dart';
+
 class BxProfileBottomScreenTablet extends StatelessWidget {
   const BxProfileBottomScreenTablet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Column(
       children: [
@@ -35,17 +37,15 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
               Text(
                 'Log in to start your journey',
                 textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: theme.textTheme.h3.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               // 4. Subtitle
               Text(
                 'Access your trips, payments, and saved experiences',
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onBackground.withOpacity(0.7),
+                style: theme.textTheme.p.copyWith(
+                  color: theme.colorScheme.foreground.withOpacity(0.7),
                 ),
               ),
               const SizedBox(height: 24),
@@ -53,20 +53,12 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
               SizedBox(
                 width: 324,
                 height: 48,
-                child: ElevatedButton(
+                child: UnaButton(
                   onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primary,
-                    foregroundColor: theme.colorScheme.onPrimary,
-                    padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                  ),
                   child: Text(
                     'Log In / Sign Up',
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: theme.colorScheme.onPrimary,
+                    style: theme.textTheme.large.copyWith(
+                      color: theme.colorScheme.primaryForeground,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -103,9 +95,8 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
                             trailing: Icon(
                               Icons.lock,
                               size: 18,
-                              color: theme.colorScheme.onSurface.withOpacity(
-                                0.6,
-                              ),
+                              color: theme.colorScheme.cardForeground
+                                  .withOpacity(0.6),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -119,9 +110,8 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
                             trailing: Icon(
                               Icons.lock,
                               size: 18,
-                              color: theme.colorScheme.onSurface.withOpacity(
-                                0.6,
-                              ),
+                              color: theme.colorScheme.cardForeground
+                                  .withOpacity(0.6),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -137,9 +127,8 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
                                   ? Icons.light_mode_outlined
                                   : Icons.dark_mode_outlined,
                               size: 18,
-                              color: theme.colorScheme.onSurface.withOpacity(
-                                0.6,
-                              ),
+                              color: theme.colorScheme.cardForeground
+                                  .withOpacity(0.6),
                             ),
                             onTap: () {
                               final isDark = context
@@ -167,9 +156,8 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
                             trailing: Icon(
                               Icons.keyboard_arrow_down,
                               size: 20,
-                              color: theme.colorScheme.onSurface.withOpacity(
-                                0.6,
-                              ),
+                              color: theme.colorScheme.cardForeground
+                                  .withOpacity(0.6),
                             ),
                           ),
                           const SizedBox(height: 32),
@@ -178,7 +166,7 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
                             alignment: Alignment.centerLeft,
                             child: Text(
                               'Settings & Support',
-                              style: theme.textTheme.titleMedium?.copyWith(
+                              style: theme.textTheme.h4.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -236,7 +224,7 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
     required Widget trailing,
     VoidCallback? onTap,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return InkWell(
       onTap: onTap,
@@ -245,7 +233,7 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
         height: 60,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
+          color: theme.colorScheme.card,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -268,9 +256,7 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
               const SizedBox(width: 5),
               Text(
                 text,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w500),
               ),
               const Spacer(),
               trailing,
@@ -288,7 +274,7 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
     required String text,
     required Widget trailing,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -296,7 +282,7 @@ class BxProfileBottomScreenTablet extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: iconColor),
           const SizedBox(width: 12),
-          Text(text, style: theme.textTheme.bodyMedium),
+          Text(text, style: theme.textTheme.p),
           const Spacer(),
           trailing,
         ],

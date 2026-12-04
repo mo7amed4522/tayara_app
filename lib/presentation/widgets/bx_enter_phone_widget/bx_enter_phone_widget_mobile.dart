@@ -6,19 +6,20 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxEnterPhoneWidgetMobile extends StatelessWidget {
   const BxEnterPhoneWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: cs.background,
       body: SafeArea(
         child: Padding(
@@ -35,7 +36,7 @@ class BxEnterPhoneWidgetMobile extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: cs.surface,
+                      color: cs.card,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
@@ -61,7 +62,7 @@ class BxEnterPhoneWidgetMobile extends StatelessWidget {
 
               Text(
                 'Enter Phone Number',
-                style: tt.titleLarge?.copyWith(
+                style: tt.h3.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: 'lao-mn',
                 ),
@@ -69,16 +70,14 @@ class BxEnterPhoneWidgetMobile extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'We will send you a verification code',
-                style: tt.bodyMedium?.copyWith(
-                  color: cs.onSurface.withOpacity(0.6),
-                ),
+                style: tt.p.copyWith(color: cs.cardForeground.withOpacity(0.6)),
               ),
               const SizedBox(height: 32),
 
               // Phone input
               Container(
                 decoration: BoxDecoration(
-                  color: cs.surface,
+                  color: cs.card,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -92,7 +91,7 @@ class BxEnterPhoneWidgetMobile extends StatelessWidget {
                       decoration: BoxDecoration(
                         border: Border(
                           right: BorderSide(
-                            color: cs.onSurface.withOpacity(0.12),
+                            color: cs.cardForeground.withOpacity(0.12),
                           ),
                         ),
                       ),
@@ -124,19 +123,11 @@ class BxEnterPhoneWidgetMobile extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 height: 52,
-                child: ElevatedButton(
+                child: UnaButton(
                   onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: BxAppColors.primary,
-                    foregroundColor: Colors.white,
-                    padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
                   child: Text(
                     'Send OTP',
-                    style: tt.labelLarge?.copyWith(
+                    style: tt.large.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
@@ -148,8 +139,8 @@ class BxEnterPhoneWidgetMobile extends StatelessWidget {
               const Spacer(),
               Text(
                 'This number is already registered',
-                style: tt.bodySmall?.copyWith(
-                  color: cs.onSurface.withOpacity(0.5),
+                style: tt.small.copyWith(
+                  color: cs.cardForeground.withOpacity(0.5),
                 ),
               ),
               const SizedBox(height: 16),

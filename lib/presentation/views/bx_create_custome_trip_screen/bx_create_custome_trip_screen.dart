@@ -4,9 +4,9 @@
 // Architecture: Presentation Layer - Create Custom Trip Screen
 // Purpose: Screen that provides the custom trip BLoC and delegates to mobile/tablet widgets
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:una/una.dart';
 import 'package:tayara/domain/usecase/bx_create_custom_trip_usecase.dart';
 import 'package:tayara/domain/usecase/bx_get_custom_trip_model_usecase.dart';
 import 'package:tayara/injection/bx_dependency_injector.dart';
@@ -32,9 +32,11 @@ class BxCreateCustomTripScreen extends StatelessWidget {
         createCustomTripUsecase: BxDependencyInjector.instance
             .get<BxCreateCustomTripUsecase>(),
       )..add(BxLoadCustomTripModel(destinationCountryId)),
-      child: BxResponsiveBuilder(
-        mobileBuilder: (context) => const BxCreateCustomTripWidgetMobile(),
-        tabletBuilder: (context) => const BxCreateCustomTripWidgetTablet(),
+      child: ResponsiveBuilder(
+        builder: (context, breakpoint) =>
+            breakpoint >= UnaTheme.of(context).breakpoints.sm
+            ? const BxCreateCustomTripWidgetTablet()
+            : const BxCreateCustomTripWidgetMobile(),
       ),
     );
   }

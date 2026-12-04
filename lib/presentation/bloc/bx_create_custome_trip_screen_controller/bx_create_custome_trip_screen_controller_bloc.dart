@@ -320,9 +320,9 @@ class BxCreateCustomTripScreenControllerBloc
 
     final request = BxCreateCustomTripRequest(
       name: data.name ?? 'Custom Trip',
-      destinationCountryIds: [
-        state.selectedCountryId,
-      ].whereType<int>().toList(),
+      destinationCountryIds: [state.selectedCountryId]
+          .whereType<int>()
+          .toList(),
       durationMinDays: days,
       durationMaxDays: days,
       transportTypes: {

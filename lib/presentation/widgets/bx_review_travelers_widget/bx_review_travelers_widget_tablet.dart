@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Review Travelers Widget (Tablet)
 // Purpose: Tablet UI for review travelers screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_review_travelers_widget/bx_review_travelers_widget_mobile.dart';
 
 class BxReviewTravelersWidgetTablet extends StatelessWidget {

@@ -6,19 +6,20 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxTripDetailWidgetMobile extends StatelessWidget {
   const BxTripDetailWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: cs.background,
       body: CustomScrollView(
         slivers: [
@@ -84,7 +85,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                         ),
                         child: Text(
                           '4D/3N',
-                          style: tt.bodySmall?.copyWith(
+                          style: tt.small.copyWith(
                             color: Colors.black,
                             fontWeight: FontWeight.bold,
                             fontSize: 11,
@@ -102,15 +103,15 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '4.8',
-                            style: tt.bodySmall?.copyWith(
+                            style: tt.small.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             '(120 reviews)',
-                            style: tt.bodySmall?.copyWith(
-                              color: cs.onSurface.withOpacity(0.5),
+                            style: tt.small.copyWith(
+                              color: cs.cardForeground.withOpacity(0.5),
                             ),
                           ),
                         ],
@@ -120,7 +121,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Luxury Cairo Getaway – 7 Days',
-                    style: tt.titleLarge?.copyWith(
+                    style: tt.h3.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
                     ),
@@ -136,8 +137,8 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         'Cairo, Egypt',
-                        style: tt.bodySmall?.copyWith(
-                          color: cs.onSurface.withOpacity(0.6),
+                        style: tt.small.copyWith(
+                          color: cs.cardForeground.withOpacity(0.6),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -149,8 +150,8 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         'Nile Voyages',
-                        style: tt.bodySmall?.copyWith(
-                          color: cs.onSurface.withOpacity(0.6),
+                        style: tt.small.copyWith(
+                          color: cs.cardForeground.withOpacity(0.6),
                         ),
                       ),
                     ],
@@ -168,7 +169,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 16),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: cs.surface,
+                color: cs.card,
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
@@ -186,13 +187,13 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                     children: [
                       Text(
                         'From',
-                        style: tt.bodySmall?.copyWith(
-                          color: cs.onSurface.withOpacity(0.5),
+                        style: tt.small.copyWith(
+                          color: cs.cardForeground.withOpacity(0.5),
                         ),
                       ),
                       Text(
                         '\$1,250',
-                        style: tt.titleLarge?.copyWith(
+                        style: tt.h3.copyWith(
                           color: cs.primary,
                           fontWeight: FontWeight.bold,
                         ),
@@ -204,8 +205,8 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                     children: [
                       Text(
                         'per person',
-                        style: tt.bodySmall?.copyWith(
-                          color: cs.onSurface.withOpacity(0.5),
+                        style: tt.small.copyWith(
+                          color: cs.cardForeground.withOpacity(0.5),
                         ),
                       ),
                       Row(
@@ -236,7 +237,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                 children: [
                   Text(
                     'Highlights',
-                    style: tt.titleMedium?.copyWith(
+                    style: tt.h4.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
                     ),
@@ -269,7 +270,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                 children: [
                   Text(
                     'Itinerary',
-                    style: tt.titleMedium?.copyWith(
+                    style: tt.h4.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
                     ),
@@ -375,7 +376,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
       bottomSheet: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
         decoration: BoxDecoration(
-          color: cs.surface,
+          color: cs.card,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
@@ -394,13 +395,13 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                   children: [
                     Text(
                       'Total price',
-                      style: tt.bodySmall?.copyWith(
-                        color: cs.onSurface.withOpacity(0.5),
+                      style: tt.small.copyWith(
+                        color: cs.cardForeground.withOpacity(0.5),
                       ),
                     ),
                     Text(
                       '\$1,250',
-                      style: tt.titleLarge?.copyWith(
+                      style: tt.h3.copyWith(
                         color: cs.primary,
                         fontWeight: FontWeight.bold,
                       ),
@@ -412,19 +413,11 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
               SizedBox(
                 width: 200,
                 height: 52,
-                child: ElevatedButton(
+                child: UnaButton(
                   onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: BxAppColors.primary,
-                    foregroundColor: Colors.white,
-                    padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
                   child: Text(
                     'Book This Trip',
-                    style: tt.labelLarge?.copyWith(
+                    style: tt.large.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
@@ -440,7 +433,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
   }
 
   Widget _highlightChip(BuildContext context, String label, IconData icon) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
@@ -454,9 +447,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             label,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w500,
-            ),
+            style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w500),
           ),
         ],
       ),
@@ -471,14 +462,14 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
     String meal,
     String hotel,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
 
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: cs.surface,
+        color: cs.card,
         borderRadius: BorderRadius.circular(12),
         border: Border(left: BorderSide(color: BxAppColors.primary, width: 4)),
       ),
@@ -497,7 +488,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Text(
                   'D$day',
-                  style: tt.bodySmall?.copyWith(
+                  style: tt.small.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
@@ -508,7 +499,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: tt.titleSmall?.copyWith(
+                  style: tt.h4.copyWith(
                     fontWeight: FontWeight.bold,
                     fontFamily: 'lao-mn',
                   ),
@@ -528,8 +519,8 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                   Expanded(
                     child: Text(
                       a,
-                      style: tt.bodySmall?.copyWith(
-                        color: cs.onSurface.withOpacity(0.7),
+                      style: tt.small.copyWith(
+                        color: cs.cardForeground.withOpacity(0.7),
                       ),
                     ),
                   ),
@@ -543,22 +534,26 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
               Icon(
                 Icons.restaurant,
                 size: 14,
-                color: cs.onSurface.withOpacity(0.5),
+                color: cs.cardForeground.withOpacity(0.5),
               ),
               const SizedBox(width: 4),
               Text(
                 meal,
-                style: tt.bodySmall?.copyWith(
-                  color: cs.onSurface.withOpacity(0.5),
+                style: tt.small.copyWith(
+                  color: cs.cardForeground.withOpacity(0.5),
                 ),
               ),
               const SizedBox(width: 16),
-              Icon(Icons.hotel, size: 14, color: cs.onSurface.withOpacity(0.5)),
+              Icon(
+                Icons.hotel,
+                size: 14,
+                color: cs.cardForeground.withOpacity(0.5),
+              ),
               const SizedBox(width: 4),
               Text(
                 hotel,
-                style: tt.bodySmall?.copyWith(
-                  color: cs.onSurface.withOpacity(0.5),
+                style: tt.small.copyWith(
+                  color: cs.cardForeground.withOpacity(0.5),
                 ),
               ),
             ],
@@ -575,14 +570,14 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
     required List<String> items,
     required IconData icon,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
 
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: cs.surface,
+        color: cs.card,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withOpacity(0.3)),
       ),
@@ -593,10 +588,7 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
             children: [
               Icon(icon, size: 16, color: color),
               const SizedBox(width: 6),
-              Text(
-                title,
-                style: tt.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-              ),
+              Text(title, style: tt.h4.copyWith(fontWeight: FontWeight.bold)),
             ],
           ),
           const SizedBox(height: 8),
@@ -611,8 +603,8 @@ class BxTripDetailWidgetMobile extends StatelessWidget {
                   Expanded(
                     child: Text(
                       item,
-                      style: tt.bodySmall?.copyWith(
-                        color: cs.onSurface.withOpacity(0.7),
+                      style: tt.small.copyWith(
+                        color: cs.cardForeground.withOpacity(0.7),
                       ),
                     ),
                   ),

@@ -4,8 +4,8 @@
 // Architecture: Presentation Layer - Custom Trip Screen
 // Purpose: Screen that delegates to mobile/tablet custom trip planning widgets
 
-import 'package:flutter/material.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:una/una.dart';
 import 'package:tayara/presentation/widgets/bx_custom_trip_widget/bx_custom_trip_widget_mobile.dart';
 import 'package:tayara/presentation/widgets/bx_custom_trip_widget/bx_custom_trip_widget_tablet.dart';
 
@@ -14,10 +14,12 @@ class BxCustomTripScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BxResponsiveBuilder(
-        mobileBuilder: (context) => const BxCustomTripWidgetMobile(),
-        tabletBuilder: (context) => const BxCustomTripWidgetTablet(),
+    return UnaScaffold(
+      body: ResponsiveBuilder(
+        builder: (context, breakpoint) =>
+            breakpoint >= UnaTheme.of(context).breakpoints.sm
+            ? const BxCustomTripWidgetTablet()
+            : const BxCustomTripWidgetMobile(),
       ),
     );
   }

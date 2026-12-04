@@ -4,9 +4,9 @@
 // Architecture: Presentation Layer - Enter Phone Screen
 // Purpose: Screen that delegates to mobile/tablet phone entry widgets
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:una/una.dart';
 import 'package:tayara/injection/bx_dependency_injector.dart';
 import 'package:tayara/presentation/bloc/bx_enter_phone_controller/bx_enter_phone_controller_bloc.dart';
 import 'package:tayara/presentation/widgets/bx_enter_phone_widget/bx_enter_phone_widget_mobile.dart';
@@ -21,9 +21,11 @@ class BxEnterPhoneScreen extends StatelessWidget {
       create: (_) => BxEnterPhoneControllerBloc(
         useCase: BxDependencyInjector.instance.get(),
       ),
-      child: BxResponsiveBuilder(
-        mobileBuilder: (context) => const BxEnterPhoneWidgetMobile(),
-        tabletBuilder: (context) => const BxEnterPhoneWidgetTablet(),
+      child: ResponsiveBuilder(
+        builder: (context, breakpoint) =>
+            breakpoint >= UnaTheme.of(context).breakpoints.sm
+            ? const BxEnterPhoneWidgetTablet()
+            : const BxEnterPhoneWidgetMobile(),
       ),
     );
   }

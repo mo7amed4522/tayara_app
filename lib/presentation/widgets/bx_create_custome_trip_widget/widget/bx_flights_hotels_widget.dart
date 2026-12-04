@@ -6,10 +6,11 @@
 
 // ignore_for_file: use_build_context_synchronously, deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_create_custome_trip_screen_controller/bx_create_custome_trip_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxFlightsHotelsWidget extends StatelessWidget {
   const BxFlightsHotelsWidget({super.key});
@@ -23,7 +24,7 @@ class BxFlightsHotelsWidget extends StatelessWidget {
       builder: (context, state) {
         if (state.status == BxCreateCustomTripStatus.initial ||
             state.status == BxCreateCustomTripStatus.loading) {
-          return const Center(child: CircularProgressIndicator());
+          return const Center(child: UnaSpinner());
         }
 
         if (state.status == BxCreateCustomTripStatus.failure) {
@@ -39,7 +40,7 @@ class BxFlightsHotelsWidget extends StatelessWidget {
                     style: TextStyle(color: Colors.grey.shade700),
                   ),
                   const SizedBox(height: 12),
-                  ElevatedButton(
+                  UnaButton(
                     onPressed: () => context
                         .read<BxCreateCustomTripScreenControllerBloc>()
                         .add(
@@ -47,10 +48,6 @@ class BxFlightsHotelsWidget extends StatelessWidget {
                             state.destinationCountryId ?? 0,
                           ),
                         ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: BxAppColors.primary,
-                      foregroundColor: Colors.white,
-                    ),
                     child: const Text('Retry'),
                   ),
                 ],

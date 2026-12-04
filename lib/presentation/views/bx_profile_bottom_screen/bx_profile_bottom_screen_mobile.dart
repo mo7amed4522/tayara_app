@@ -6,13 +6,16 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/routes/bx_app_routes.dart';
 import 'package:tayara/core/routes/bx_route_names.dart';
+
 import '../../bloc/bx_profile_bottom_screen_controller/bx_profile_bottom_screen_controller_bloc.dart';
 import '../../bloc/bx_theme_controller/bx_theme_controller_bloc.dart';
+
+import 'package:una/una.dart';
 
 class BxProfileBottomScreenMobile extends StatelessWidget {
   const BxProfileBottomScreenMobile({super.key});
@@ -30,7 +33,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
   // LOGGED OUT STATE
   // ===========================================================================
   Widget _buildLoggedOutState(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Column(
       children: [
@@ -62,7 +65,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                         Text(
                           'Log in to start your journey',
                           textAlign: TextAlign.center,
-                          style: theme.textTheme.titleMedium?.copyWith(
+                          style: theme.textTheme.h4.copyWith(
                             fontWeight: FontWeight.bold,
                             fontFamily: 'lao-mn',
                           ),
@@ -70,8 +73,8 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                         Text(
                           'Access your trips, payments, and saved experiences',
                           textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onBackground.withOpacity(
+                          style: theme.textTheme.p.copyWith(
+                            color: theme.colorScheme.foreground.withOpacity(
                               0.7,
                             ),
                             fontSize: 14,
@@ -82,23 +85,15 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                         SizedBox(
                           width: 324,
                           height: 48,
-                          child: ElevatedButton(
+                          child: UnaButton(
                             onPressed: () => BxAppRouter.pushReplacement(
                               context,
                               BxRouteNames.bxLoginScreen,
                             ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: theme.colorScheme.primary,
-                              foregroundColor: theme.colorScheme.onPrimary,
-                              padding: EdgeInsets.zero,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(24),
-                              ),
-                            ),
                             child: Text(
                               'Log In / Sign Up',
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: theme.colorScheme.onPrimary,
+                              style: theme.textTheme.large.copyWith(
+                                color: theme.colorScheme.primaryForeground,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -114,7 +109,9 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                           trailing: Icon(
                             Icons.lock,
                             size: 18,
-                            color: theme.colorScheme.onSurface.withOpacity(0.6),
+                            color: theme.colorScheme.cardForeground.withOpacity(
+                              0.6,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -127,7 +124,9 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                           trailing: Icon(
                             Icons.lock,
                             size: 18,
-                            color: theme.colorScheme.onSurface.withOpacity(0.6),
+                            color: theme.colorScheme.cardForeground.withOpacity(
+                              0.6,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -142,7 +141,9 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                                 ? Icons.light_mode_outlined
                                 : Icons.dark_mode_outlined,
                             size: 18,
-                            color: theme.colorScheme.onSurface.withOpacity(0.6),
+                            color: theme.colorScheme.cardForeground.withOpacity(
+                              0.6,
+                            ),
                           ),
                           onTap: () {
                             final isDark = context
@@ -169,7 +170,9 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                           trailing: Icon(
                             Icons.keyboard_arrow_down,
                             size: 20,
-                            color: theme.colorScheme.onSurface.withOpacity(0.6),
+                            color: theme.colorScheme.cardForeground.withOpacity(
+                              0.6,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 32),
@@ -177,7 +180,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             'Settings & Support',
-                            style: theme.textTheme.titleMedium?.copyWith(
+                            style: theme.textTheme.h4.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -232,7 +235,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
     required Widget trailing,
     VoidCallback? onTap,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return InkWell(
       onTap: onTap,
@@ -241,7 +244,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
         height: 60,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
+          color: theme.colorScheme.card,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -264,9 +267,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 text,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w500),
               ),
               const Spacer(),
               trailing,
@@ -284,7 +285,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
     required String text,
     required Widget trailing,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
@@ -295,7 +296,7 @@ class BxProfileBottomScreenMobile extends StatelessWidget {
           children: [
             Icon(icon, size: 20, color: iconColor),
             const SizedBox(width: 12),
-            Text(text, style: theme.textTheme.bodyMedium),
+            Text(text, style: theme.textTheme.p),
             const Spacer(),
             trailing,
           ],
@@ -313,7 +314,7 @@ class _LoggedInProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return BlocListener<
       BxProfileBottomScreenControllerBloc,
@@ -372,7 +373,7 @@ class _LoggedInProfileView extends StatelessWidget {
                         child: Center(
                           child: Text(
                             'Profile',
-                            style: theme.textTheme.titleMedium?.copyWith(
+                            style: theme.textTheme.h4.copyWith(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
                             ),
@@ -441,7 +442,7 @@ class _LoggedInProfileView extends StatelessWidget {
                         Center(
                           child: Text(
                             fullName,
-                            style: theme.textTheme.titleLarge?.copyWith(
+                            style: theme.textTheme.h3.copyWith(
                               fontWeight: FontWeight.bold,
                               fontSize: 20,
                             ),
@@ -451,9 +452,7 @@ class _LoggedInProfileView extends StatelessWidget {
                       Center(
                         child: Text(
                           email,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: Colors.grey,
-                          ),
+                          style: theme.textTheme.p.copyWith(color: Colors.grey),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -532,7 +531,7 @@ class _LoggedInProfileView extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
                         child: Text(
                           'Settings & Support',
-                          style: theme.textTheme.titleMedium?.copyWith(
+                          style: theme.textTheme.h4.copyWith(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),
@@ -631,9 +630,7 @@ class _LoggedInProfileView extends StatelessWidget {
                             ? const SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
+                                child: UnaSpinner(strokeWidth: 2),
                               )
                             : const Icon(
                                 Icons.chevron_right,
@@ -659,21 +656,18 @@ class _LoggedInProfileView extends StatelessWidget {
     String label,
     Color color,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       children: [
         Text(
           value,
-          style: theme.textTheme.headlineSmall?.copyWith(
+          style: theme.textTheme.h3.copyWith(
             color: color,
             fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          label,
-          style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
-        ),
+        Text(label, style: theme.textTheme.small.copyWith(color: Colors.grey)),
       ],
     );
   }
@@ -686,7 +680,7 @@ class _LoggedInProfileView extends StatelessWidget {
     required String text,
     required Widget trailing,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // ✅ Wrap ListTile in Material so ink renders on top of any ancestor
     //    DecoratedBox instead of being hidden underneath it.
     return Material(
@@ -699,9 +693,7 @@ class _LoggedInProfileView extends StatelessWidget {
         ),
         title: Text(
           text,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w500,
-          ),
+          style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w500),
         ),
         trailing: trailing,
         onTap: () {},
@@ -718,17 +710,14 @@ class _LoggedInProfileView extends StatelessWidget {
     required Widget trailing,
     VoidCallback? onTap,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // ✅ Wrap ListTile in Material so ink renders on top of any ancestor
     //    DecoratedBox instead of being hidden underneath it.
     return Material(
       type: MaterialType.transparency,
       child: ListTile(
         leading: Icon(icon, color: iconColor),
-        title: Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(color: textColor),
-        ),
+        title: Text(text, style: theme.textTheme.p.copyWith(color: textColor)),
         trailing: trailing,
         onTap: onTap ?? () {},
       ),

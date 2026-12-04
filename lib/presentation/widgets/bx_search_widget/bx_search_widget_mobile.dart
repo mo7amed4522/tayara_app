@@ -8,13 +8,13 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/domain/model/response/bx_custom_search_response.dart';
 import 'package:tayara/presentation/bloc/bx_search_screen_controller/bx_search_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxSearchWidgetMobile extends StatelessWidget {
   final String initialKeyword;
@@ -34,7 +34,7 @@ class BxSearchWidgetMobile extends StatelessWidget {
       });
     }
 
-    return Scaffold(
+    return UnaScaffold(
       body: SafeArea(
         child:
             BlocBuilder<
@@ -68,9 +68,7 @@ class BxSearchWidgetMobile extends StatelessWidget {
                             if (isLoading)
                               const Padding(
                                 padding: EdgeInsets.symmetric(vertical: 40),
-                                child: Center(
-                                  child: CircularProgressIndicator(),
-                                ),
+                                child: Center(child: UnaSpinner()),
                               ),
                             if (hasError)
                               _EmptyOrError(
@@ -181,12 +179,12 @@ class _SearchPalette {
   });
 
   factory _SearchPalette.of(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final scheme = Theme.of(context).colorScheme;
+    final isDark = UnaTheme.of(context).brightness == Brightness.dark;
+    final scheme = UnaTheme.of(context).colorScheme;
     return _SearchPalette(
       isDark: isDark,
-      surface: scheme.surface,
-      cardSurface: scheme.surface,
+      surface: scheme.card,
+      cardSurface: scheme.card,
       imagePlaceholder: isDark
           ? BxAppColors.darkSurface
           : const Color(0xFFF3F4F6),
@@ -253,16 +251,14 @@ class _SearchTopBarState extends State<_SearchTopBar> {
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Row(
         children: [
-          IconButton(
+          UnaIconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: Icon(Icons.arrow_back, color: p.textPrimary),
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
           ),
           Expanded(
             child: SizedBox(
               height: 36,
-              child: TextField(
+              child: UnaTextField(
                 controller: _controller,
                 autofocus: _controller.text.isEmpty,
                 onChanged: _onChanged,
@@ -273,44 +269,23 @@ class _SearchTopBarState extends State<_SearchTopBar> {
                   fontFamily: 'lao-mn',
                   color: p.textPrimary,
                 ),
-                decoration: InputDecoration(
-                  hintText: 'Search',
-                  hintStyle: TextStyle(
+                placeholder: Text(
+                  'Search',
+                  style: TextStyle(
                     fontSize: 14,
                     fontFamily: 'lao-mn',
                     color: p.iconMuted,
                   ),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                  isDense: true,
-                  filled: true,
-                  fillColor: p.surface,
-                  suffixIcon: Icon(Icons.search, size: 16, color: p.textMuted),
-                  suffixIconConstraints: const BoxConstraints(
-                    minWidth: 36,
-                    minHeight: 36,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: p.border),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: p.border),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: BxAppColors.primary),
-                  ),
                 ),
+                trailing: Icon(Icons.search, size: 16, color: p.textMuted),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
             ),
           ),
           const SizedBox(width: 8),
-          IconButton(
+          UnaIconButton(
             onPressed: () {},
             icon: Image.asset(BxAppConstant.sliderIcon, width: 24, height: 24),
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
           ),
         ],
       ),
@@ -330,7 +305,7 @@ class _SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          fontSize: 10.sp,
+          fontSize: 10,
           fontWeight: FontWeight.w600,
           color: _SearchPalette.of(context).textPrimary,
           fontFamily: 'lao-mn',
@@ -433,23 +408,7 @@ class _AgentCard extends StatelessWidget {
           SizedBox(
             width: 80,
             height: 28,
-            child: ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: BxAppColors.primary,
-                foregroundColor: Colors.white,
-                padding: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'lao-mn',
-                ),
-              ),
-              child: const Text('View Trips'),
-            ),
+            child: UnaButton(onPressed: () {}, child: const Text('View Trips')),
           ),
         ],
       ),
@@ -523,7 +482,7 @@ class _TripPackageCard extends StatelessWidget {
 
     return Center(
       child: Container(
-        width: MediaQuery.of(context).size.width - 20.sp,
+        width: MediaQuery.of(context).size.width - 20,
         constraints: const BoxConstraints(minHeight: 351),
         decoration: BoxDecoration(
           color: p.cardSurface,
@@ -651,16 +610,8 @@ class _TripPackageCard extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     height: 37,
-                    child: ElevatedButton(
+                    child: UnaButton(
                       onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: BxAppColors.primary,
-                        foregroundColor: BxAppColors.onPrimary,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
                       child: const Text(
                         'View Details',
                         style: TextStyle(
@@ -804,17 +755,8 @@ class _SimilarDestinationCard extends StatelessWidget {
                 child: SizedBox(
                   width: 250,
                   height: 32,
-                  child: ElevatedButton(
+                  child: UnaButton(
                     onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: BxAppColors.primary,
-                      foregroundColor: BxAppColors.onPrimary,
-                      elevation: 0,
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
                     child: const Text(
                       'Explore',
                       style: TextStyle(

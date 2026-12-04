@@ -7,14 +7,14 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/domain/model/response/bx_active_top_banner_ads_response.dart';
 import 'package:tayara/domain/model/response/bx_get_explore_trips_response.dart';
 import 'package:tayara/presentation/bloc/bx_explore_bottom_screen_controller/bx_explore_bottom_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxExploreBottomScreenMobile extends StatelessWidget {
   const BxExploreBottomScreenMobile({super.key});
@@ -30,31 +30,31 @@ class _ExploreBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
-        children: [
-          // Top bar: search + filter
-          const _TopBar(),
-          const SizedBox(height: 12),
-          // Scrollable content
-          Expanded(
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(child: const _HeroCarousel()),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                const _ExploreByThemeSliver(),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                const _PopularRightNowSliver(),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                const _TrustedAgenciesSliver(),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-              ],
-            ),
+    return Column(
+      children: [
+        // Top bar: search + filter
+        SizedBox(height: MediaQuery.of(context).padding.top),
+        const _TopBar(),
+        const SizedBox(height: 12),
+        // Scrollable content
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: const _HeroCarousel()),
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const _ExploreByThemeSliver(),
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const _PopularRightNowSliver(),
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const _TrustedAgenciesSliver(),
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            ],
           ),
-          // Bottom CTA bar
-          const _BottomCtaBar(),
-        ],
-      ),
+        ),
+        // Bottom CTA bar
+        const _BottomCtaBar(),
+        SizedBox(height: MediaQuery.of(context).padding.bottom),
+      ],
     );
   }
 }
@@ -68,7 +68,7 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -78,43 +78,26 @@ class _TopBar extends StatelessWidget {
           SizedBox(
             width: MediaQuery.of(context).size.width - 105,
             height: 48,
-            child: TextField(
+            child: UnaTextField(
               style: TextStyle(
-                color: colorScheme.onSurface,
+                color: colorScheme.cardForeground,
                 fontSize: 14,
                 fontFamily: 'Poppins',
               ),
-              decoration: InputDecoration(
-                hintText: 'Search destinations or experiences..',
-                hintStyle: TextStyle(
-                  color: colorScheme.onSurface.withOpacity(0.4),
+              placeholder: Text(
+                'Search destinations or experiences..',
+                style: TextStyle(
+                  color: colorScheme.cardForeground.withOpacity(0.4),
                   fontSize: 14,
                   fontFamily: 'Poppins',
                 ),
-                suffixIcon: Icon(
-                  Icons.search,
-                  color: colorScheme.onSurface.withOpacity(0.4),
-                  size: 20,
-                ),
-                filled: true,
-                fillColor: colorScheme.surface,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 0,
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide.none,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide.none,
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide(color: BxAppColors.primary, width: 2),
-                ),
               ),
+              trailing: Icon(
+                Icons.search,
+                color: colorScheme.cardForeground.withOpacity(0.4),
+                size: 20,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
             ),
           ),
           const SizedBox(width: 25),
@@ -123,13 +106,13 @@ class _TopBar extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSecondary,
+              color: UnaTheme.of(context).colorScheme.secondaryForeground,
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.filter_list,
               size: 16,
-              color: Theme.of(context).colorScheme.onBackground,
+              color: UnaTheme.of(context).colorScheme.foreground,
             ),
           ),
         ],
@@ -172,7 +155,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
         if (state.status == BxExploreBottomScreenControllerStatus.loading) {
           return const SizedBox(
             height: 180,
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: UnaSpinner()),
           );
         }
         if (state.status == BxExploreBottomScreenControllerStatus.failure) {
@@ -228,7 +211,7 @@ class _HeroPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Stack(
       children: [
@@ -271,7 +254,7 @@ class _HeroPageView extends StatelessWidget {
                         children: [
                           Text(
                             ad.overlayTitle ?? '',
-                            style: textTheme.titleMedium?.copyWith(
+                            style: textTheme.h4.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 17,
@@ -280,7 +263,7 @@ class _HeroPageView extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             ad.overlaySubtitle ?? '',
-                            style: textTheme.bodySmall?.copyWith(
+                            style: textTheme.small.copyWith(
                               color: Colors.white.withOpacity(0.9),
                               fontSize: 13,
                             ),
@@ -330,7 +313,7 @@ class _ExploreByThemeSliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return SliverToBoxAdapter(
       child: Column(
@@ -340,9 +323,7 @@ class _ExploreByThemeSliver extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'Explore by Theme',
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           const SizedBox(height: 12),
@@ -355,7 +336,7 @@ class _ExploreByThemeSliver extends StatelessWidget {
                   BxExploreBottomScreenControllerStatus.loading) {
                 return const SizedBox(
                   height: 200,
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: UnaSpinner()),
                 );
               }
               final topics = state.exploreTopics;
@@ -402,7 +383,7 @@ class _ThemeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(14),
@@ -454,7 +435,7 @@ class _ThemeCard extends StatelessWidget {
             child: Text(
               name,
               textAlign: TextAlign.center,
-              style: textTheme.labelSmall?.copyWith(
+              style: textTheme.caption.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
                 fontSize: 17,
@@ -476,7 +457,7 @@ class _PopularRightNowSliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return SliverToBoxAdapter(
       child: Column(
@@ -486,9 +467,7 @@ class _PopularRightNowSliver extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'Popular Right Now',
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           const SizedBox(height: 12),
@@ -501,7 +480,7 @@ class _PopularRightNowSliver extends StatelessWidget {
                   BxExploreBottomScreenControllerStatus.loading) {
                 return const SizedBox(
                   height: 180,
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: UnaSpinner()),
                 );
               }
               final trips = state.trendingTrips;
@@ -541,13 +520,13 @@ class _PopularTripCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       width: 200,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -594,16 +573,14 @@ class _PopularTripCard extends StatelessWidget {
               children: [
                 Text(
                   trip.name ?? '',
-                  style: textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: textTheme.small.copyWith(fontWeight: FontWeight.bold),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   trip.displayPrice != null ? '\$${trip.displayPrice}' : '\$0',
-                  style: textTheme.bodyMedium?.copyWith(
+                  style: textTheme.p.copyWith(
                     color: BxAppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -617,8 +594,8 @@ class _PopularTripCard extends StatelessWidget {
                       trip.rating != null
                           ? trip.rating!.toStringAsFixed(1)
                           : '0.0',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withOpacity(0.6),
+                      style: textTheme.small.copyWith(
+                        color: colorScheme.cardForeground.withOpacity(0.6),
                       ),
                     ),
                   ],
@@ -639,7 +616,7 @@ class _TrustedAgenciesSliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return SliverToBoxAdapter(
       child: Column(
@@ -649,9 +626,7 @@ class _TrustedAgenciesSliver extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'Trusted Agencies',
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           const SizedBox(height: 12),
@@ -675,7 +650,7 @@ class _TrustedAgenciesList extends StatelessWidget {
         if (state.status == BxExploreBottomScreenControllerStatus.loading) {
           return const SizedBox(
             height: 200,
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: UnaSpinner()),
           );
         }
         final agents = state.topAgents;
@@ -722,13 +697,13 @@ class _AgencyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       width: 180,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -780,10 +755,10 @@ class _AgencyCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             name,
-            style: textTheme.bodySmall?.copyWith(
+            style: textTheme.small.copyWith(
               fontWeight: FontWeight.bold,
               fontFamily: 'Poppins',
-              fontSize: 10.sp,
+              fontSize: 10,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -798,8 +773,8 @@ class _AgencyCard extends StatelessWidget {
               const SizedBox(width: 2),
               Text(
                 rating,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurface,
+                style: textTheme.small.copyWith(
+                  color: colorScheme.cardForeground,
                   fontFamily: 'Poppins',
                 ),
               ),
@@ -811,9 +786,8 @@ class _AgencyCard extends StatelessWidget {
               onPressed: () {},
               child: Text(
                 "View Agencies",
-                style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                style: UnaTheme.of(context).textTheme.small
+                    .copyWith(color: UnaTheme.of(context).colorScheme.primary),
               ),
             ),
           ),
@@ -830,12 +804,12 @@ class _BottomCtaBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
+        color: UnaTheme.of(context).colorScheme.card,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
@@ -849,8 +823,8 @@ class _BottomCtaBar extends StatelessWidget {
           Expanded(
             child: Text(
               "Didn't find what you need ?",
-              style: textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: textTheme.small.copyWith(
+                color: UnaTheme.of(context).colorScheme.cardForeground,
                 fontWeight: FontWeight.w100,
                 fontFamily: 'Poppins',
               ),
@@ -860,21 +834,8 @@ class _BottomCtaBar extends StatelessWidget {
           SizedBox(
             width: 180,
             height: 40,
-            child: ElevatedButton(
+            child: UnaButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: BxAppColors.primary,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Poppins',
-                ),
-              ),
               child: Row(
                 children: [
                   Image.asset(BxAppConstant.buildCustomTrip),

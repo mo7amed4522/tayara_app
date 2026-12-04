@@ -11,7 +11,7 @@ import 'package:tayara/core/utils/bx_push_token_helper.dart';
 import 'package:tayara/data/data_source/local/bx_shared_preferences_datasource.dart';
 import 'package:tayara/domain/usecase/bx_upsert_push_token_usecase.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'bx_splash_screen_controller_state.dart';

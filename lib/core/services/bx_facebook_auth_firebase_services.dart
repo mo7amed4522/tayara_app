@@ -23,6 +23,7 @@ import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// Returns `true` when running on the iOS simulator.
 bool get _isSimulator =>
@@ -137,6 +138,14 @@ class BxFacebookAuthFirebaseServices {
   ///   failed (e.g. account disabled, invalid token).
   /// - Generic exceptions – unexpected errors.
   Future<BxFacebookAuthResult> signIn() async {
+    final facebookAppId = dotenv.env['FACEBOOK_APP_ID']?.trim();
+    if (facebookAppId == null ||
+        facebookAppId.isEmpty ||
+        facebookAppId.contains('{YOUR_FACEBOOK_APP_ID}')) {
+      return BxFacebookAuthResult.failure(
+        'Facebook Sign-In is not configured. Add FACEBOOK_APP_ID to .env and rebuild the app.',
+      );
+    }
     if (_isSimulator) {
       return BxFacebookAuthResult.failure(
         'Facebook Sign‑In is not available on the iOS simulator. Please use a physical device.',

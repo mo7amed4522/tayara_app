@@ -21,7 +21,7 @@ library;
 
 import 'package:tayara/core/routes/bx_route_generator.dart';
 import 'package:tayara/core/routes/bx_route_names.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The application's main router, implemented as a singleton.
 ///
@@ -90,9 +90,8 @@ class BxAppRouter {
     Object? arguments,
     OnNavigationFailure? onFailure,
   }) {
-    return Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil<T>(routeName, predicate, arguments: arguments);
+    return Navigator.of(context)
+        .pushNamedAndRemoveUntil<T>(routeName, predicate, arguments: arguments);
   }
 
   /// Pops the current route off the navigator stack, optionally returning

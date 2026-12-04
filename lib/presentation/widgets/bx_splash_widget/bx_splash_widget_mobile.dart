@@ -6,7 +6,7 @@
 
 // ignore_for_file: unnecessary_null_comparison, use_build_context_synchronously, deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
@@ -14,13 +14,14 @@ import 'package:tayara/core/routes/bx_app_routes.dart';
 import 'package:tayara/core/routes/bx_route_names.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_splash_screen_controller/bx_splash_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxSplashWidgetMobile extends StatelessWidget {
   const BxSplashWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = UnaTheme.of(context).brightness == Brightness.dark;
 
     // Theme-aware gradient: transparent at top, background colour at bottom.
     // This keeps the sky visible while ensuring text/logo contrast.

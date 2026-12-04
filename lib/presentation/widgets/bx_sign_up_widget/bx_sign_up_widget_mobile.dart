@@ -6,19 +6,20 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxSignUpWidgetMobile extends StatelessWidget {
   const BxSignUpWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: cs.background,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -37,7 +38,7 @@ class BxSignUpWidgetMobile extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Create Account',
-                  style: tt.titleLarge?.copyWith(
+                  style: tt.h3.copyWith(
                     fontWeight: FontWeight.bold,
                     fontFamily: 'lao-mn',
                   ),
@@ -45,8 +46,8 @@ class BxSignUpWidgetMobile extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   'Join us and start your journey',
-                  style: tt.bodyMedium?.copyWith(
-                    color: cs.onSurface.withOpacity(0.6),
+                  style: tt.p.copyWith(
+                    color: cs.cardForeground.withOpacity(0.6),
                   ),
                 ),
                 const SizedBox(height: 32),
@@ -113,19 +114,11 @@ class BxSignUpWidgetMobile extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   height: 52,
-                  child: ElevatedButton(
+                  child: UnaButton(
                     onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: BxAppColors.primary,
-                      foregroundColor: Colors.white,
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
                     child: Text(
                       'Sign Up',
-                      style: tt.labelLarge?.copyWith(
+                      style: tt.large.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'lao-mn',
@@ -139,19 +132,23 @@ class BxSignUpWidgetMobile extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Divider(color: cs.onSurface.withOpacity(0.15)),
+                      child: UnaDivider(
+                        color: cs.cardForeground.withOpacity(0.15),
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         'or',
-                        style: tt.bodySmall?.copyWith(
-                          color: cs.onSurface.withOpacity(0.5),
+                        style: tt.small.copyWith(
+                          color: cs.cardForeground.withOpacity(0.5),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: Divider(color: cs.onSurface.withOpacity(0.15)),
+                      child: UnaDivider(
+                        color: cs.cardForeground.withOpacity(0.15),
+                      ),
                     ),
                   ],
                 ),
@@ -176,8 +173,8 @@ class BxSignUpWidgetMobile extends StatelessWidget {
                   children: [
                     Text(
                       'Already have an account?',
-                      style: tt.bodyMedium?.copyWith(
-                        color: cs.onSurface.withOpacity(0.6),
+                      style: tt.p.copyWith(
+                        color: cs.cardForeground.withOpacity(0.6),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -185,7 +182,7 @@ class BxSignUpWidgetMobile extends StatelessWidget {
                       onTap: () {},
                       child: Text(
                         'Log In',
-                        style: tt.bodyMedium?.copyWith(
+                        style: tt.p.copyWith(
                           color: BxAppColors.primary,
                           fontWeight: FontWeight.bold,
                         ),
@@ -203,8 +200,8 @@ class BxSignUpWidgetMobile extends StatelessWidget {
 
   Widget _buildField(
     BuildContext context,
-    TextTheme tt,
-    ColorScheme cs,
+    UnaTextTheme tt,
+    UnaColorScheme cs,
     String label,
     IconData icon, {
     String? hint,
@@ -216,8 +213,8 @@ class BxSignUpWidgetMobile extends StatelessWidget {
       children: [
         Text(
           label,
-          style: tt.bodySmall?.copyWith(
-            color: cs.onSurface.withOpacity(0.6),
+          style: tt.small.copyWith(
+            color: cs.cardForeground.withOpacity(0.6),
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -227,16 +224,16 @@ class BxSignUpWidgetMobile extends StatelessWidget {
           keyboardType: keyboardType,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: tt.bodySmall?.copyWith(
-              color: cs.onSurface.withOpacity(0.4),
+            hintStyle: tt.small.copyWith(
+              color: cs.cardForeground.withOpacity(0.4),
             ),
             prefixIcon: Icon(
               icon,
               size: 20,
-              color: cs.onSurface.withOpacity(0.4),
+              color: cs.cardForeground.withOpacity(0.4),
             ),
             filled: true,
-            fillColor: cs.surface,
+            fillColor: cs.card,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
@@ -244,7 +241,7 @@ class BxSignUpWidgetMobile extends StatelessWidget {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: cs.onSurface.withOpacity(0.12),
+                color: cs.cardForeground.withOpacity(0.12),
                 width: 1,
               ),
             ),

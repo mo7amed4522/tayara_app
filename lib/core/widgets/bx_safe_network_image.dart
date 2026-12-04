@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:una/una.dart';
 
 class BxSafeNetworkImage extends StatelessWidget {
   const BxSafeNetworkImage({
@@ -25,7 +26,7 @@ class BxSafeNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = UnaTheme.of(context).colorScheme;
 
     Widget fallbackWidget = Image.asset(
       fallbackAsset,
@@ -35,13 +36,9 @@ class BxSafeNetworkImage extends StatelessWidget {
       errorBuilder: (_, _, _) => Container(
         width: width,
         height: height,
-        color: cs.surface,
+        color: cs.muted,
         alignment: Alignment.center,
-        child: Icon(
-          fallbackIcon,
-          size: 24,
-          color: cs.onSurface.withValues(alpha: 0.3),
-        ),
+        child: Icon(fallbackIcon, size: 24, color: cs.mutedForeground),
       ),
     );
 
@@ -59,12 +56,12 @@ class BxSafeNetworkImage extends StatelessWidget {
               return Container(
                 width: width,
                 height: height,
-                color: cs.surface,
+                color: cs.muted,
                 alignment: Alignment.center,
                 child: const SizedBox(
                   width: 18,
                   height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+                  child: UnaSpinner(strokeWidth: 2),
                 ),
               );
             },

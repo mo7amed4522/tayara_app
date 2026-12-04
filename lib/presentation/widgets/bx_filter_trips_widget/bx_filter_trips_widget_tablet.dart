@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Filter Trips Widget (Tablet)
 // Purpose: Tablet UI for filter trips screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_filter_trips_widget/bx_filter_trips_widget_mobile.dart';
 
 class BxFilterTripsWidgetTablet extends StatelessWidget {

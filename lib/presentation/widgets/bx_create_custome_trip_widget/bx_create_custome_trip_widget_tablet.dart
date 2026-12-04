@@ -6,7 +6,7 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_create_custome_trip_screen_controller/bx_create_custome_trip_screen_controller_bloc.dart';
@@ -15,23 +15,24 @@ import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget
 import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget/bx_activities_widget.dart';
 import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget/bx_itinerary_widget.dart';
 import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget/bx_review_widget.dart';
+import 'package:una/una.dart';
 
 class BxCreateCustomTripWidgetTablet extends StatelessWidget {
   const BxCreateCustomTripWidgetTablet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = UnaTheme.of(context).colorScheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: cs.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: const Text(
           'Custom Trip Planning',
           style: TextStyle(fontFamily: 'lao-mn', fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        leading: IconButton(
+        leading: UnaIconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
@@ -165,23 +166,12 @@ class BxCreateCustomTripWidgetTablet extends StatelessWidget {
                                 ],
                               ),
                               if (state.currentStep < 5)
-                                ElevatedButton(
+                                UnaButton(
                                   onPressed: () => context
                                       .read<
                                         BxCreateCustomTripScreenControllerBloc
                                       >()
                                       .add(BxGoToStep(state.currentStep + 1)),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: BxAppColors.primary,
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 48,
-                                      vertical: 16,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
                                   child: const Text(
                                     'Next Step',
                                     style: TextStyle(
@@ -191,23 +181,12 @@ class BxCreateCustomTripWidgetTablet extends StatelessWidget {
                                   ),
                                 )
                               else
-                                ElevatedButton(
+                                UnaButton(
                                   onPressed: () => context
                                       .read<
                                         BxCreateCustomTripScreenControllerBloc
                                       >()
                                       .add(const BxSubmitBookingRequest()),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: BxAppColors.primary,
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 48,
-                                      vertical: 16,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
                                   child: const Text(
                                     'Request booking',
                                     style: TextStyle(

@@ -5,10 +5,9 @@
 // Purpose: Verify the app widget tree renders without crashing
 //          after dependency injection is initialised.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tayara/bx_app_widget.dart';
 import 'package:tayara/core/network/bx_api_endpoints.dart';

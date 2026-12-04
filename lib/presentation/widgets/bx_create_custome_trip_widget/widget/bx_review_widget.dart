@@ -6,17 +6,18 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_create_custome_trip_screen_controller/bx_create_custome_trip_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxReviewWidget extends StatelessWidget {
   const BxReviewWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final tt = UnaTheme.of(context).textTheme;
     const price = BxCreateCustomTripScreenControllerState.formatPrice;
 
     return BlocListener<
@@ -63,20 +64,13 @@ class BxReviewWidget extends StatelessWidget {
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
+                  child: UnaButton(
                     onPressed: () {
                       Navigator.pop(ctx); // Close dialog
                       Navigator.of(context).popUntil(
                         (route) => route.isFirst,
                       ); // Back to Home Screen
                     },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: BxAppColors.primary,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                    ),
                     child: const Text(
                       'Got it!',
                       style: TextStyle(
@@ -102,7 +96,7 @@ class BxReviewWidget extends StatelessWidget {
               builder: (context, state) {
                 if (state.status == BxCreateCustomTripStatus.initial ||
                     state.status == BxCreateCustomTripStatus.loading) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: UnaSpinner());
                 }
 
                 if (state.status == BxCreateCustomTripStatus.failure) {
@@ -118,7 +112,7 @@ class BxReviewWidget extends StatelessWidget {
                             style: TextStyle(color: Colors.grey.shade700),
                           ),
                           const SizedBox(height: 12),
-                          ElevatedButton(
+                          UnaButton(
                             onPressed: () => context
                                 .read<BxCreateCustomTripScreenControllerBloc>()
                                 .add(
@@ -126,10 +120,6 @@ class BxReviewWidget extends StatelessWidget {
                                     state.destinationCountryId ?? 0,
                                   ),
                                 ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: BxAppColors.primary,
-                              foregroundColor: Colors.white,
-                            ),
                             child: const Text('Retry'),
                           ),
                         ],
@@ -146,7 +136,7 @@ class BxReviewWidget extends StatelessWidget {
                   children: [
                     Text(
                       'Review & Confirm',
-                      style: tt.titleLarge?.copyWith(
+                      style: tt.h3.copyWith(
                         fontWeight: FontWeight.bold,
                         fontFamily: 'lao-mn',
                       ),
@@ -323,7 +313,7 @@ class BxReviewWidget extends StatelessWidget {
                             label: 'Add-ons',
                             value: price(state.addOnsEstimate),
                           ),
-                          const Divider(height: 24),
+                          const UnaDivider(),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

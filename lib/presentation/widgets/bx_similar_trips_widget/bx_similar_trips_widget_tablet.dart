@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Similar Trips Widget (Tablet)
 // Purpose: Tablet UI for similar trips screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_similar_trips_widget/bx_similar_trips_widget_mobile.dart';
 
 class BxSimilarTripsWidgetTablet extends StatelessWidget {

@@ -8,9 +8,9 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:una/una.dart';
 import 'package:tayara/domain/usecase/bx_update_user_data_usecase.dart';
 import 'package:tayara/injection/bx_dependency_injector.dart';
 import 'package:tayara/presentation/bloc/bx_update_profile_screen_controller/bx_update_profile_screen_controller_bloc.dart';
@@ -36,35 +36,35 @@ class BxUpdateProfileScreen extends StatelessWidget {
             listener: (context, state) {
               if (state.status ==
                   BxUpdateProfileScreenControllerStatus.success) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Profile updated successfully'),
-                    backgroundColor: Colors.green,
+                UnaToaster.of(context).show(
+                  const UnaToast(
+                    title: Text('Profile updated successfully'),
+                    variant: UnaToastVariant.success,
                   ),
                 );
                 Navigator.of(context).maybePop();
               } else if (state.status ==
                   BxUpdateProfileScreenControllerStatus.failure) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.errorMessage ?? 'Update failed'),
-                    backgroundColor: Colors.red,
+                UnaToaster.of(context).show(
+                  UnaToast(
+                    title: Text(state.errorMessage ?? 'Update failed'),
+                    variant: UnaToastVariant.destructive,
                   ),
                 );
               }
             },
             builder: (context, state) {
-              return Scaffold(
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              return UnaScaffold(
+                backgroundColor: UnaTheme.of(context).colorScheme.background,
                 appBar: _buildAppBar(
-                  Theme.of(context),
+                  UnaTheme.of(context),
                   context.read<BxUpdateProfileScreenControllerBloc>(),
                 ),
-                body: BxResponsiveBuilder(
-                  mobileBuilder: (context) =>
-                      const BxUpdateProfileScreenBodyMobile(),
-                  tabletBuilder: (context) =>
-                      const BxUpdateProfileScreenBodyTablet(),
+                body: ResponsiveBuilder(
+                  builder: (context, breakpoint) =>
+                      breakpoint >= UnaTheme.of(context).breakpoints.sm
+                      ? const BxUpdateProfileScreenBodyTablet()
+                      : const BxUpdateProfileScreenBodyMobile(),
                 ),
               );
             },
@@ -73,18 +73,16 @@ class BxUpdateProfileScreen extends StatelessWidget {
   }
 }
 
-PreferredSizeWidget _buildAppBar(
-  ThemeData theme,
+Widget _buildAppBar(
+  UnaThemeData theme,
   BxUpdateProfileScreenControllerBloc bloc,
 ) {
-  return AppBar(
+  return UnaAppBar(
     title: const Text('Edit Profile'),
     centerTitle: true,
-    elevation: 0,
-    backgroundColor: theme.scaffoldBackgroundColor,
-    foregroundColor: theme.colorScheme.onBackground,
+    backgroundColor: theme.colorScheme.background,
     actions: [
-      IconButton(
+      UnaIconButton(
         onPressed: () => bloc.add(const BxResetUpdateProfileEvent()),
         icon: const Icon(Icons.refresh),
         tooltip: 'Reset changes',

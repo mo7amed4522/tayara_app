@@ -6,21 +6,23 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/core/widgets/bx_safe_network_image.dart';
 import 'package:tayara/domain/model/response/bx_agent_profile_details_response.dart';
 import 'package:tayara/presentation/bloc/bx_agencies_detail_screen_controller/bx_agencies_detail_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxAgenciesWidgetMobile extends StatelessWidget {
   const BxAgenciesWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = UnaTheme.of(context).colorScheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: cs.background,
       body:
           BlocBuilder<
@@ -31,7 +33,7 @@ class BxAgenciesWidgetMobile extends StatelessWidget {
               switch (state.status) {
                 case BxAgenciesDetailScreenControllerStatus.initial:
                 case BxAgenciesDetailScreenControllerStatus.loading:
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: UnaSpinner());
                 case BxAgenciesDetailScreenControllerStatus.failure:
                   return _ErrorView(
                     message: state.errorMessage ?? 'Something went wrong',
@@ -85,7 +87,7 @@ class _HeroSliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = UnaTheme.of(context).colorScheme;
     return SliverAppBar(
       expandedHeight: 220,
       pinned: true,
@@ -94,11 +96,15 @@ class _HeroSliver extends StatelessWidget {
       leading: Container(
         margin: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.35),
+          color: CupertinoColors.black.withOpacity(0.35),
           shape: BoxShape.circle,
         ),
-        child: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 22),
+        child: UnaIconButton(
+          icon: const Icon(
+            CupertinoIcons.back,
+            color: CupertinoColors.white,
+            size: 22,
+          ),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
       ),
@@ -106,11 +112,15 @@ class _HeroSliver extends StatelessWidget {
         Container(
           margin: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.35),
+            color: CupertinoColors.black.withOpacity(0.35),
             shape: BoxShape.circle,
           ),
-          child: IconButton(
-            icon: const Icon(Icons.share, color: Colors.white, size: 20),
+          child: UnaIconButton(
+            icon: const Icon(
+              CupertinoIcons.share,
+              color: CupertinoColors.white,
+              size: 20,
+            ),
             onPressed: () {},
           ),
         ),
@@ -136,8 +146,8 @@ class _AgencyHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     final name = agent.companyName ?? '';
     final location = [
@@ -169,14 +179,14 @@ class _AgencyHeader extends StatelessWidget {
                           agent.headerImg!,
                           fit: BoxFit.cover,
                           errorBuilder: (_, _, _) => const Icon(
-                            Icons.business,
+                            CupertinoIcons.briefcase,
                             color: BxAppColors.primary,
                             size: 28,
                           ),
                         ),
                       )
                     : const Icon(
-                        Icons.business,
+                        CupertinoIcons.briefcase,
                         color: BxAppColors.primary,
                         size: 28,
                       ),
@@ -191,7 +201,7 @@ class _AgencyHeader extends StatelessWidget {
                         Flexible(
                           child: Text(
                             name,
-                            style: tt.titleLarge?.copyWith(
+                            style: tt.h3.copyWith(
                               fontWeight: FontWeight.bold,
                               fontFamily: 'lao-mn',
                             ),
@@ -213,15 +223,15 @@ class _AgencyHeader extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const Icon(
-                                  Icons.verified,
-                                  color: Colors.white,
+                                  CupertinoIcons.checkmark_seal_fill,
+                                  color: CupertinoColors.white,
                                   size: 12,
                                 ),
                                 const SizedBox(width: 3),
                                 Text(
                                   'Verified',
-                                  style: tt.labelSmall?.copyWith(
-                                    color: Colors.white,
+                                  style: tt.caption.copyWith(
+                                    color: CupertinoColors.white,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 9,
                                   ),
@@ -236,15 +246,15 @@ class _AgencyHeader extends StatelessWidget {
                       Row(
                         children: [
                           const Icon(
-                            Icons.location_on,
+                            CupertinoIcons.location_solid,
                             size: 14,
                             color: BxAppColors.muted,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             location,
-                            style: tt.bodySmall?.copyWith(
-                              color: cs.onSurface.withOpacity(0.55),
+                            style: tt.small.copyWith(
+                              color: cs.cardForeground.withOpacity(0.55),
                             ),
                           ),
                         ],
@@ -261,13 +271,13 @@ class _AgencyHeader extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 rating.toStringAsFixed(1),
-                style: tt.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                style: tt.h4.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(width: 4),
               Text(
                 '($reviewCount reviews)',
-                style: tt.bodySmall?.copyWith(
-                  color: cs.onSurface.withOpacity(0.5),
+                style: tt.small.copyWith(
+                  color: cs.cardForeground.withOpacity(0.5),
                 ),
               ),
               const Spacer(),
@@ -282,7 +292,7 @@ class _AgencyHeader extends StatelessWidget {
                 ),
                 child: Text(
                   '$tripCount travellers',
-                  style: tt.bodySmall?.copyWith(
+                  style: tt.small.copyWith(
                     color: BxAppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -298,10 +308,10 @@ class _AgencyHeader extends StatelessWidget {
   Widget _starIcon(int index, double rating) {
     return Icon(
       index < rating
-          ? Icons.star
+          ? CupertinoIcons.star_fill
           : (index < rating.floor() + 1 && index > rating.floor()
-                ? Icons.star_half
-                : Icons.star_border),
+                ? CupertinoIcons.star_lefthalf_fill
+                : CupertinoIcons.star),
       size: 18,
       color: BxAppColors.amber,
     );
@@ -317,8 +327,8 @@ class _AboutAgencySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -327,7 +337,7 @@ class _AboutAgencySection extends StatelessWidget {
         children: [
           Text(
             'About Agency',
-            style: tt.titleMedium?.copyWith(
+            style: tt.h4.copyWith(
               fontWeight: FontWeight.bold,
               fontFamily: 'lao-mn',
             ),
@@ -335,8 +345,8 @@ class _AboutAgencySection extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             agent.longDescription ?? agent.shortDescription ?? '',
-            style: tt.bodyMedium?.copyWith(
-              color: cs.onSurface.withOpacity(0.7),
+            style: tt.p.copyWith(
+              color: cs.cardForeground.withOpacity(0.7),
               height: 1.6,
             ),
           ),
@@ -377,14 +387,14 @@ class _AboutAgencySection extends StatelessWidget {
     BuildContext context,
     String value,
     String label,
-    TextTheme tt,
-    ColorScheme cs,
+    UnaTextTheme tt,
+    UnaColorScheme cs,
   ) {
     return Column(
       children: [
         Text(
           value,
-          style: tt.titleLarge?.copyWith(
+          style: tt.h3.copyWith(
             fontWeight: FontWeight.bold,
             color: BxAppColors.primary,
           ),
@@ -392,7 +402,7 @@ class _AboutAgencySection extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: tt.bodySmall?.copyWith(color: cs.onSurface.withOpacity(0.5)),
+          style: tt.small.copyWith(color: cs.cardForeground.withOpacity(0.5)),
         ),
       ],
     );
@@ -407,7 +417,7 @@ class _CustomPlanPromoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -437,12 +447,12 @@ class _CustomPlanPromoCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: CupertinoColors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(
-                    Icons.travel_explore,
-                    color: Colors.white,
+                    CupertinoIcons.compass,
+                    color: CupertinoColors.white,
                     size: 22,
                   ),
                 ),
@@ -450,8 +460,8 @@ class _CustomPlanPromoCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Custom Trip Plan',
-                    style: tt.titleMedium?.copyWith(
-                      color: Colors.white,
+                    style: tt.h4.copyWith(
+                      color: CupertinoColors.white,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
                     ),
@@ -462,28 +472,19 @@ class _CustomPlanPromoCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               'Tell us your dream trip and we\'ll build it just for you — custom itinerary, private guides, and exclusive experiences.',
-              style: tt.bodySmall?.copyWith(
-                color: Colors.white.withOpacity(0.88),
+              style: tt.small.copyWith(
+                color: CupertinoColors.white.withOpacity(0.88),
                 height: 1.5,
               ),
             ),
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: UnaButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: BxAppColors.primary,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
-                ),
                 child: Text(
                   'Start Your Custom Plan',
-                  style: tt.titleSmall?.copyWith(
+                  style: tt.h4.copyWith(
                     fontWeight: FontWeight.bold,
                     fontFamily: 'lao-mn',
                   ),
@@ -525,8 +526,8 @@ class _TripPackagesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -538,21 +539,21 @@ class _TripPackagesSection extends StatelessWidget {
             children: [
               Text(
                 'Trip Packages',
-                style: tt.titleMedium?.copyWith(
+                style: tt.h4.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: 'lao-mn',
                 ),
               ),
-              TextButton(
+              CupertinoButton(
                 onPressed: () {},
-                style: TextButton.styleFrom(
-                  foregroundColor: BxAppColors.primary,
-                  padding: EdgeInsets.zero,
-                  minimumSize: const Size(0, 0),
-                ),
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(0, 0),
                 child: Text(
                   'See All',
-                  style: tt.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                  style: tt.small.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: BxAppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -576,18 +577,20 @@ class _TripPackagesSection extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: isSelected ? BxAppColors.primary : cs.surface,
+                      color: isSelected ? BxAppColors.primary : cs.card,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isSelected
                             ? BxAppColors.primary
-                            : cs.onSurface.withOpacity(0.15),
+                            : cs.cardForeground.withOpacity(0.15),
                       ),
                     ),
                     child: Text(
                       _prettyLabel(tab),
-                      style: tt.labelMedium?.copyWith(
-                        color: isSelected ? Colors.white : cs.onSurface,
+                      style: tt.small.copyWith(
+                        color: isSelected
+                            ? CupertinoColors.white
+                            : cs.cardForeground,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -624,8 +627,8 @@ class _TripCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     final imageUrl = trip.coverImageUrl ?? '';
     final title = trip.name ?? '';
@@ -636,17 +639,16 @@ class _TripCard extends StatelessWidget {
     final price = trip.displayPrice ?? trip.salePrice ?? 0;
     final priceText = '\$${(price / 100).toStringAsFixed(0)}';
 
-    return InkWell(
+    return GestureDetector(
       onTap: () {},
-      borderRadius: BorderRadius.circular(16),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          color: cs.surface,
+          color: cs.card,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.06),
+              color: CupertinoColors.black.withOpacity(0.06),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -668,8 +670,8 @@ class _TripCard extends StatelessWidget {
                       errorBuilder: (_, _, _) => Container(
                         width: 110,
                         height: 110,
-                        color: cs.surface,
-                        child: const Icon(Icons.image_not_supported),
+                        color: cs.card,
+                        child: const Icon(CupertinoIcons.photo),
                       ),
                     )
                   : Image.asset(
@@ -700,7 +702,7 @@ class _TripCard extends StatelessWidget {
                             ),
                             child: Text(
                               duration,
-                              style: tt.labelSmall?.copyWith(
+                              style: tt.caption.copyWith(
                                 color: BxAppColors.warning,
                                 fontWeight: FontWeight.w600,
                                 fontSize: 10,
@@ -709,22 +711,22 @@ class _TripCard extends StatelessWidget {
                           ),
                         const Spacer(),
                         const Icon(
-                          Icons.star,
+                          CupertinoIcons.star_fill,
                           size: 14,
                           color: BxAppColors.amber,
                         ),
                         const SizedBox(width: 3),
                         Text(
                           rating.toStringAsFixed(1),
-                          style: tt.labelSmall?.copyWith(
+                          style: tt.caption.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(width: 2),
                         Text(
                           '($reviews)',
-                          style: tt.labelSmall?.copyWith(
-                            color: cs.onSurface.withOpacity(0.45),
+                          style: tt.caption.copyWith(
+                            color: cs.cardForeground.withOpacity(0.45),
                           ),
                         ),
                       ],
@@ -732,7 +734,7 @@ class _TripCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       title,
-                      style: tt.titleSmall?.copyWith(
+                      style: tt.h4.copyWith(
                         fontWeight: FontWeight.bold,
                         fontFamily: 'lao-mn',
                       ),
@@ -744,7 +746,7 @@ class _TripCard extends StatelessWidget {
                       Row(
                         children: [
                           const Icon(
-                            Icons.navigation,
+                            CupertinoIcons.location,
                             size: 13,
                             color: BxAppColors.muted,
                           ),
@@ -752,8 +754,8 @@ class _TripCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               route,
-                              style: tt.bodySmall?.copyWith(
-                                color: cs.onSurface.withOpacity(0.55),
+                              style: tt.small.copyWith(
+                                color: cs.cardForeground.withOpacity(0.55),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -764,7 +766,7 @@ class _TripCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       'From $priceText',
-                      style: tt.titleSmall?.copyWith(
+                      style: tt.h4.copyWith(
                         color: BxAppColors.primary,
                         fontWeight: FontWeight.bold,
                       ),
@@ -788,8 +790,8 @@ class _TayaraInsightBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -797,7 +799,7 @@ class _TayaraInsightBanner extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: cs.surface,
+          color: cs.card,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: BxAppColors.border),
           boxShadow: [
@@ -818,7 +820,7 @@ class _TayaraInsightBanner extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
-                Icons.insights,
+                CupertinoIcons.chart_bar_alt_fill,
                 color: BxAppColors.primary,
                 size: 22,
               ),
@@ -830,7 +832,7 @@ class _TayaraInsightBanner extends StatelessWidget {
                 children: [
                   Text(
                     'Tayara Insight',
-                    style: tt.titleSmall?.copyWith(
+                    style: tt.h4.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'lao-mn',
                     ),
@@ -838,15 +840,19 @@ class _TayaraInsightBanner extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     'This agency has a 98% booking completion rate — rated "Excellent" by 124+ travelers.',
-                    style: tt.bodySmall?.copyWith(
-                      color: cs.onSurface.withOpacity(0.6),
+                    style: tt.small.copyWith(
+                      color: cs.cardForeground.withOpacity(0.6),
                       height: 1.4,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: BxAppColors.muted, size: 20),
+            const Icon(
+              CupertinoIcons.chevron_right,
+              color: BxAppColors.muted,
+              size: 20,
+            ),
           ],
         ),
       ),
@@ -870,8 +876,8 @@ class _ReviewsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -883,21 +889,21 @@ class _ReviewsSection extends StatelessWidget {
             children: [
               Text(
                 'Reviews & Ratings',
-                style: tt.titleMedium?.copyWith(
+                style: tt.h4.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: 'lao-mn',
                 ),
               ),
-              TextButton(
+              CupertinoButton(
                 onPressed: () {},
-                style: TextButton.styleFrom(
-                  foregroundColor: BxAppColors.primary,
-                  padding: EdgeInsets.zero,
-                  minimumSize: const Size(0, 0),
-                ),
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(0, 0),
                 child: Text(
                   'All Reviews',
-                  style: tt.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                  style: tt.small.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: BxAppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -906,11 +912,11 @@ class _ReviewsSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: cs.surface,
+              color: cs.card,
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: CupertinoColors.black.withOpacity(0.05),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -922,7 +928,7 @@ class _ReviewsSection extends StatelessWidget {
                   children: [
                     Text(
                       averageRating.toStringAsFixed(1),
-                      style: tt.displaySmall?.copyWith(
+                      style: tt.h2.copyWith(
                         fontWeight: FontWeight.bold,
                         color: BxAppColors.primary,
                       ),
@@ -937,8 +943,8 @@ class _ReviewsSection extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '$reviewTotal reviews',
-                      style: tt.labelSmall?.copyWith(
-                        color: cs.onSurface.withOpacity(0.5),
+                      style: tt.caption.copyWith(
+                        color: cs.cardForeground.withOpacity(0.5),
                       ),
                     ),
                   ],
@@ -967,18 +973,18 @@ class _ReviewsSection extends StatelessWidget {
 
   Widget _starIcon(int index, double rating) => Icon(
     index < rating
-        ? Icons.star
+        ? CupertinoIcons.star_fill
         : (index < rating.floor() + 1 && index > rating.floor()
-              ? Icons.star_half
-              : Icons.star_border),
+              ? CupertinoIcons.star_lefthalf_fill
+              : CupertinoIcons.star),
     size: 14,
     color: BxAppColors.amber,
   );
 
   Widget _ratingBar(
     BuildContext context,
-    TextTheme tt,
-    ColorScheme cs,
+    UnaTextTheme tt,
+    UnaColorScheme cs,
     String rating,
     int percentage,
   ) {
@@ -988,31 +994,32 @@ class _ReviewsSection extends StatelessWidget {
         children: [
           Text(
             rating,
-            style: tt.labelSmall?.copyWith(
+            style: tt.caption.copyWith(
               fontWeight: FontWeight.w600,
               fontSize: 11,
             ),
           ),
           const SizedBox(width: 2),
-          const Icon(Icons.star, size: 12, color: BxAppColors.amber),
+          const Icon(
+            CupertinoIcons.star_fill,
+            size: 12,
+            color: BxAppColors.amber,
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: percentage / 100,
-                minHeight: 6,
-                borderRadius: BorderRadius.circular(4),
-                color: BxAppColors.amber,
-                backgroundColor: cs.onSurface.withOpacity(0.08),
+              child: SizedBox(
+                height: 6,
+                child: CupertinoActivityIndicator(radius: 3, animating: false),
               ),
             ),
           ),
           const SizedBox(width: 8),
           Text(
             '$percentage%',
-            style: tt.labelSmall?.copyWith(
-              color: cs.onSurface.withOpacity(0.5),
+            style: tt.caption.copyWith(
+              color: cs.cardForeground.withOpacity(0.5),
               fontSize: 10,
             ),
           ),
@@ -1028,8 +1035,8 @@ class _ReviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    final cs = UnaTheme.of(context).colorScheme;
+    final tt = UnaTheme.of(context).textTheme;
     final name = review.userName ?? 'Anonymous';
     final avatar = name.isNotEmpty ? name[0].toUpperCase() : '?';
     final rating = review.rating ?? 0;
@@ -1039,11 +1046,11 @@ class _ReviewCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: cs.surface,
+        color: cs.card,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: CupertinoColors.black.withOpacity(0.04),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -1064,7 +1071,7 @@ class _ReviewCard extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Text(
                   avatar,
-                  style: tt.labelMedium?.copyWith(
+                  style: tt.small.copyWith(
                     color: BxAppColors.primary,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1079,9 +1086,7 @@ class _ReviewCard extends StatelessWidget {
                       children: [
                         Text(
                           name,
-                          style: tt.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: tt.h4.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(width: 6),
                         Container(
@@ -1095,7 +1100,7 @@ class _ReviewCard extends StatelessWidget {
                           ),
                           child: Text(
                             'Verified',
-                            style: tt.labelSmall?.copyWith(
+                            style: tt.caption.copyWith(
                               color: BxAppColors.success,
                               fontWeight: FontWeight.w600,
                               fontSize: 9,
@@ -1107,8 +1112,8 @@ class _ReviewCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       dateText,
-                      style: tt.bodySmall?.copyWith(
-                        color: cs.onSurface.withOpacity(0.45),
+                      style: tt.small.copyWith(
+                        color: cs.cardForeground.withOpacity(0.45),
                       ),
                     ),
                   ],
@@ -1118,11 +1123,11 @@ class _ReviewCard extends StatelessWidget {
                 children: List.generate(
                   5,
                   (i) => Icon(
-                    Icons.star,
+                    CupertinoIcons.star_fill,
                     size: 14,
                     color: i < rating
                         ? BxAppColors.amber
-                        : cs.onSurface.withOpacity(0.2),
+                        : cs.cardForeground.withOpacity(0.2),
                   ),
                 ),
               ),
@@ -1131,8 +1136,8 @@ class _ReviewCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             review.reviewText ?? '',
-            style: tt.bodyMedium?.copyWith(
-              color: cs.onSurface.withOpacity(0.75),
+            style: tt.p.copyWith(
+              color: cs.cardForeground.withOpacity(0.75),
               height: 1.55,
             ),
           ),
@@ -1174,7 +1179,7 @@ class _ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = UnaTheme.of(context).colorScheme;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -1182,25 +1187,18 @@ class _ErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.error_outline,
+              CupertinoIcons.exclamationmark_circle,
               size: 48,
-              color: cs.onSurface.withOpacity(0.4),
+              color: cs.cardForeground.withOpacity(0.4),
             ),
             const SizedBox(height: 12),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(color: cs.onSurface.withOpacity(0.7)),
+              style: TextStyle(color: cs.cardForeground.withOpacity(0.7)),
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: onRetry,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: BxAppColors.primary,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Retry'),
-            ),
+            UnaButton(onPressed: onRetry, child: const Text('Retry')),
           ],
         ),
       ),

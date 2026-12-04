@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Bx Splash Widget
 // Purpose: Professional Bx Splash widget for tablet devices with static blurred background
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BxSplashWidgetTablet extends StatelessWidget {
   const BxSplashWidgetTablet({super.key});

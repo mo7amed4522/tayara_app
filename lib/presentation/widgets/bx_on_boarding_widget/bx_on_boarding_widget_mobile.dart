@@ -6,10 +6,11 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/presentation/bloc/bx_on_boarding_controller/bx_on_boarding_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxOnBoardingWidgetMobile extends StatelessWidget {
   BxOnBoardingWidgetMobile({super.key});
@@ -34,12 +35,12 @@ class BxOnBoardingWidgetMobile extends StatelessWidget {
       },
       builder: (context, state) {
         final pages = state.pages;
-        final theme = Theme.of(context);
+        final theme = UnaTheme.of(context);
         final colorScheme = theme.colorScheme;
         final isLastPage = state.currentPage == pages.length - 1;
 
-        return Scaffold(
-          backgroundColor: theme.scaffoldBackgroundColor,
+        return UnaScaffold(
+          backgroundColor: theme.colorScheme.background,
           body: SafeArea(
             child: Column(
               children: [
@@ -69,8 +70,8 @@ class BxOnBoardingWidgetMobile extends StatelessWidget {
                             child: Text(
                               page.title,
                               textAlign: TextAlign.center,
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                color: colorScheme.onBackground,
+                              style: theme.textTheme.h3.copyWith(
+                                color: colorScheme.foreground,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'lao-mn',
                               ),
@@ -82,10 +83,8 @@ class BxOnBoardingWidgetMobile extends StatelessWidget {
                             child: Text(
                               page.description,
                               textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: colorScheme.onBackground.withOpacity(
-                                  0.7,
-                                ),
+                              style: theme.textTheme.p.copyWith(
+                                color: colorScheme.foreground.withOpacity(0.7),
                               ),
                             ),
                           ),
@@ -132,24 +131,12 @@ class BxOnBoardingWidgetMobile extends StatelessWidget {
                       // Show button only on last page, as a separate full-width row below indicators
                       if (isLastPage) ...[
                         const SizedBox(height: 24),
-                        ElevatedButton(
+                        UnaButton(
                           onPressed: () {
                             context.read<BxOnBoardingControllerBloc>().add(
                               BxOnBoardingSkip(context),
                             );
                           },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: colorScheme.primary,
-                            foregroundColor: colorScheme.onPrimary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(56),
-                            ),
-                            minimumSize: const Size(double.infinity, 48),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 12,
-                            ),
-                          ),
                           child: const Text(
                             'Get Started',
                             style: TextStyle(

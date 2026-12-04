@@ -4,7 +4,7 @@
 // Architecture: Core Layer - Bx App Colors
 // Purpose: Define the colors for the application
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Defines the application's colour palette, including brand primary and
 /// secondary colours, semantic status colours, and neutral colours for

@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Search Widget (Tablet)
 // Purpose: Tablet UI for search screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_search_widget/bx_search_widget_mobile.dart';
 
 class BxSearchWidgetTablet extends StatelessWidget {

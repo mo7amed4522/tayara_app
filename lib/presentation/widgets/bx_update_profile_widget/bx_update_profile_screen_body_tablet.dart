@@ -19,19 +19,19 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:intl_phone_selector/intl_phone_selector.dart';
 import 'package:tayara/presentation/bloc/bx_update_profile_screen_controller/bx_update_profile_screen_controller_bloc.dart';
+import 'package:una/una.dart' hide InputDecorator;
 
 class BxUpdateProfileScreenBodyTablet extends StatelessWidget {
   const BxUpdateProfileScreenBodyTablet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bloc = context.read<BxUpdateProfileScreenControllerBloc>();
 
     return BlocBuilder<
@@ -178,7 +178,7 @@ class BxUpdateProfileScreenBodyTablet extends StatelessWidget {
   }
 
   Widget _buildPhoneField(
-    ThemeData theme,
+    UnaThemeData theme,
     BxUpdateProfileScreenControllerBloc bloc,
   ) {
     return Column(
@@ -188,8 +188,8 @@ class BxUpdateProfileScreenBodyTablet extends StatelessWidget {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             'Phone Number',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            style: theme.textTheme.small.copyWith(
+              color: theme.colorScheme.mutedForeground,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -211,7 +211,7 @@ class BxUpdateProfileScreenBodyTablet extends StatelessWidget {
   }
 
   Widget _buildNationalityField(
-    ThemeData theme,
+    UnaThemeData theme,
     BxUpdateProfileScreenControllerBloc bloc,
     BxUpdateProfileScreenControllerState state,
     bool enabled,
@@ -238,7 +238,7 @@ class BxUpdateProfileScreenBodyTablet extends StatelessWidget {
 
   Widget _buildDateOfBirthField(
     BuildContext context,
-    ThemeData theme,
+    UnaThemeData theme,
     BxUpdateProfileScreenControllerBloc bloc,
     BxUpdateProfileScreenControllerState state,
     bool enabled,
@@ -258,7 +258,7 @@ class BxUpdateProfileScreenBodyTablet extends StatelessWidget {
             ).copyWith(
               suffixIcon: const Icon(Icons.calendar_today_outlined, size: 20),
             ),
-        child: Text(text, style: theme.textTheme.bodyMedium),
+        child: Text(text, style: theme.textTheme.p),
       ),
     );
   }
@@ -325,13 +325,13 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
+        color: theme.colorScheme.card,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: theme.colorScheme.outline.withOpacity(0.2)),
+        border: Border.all(color: theme.colorScheme.border.withOpacity(0.2)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
@@ -356,7 +356,7 @@ class _SectionCard extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 title,
-                style: theme.textTheme.titleMedium?.copyWith(
+                style: theme.textTheme.h4.copyWith(
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.2,
                 ),
@@ -382,15 +382,15 @@ class _TabletAvatarPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final image = _currentImage();
 
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
+        color: theme.colorScheme.card,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: theme.colorScheme.outline.withOpacity(0.2)),
+        border: Border.all(color: theme.colorScheme.border.withOpacity(0.2)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
@@ -423,7 +423,7 @@ class _TabletAvatarPanel extends StatelessWidget {
                       ? Icon(
                           Icons.person,
                           size: 88,
-                          color: theme.colorScheme.onSurfaceVariant,
+                          color: theme.colorScheme.mutedForeground,
                         )
                       : null,
                 ),
@@ -442,7 +442,7 @@ class _TabletAvatarPanel extends StatelessWidget {
                       padding: const EdgeInsets.all(12),
                       child: Icon(
                         Icons.camera_alt_rounded,
-                        color: theme.colorScheme.onPrimary,
+                        color: theme.colorScheme.primaryForeground,
                         size: 22,
                       ),
                     ),
@@ -454,7 +454,7 @@ class _TabletAvatarPanel extends StatelessWidget {
                   top: 0,
                   right: 0,
                   child: Material(
-                    color: theme.colorScheme.error,
+                    color: theme.colorScheme.destructive,
                     shape: const CircleBorder(),
                     elevation: 4,
                     child: InkWell(
@@ -465,7 +465,7 @@ class _TabletAvatarPanel extends StatelessWidget {
                         padding: const EdgeInsets.all(6),
                         child: Icon(
                           Icons.close_rounded,
-                          color: theme.colorScheme.onError,
+                          color: theme.colorScheme.destructiveForeground,
                           size: 16,
                         ),
                       ),
@@ -477,24 +477,22 @@ class _TabletAvatarPanel extends StatelessWidget {
           const SizedBox(height: 24),
           Text(
             'Profile Photo',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: theme.textTheme.h4.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
           Text(
             'A friendly, up-to-date photo helps agencies recognize you and '
             'builds trust before your trip.',
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            style: theme.textTheme.small.copyWith(
+              color: theme.colorScheme.mutedForeground,
               height: 1.4,
             ),
           ),
           const SizedBox(height: 20),
           Container(
             height: 1,
-            color: theme.colorScheme.outline.withOpacity(0.2),
+            color: theme.colorScheme.border.withOpacity(0.2),
           ),
           const SizedBox(height: 20),
           // Small privacy note — reuses the same "shield" tone as the login
@@ -504,14 +502,14 @@ class _TabletAvatarPanel extends StatelessWidget {
               Icon(
                 Icons.shield_outlined,
                 size: 16,
-                color: theme.colorScheme.onSurfaceVariant,
+                color: theme.colorScheme.mutedForeground,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   'Only you and trusted agencies can see your profile.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                  style: theme.textTheme.small.copyWith(
+                    color: theme.colorScheme.mutedForeground,
                   ),
                 ),
               ),

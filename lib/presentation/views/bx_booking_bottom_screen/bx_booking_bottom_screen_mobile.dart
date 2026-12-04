@@ -6,7 +6,7 @@
 
 // ignore_for_file: unrelated_type_equality_checks, deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/routes/bx_app_routes.dart';
@@ -14,6 +14,7 @@ import 'package:tayara/core/routes/bx_route_names.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_booking_bottom_screen_controller/bx_booking_bottom_screen_controller_bloc.dart';
 import 'package:tayara/domain/model/response/bx_get_my_booking_list_response.dart';
+import 'package:una/una.dart';
 
 class BxBookingBottomScreenMobile extends StatelessWidget {
   const BxBookingBottomScreenMobile({super.key});
@@ -60,95 +61,92 @@ class _BookingBodyState extends State<_BookingBody> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
-    return SafeArea(
-      child: Column(
-        children: [
-          // Pill-shaped segmented tab bar
-          _buildTabBar(context),
-          const SizedBox(height: 12),
-          // Booking list
-          Expanded(
-            child:
-                BlocBuilder<
-                  BxBookingBottomScreenControllerBloc,
-                  BxBookingBottomScreenControllerState
-                >(
-                  builder: (context, state) {
-                    if (state.status ==
-                        BxBookingBottomScreenControllerStatus.loading) {
-                      if (state.bookings.isEmpty) {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                      // Show loading indicator at bottom while appending more
-                      return Column(
-                        children: [
-                          Expanded(
-                            child: ListView.builder(
-                              controller: _scrollController,
-                              itemCount: state.bookings.length,
-                              itemBuilder: (context, index) {
-                                final booking = state.bookings[index];
-                                return _BookingCard(
-                                  booking: booking,
-                                  textTheme: textTheme,
-                                  colorScheme: colorScheme,
-                                );
-                              },
-                            ),
-                          ),
-                          const Padding(
-                            padding: EdgeInsets.all(16),
-                            child: Center(child: CircularProgressIndicator()),
-                          ),
-                        ],
-                      );
-                    }
-                    if (state.status ==
-                        BxBookingBottomScreenControllerStatus.failure) {
-                      return const Center(
-                        child: Text('Failed to load bookings'),
-                      );
-                    }
-
+    return Column(
+      children: [
+        SizedBox(height: MediaQuery.of(context).padding.top),
+        // Pill-shaped segmented tab bar
+        _buildTabBar(context),
+        const SizedBox(height: 12),
+        // Booking list
+        Expanded(
+          child:
+              BlocBuilder<
+                BxBookingBottomScreenControllerBloc,
+                BxBookingBottomScreenControllerState
+              >(
+                builder: (context, state) {
+                  if (state.status ==
+                      BxBookingBottomScreenControllerStatus.loading) {
                     if (state.bookings.isEmpty) {
-                      return _buildEmptyState(
-                        context,
-                        textTheme,
-                        colorScheme,
-                        state.selectedTab,
-                      );
+                      return const Center(child: UnaSpinner());
                     }
-
-                    return ListView.separated(
-                      controller: _scrollController,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      itemCount: state.bookings.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 12),
-                      itemBuilder: (context, index) {
-                        final booking = state.bookings[index];
-                        return _BookingCard(
-                          booking: booking,
-                          textTheme: textTheme,
-                          colorScheme: colorScheme,
-                        );
-                      },
+                    // Show loading indicator at bottom while appending more
+                    return Column(
+                      children: [
+                        Expanded(
+                          child: ListView.builder(
+                            controller: _scrollController,
+                            itemCount: state.bookings.length,
+                            itemBuilder: (context, index) {
+                              final booking = state.bookings[index];
+                              return _BookingCard(
+                                booking: booking,
+                                textTheme: textTheme,
+                                colorScheme: colorScheme,
+                              );
+                            },
+                          ),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Center(child: UnaSpinner()),
+                        ),
+                      ],
                     );
-                  },
-                ),
-          ),
-        ],
-      ),
+                  }
+                  if (state.status ==
+                      BxBookingBottomScreenControllerStatus.failure) {
+                    return const Center(child: Text('Failed to load bookings'));
+                  }
+
+                  if (state.bookings.isEmpty) {
+                    return _buildEmptyState(
+                      context,
+                      textTheme,
+                      colorScheme,
+                      state.selectedTab,
+                    );
+                  }
+
+                  return ListView.separated(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    itemCount: state.bookings.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final booking = state.bookings[index];
+                      return _BookingCard(
+                        booking: booking,
+                        textTheme: textTheme,
+                        colorScheme: colorScheme,
+                      );
+                    },
+                  );
+                },
+              ),
+        ),
+      ],
     );
   }
 
   Widget _buildTabBar(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return BlocBuilder<
       BxBookingBottomScreenControllerBloc,
@@ -202,7 +200,7 @@ class _BookingBodyState extends State<_BookingBody> {
                                 const SizedBox(width: 4), // Add some spacing
                                 Text(
                                   tabs[index],
-                                  style: textTheme.bodyMedium?.copyWith(
+                                  style: textTheme.p.copyWith(
                                     color: isSelected
                                         ? BxAppColors.primary
                                         : BxAppColors.onPrimary,
@@ -215,7 +213,7 @@ class _BookingBodyState extends State<_BookingBody> {
                             )
                           : Text(
                               tabs[index],
-                              style: textTheme.bodyMedium?.copyWith(
+                              style: textTheme.p.copyWith(
                                 color: isSelected
                                     ? BxAppColors.primary
                                     : BxAppColors.onPrimary,
@@ -237,8 +235,8 @@ class _BookingBodyState extends State<_BookingBody> {
 
   Widget _buildEmptyState(
     BuildContext context,
-    TextTheme textTheme,
-    ColorScheme colorScheme,
+    UnaTextTheme textTheme,
+    UnaColorScheme colorScheme,
     int activeTab,
   ) {
     final String title;
@@ -269,16 +267,16 @@ class _BookingBodyState extends State<_BookingBody> {
             const SizedBox(height: 20),
             Text(
               title,
-              style: textTheme.titleMedium?.copyWith(
-                color: colorScheme.onSurface.withOpacity(0.5),
+              style: textTheme.h4.copyWith(
+                color: colorScheme.cardForeground.withOpacity(0.5),
                 fontFamily: 'lao-mn',
               ),
             ),
             const SizedBox(height: 8),
             Text(
               subtitle,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurface.withOpacity(0.4),
+              style: textTheme.p.copyWith(
+                color: colorScheme.cardForeground.withOpacity(0.4),
                 fontFamily: 'lao-mn',
               ),
             ),
@@ -296,21 +294,21 @@ class _BookingBodyState extends State<_BookingBody> {
                 ? Icons.check_circle_outline
                 : Icons.calendar_today_outlined,
             size: 64,
-            color: colorScheme.onSurface.withOpacity(0.2),
+            color: colorScheme.cardForeground.withOpacity(0.2),
           ),
           const SizedBox(height: 16),
           Text(
             title,
-            style: textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurface.withOpacity(0.5),
+            style: textTheme.h4.copyWith(
+              color: colorScheme.cardForeground.withOpacity(0.5),
               fontFamily: 'lao-mn',
             ),
           ),
           const SizedBox(height: 8),
           Text(
             subtitle,
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withOpacity(0.4),
+            style: textTheme.p.copyWith(
+              color: colorScheme.cardForeground.withOpacity(0.4),
               fontFamily: 'lao-mn',
             ),
           ),
@@ -322,8 +320,8 @@ class _BookingBodyState extends State<_BookingBody> {
 
 class _BookingCard extends StatelessWidget {
   final BxMyBookingItem booking;
-  final TextTheme textTheme;
-  final ColorScheme colorScheme;
+  final UnaTextTheme textTheme;
+  final UnaColorScheme colorScheme;
 
   const _BookingCard({
     required this.booking,
@@ -396,7 +394,7 @@ class _BookingCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           name,
-                          style: textTheme.titleSmall?.copyWith(
+                          style: textTheme.h4.copyWith(
                             fontWeight: FontWeight.bold,
                             fontFamily: 'lao-mn',
                           ),
@@ -411,13 +409,13 @@ class _BookingCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     date,
-                    style: textTheme.bodySmall?.copyWith(
+                    style: textTheme.small.copyWith(
                       color:
                           (status == 'price_expired' ||
                               status == 'cancelled' ||
                               status == 'refunded')
                           ? BxAppColors.mutedLight
-                          : colorScheme.onSurface.withOpacity(0.55),
+                          : colorScheme.cardForeground.withOpacity(0.55),
                       fontFamily: 'lao-mn',
                     ),
                   ),
@@ -432,19 +430,19 @@ class _BookingCard extends StatelessWidget {
                                 status == 'cancelled' ||
                                 status == 'refunded')
                             ? BxAppColors.mutedLight
-                            : colorScheme.onSurface.withOpacity(0.5),
+                            : colorScheme.cardForeground.withOpacity(0.5),
                       ),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           agency,
-                          style: textTheme.bodySmall?.copyWith(
+                          style: textTheme.small.copyWith(
                             color:
                                 (status == 'price_expired' ||
                                     status == 'cancelled' ||
                                     status == 'refunded')
                                 ? BxAppColors.mutedLight
-                                : colorScheme.onSurface.withOpacity(0.55),
+                                : colorScheme.cardForeground.withOpacity(0.55),
                             fontFamily: 'lao-mn',
                           ),
                           maxLines: 1,
@@ -461,8 +459,8 @@ class _BookingCard extends StatelessWidget {
                         const SizedBox(width: 2),
                         Text(
                           agencyRating,
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurface.withOpacity(0.6),
+                          style: textTheme.caption.copyWith(
+                            color: colorScheme.cardForeground.withOpacity(0.6),
                             fontFamily: 'lao-mn',
                           ),
                         ),
@@ -472,7 +470,7 @@ class _BookingCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     '$priceLabel $price',
-                    style: textTheme.bodyMedium?.copyWith(
+                    style: textTheme.p.copyWith(
                       color:
                           (status == 'price_expired' ||
                               status == 'cancelled' ||
@@ -582,7 +580,7 @@ class _BookingCard extends StatelessWidget {
     String? expiredDate,
   ) {
     String label;
-    Color backgroundColor;
+    UnaButtonVariant? variant = UnaButtonVariant.primary;
 
     if (status == 'requested' ||
         status == 'agent_reviewing' ||
@@ -590,7 +588,6 @@ class _BookingCard extends StatelessWidget {
         status == 'docs_pending' ||
         status == 'kyc_pending') {
       label = 'Waiting for Agency';
-      backgroundColor = BxAppColors.primary;
     } else if (status == 'price_confirmed' ||
         status == 'payment_authorized' ||
         status == 'paid_confirmed' ||
@@ -600,16 +597,16 @@ class _BookingCard extends StatelessWidget {
         status == 'processing' ||
         status == 'issued_ready') {
       label = 'Proceed to Payment';
-      backgroundColor = BxAppColors.brown;
+      variant = UnaButtonVariant.secondary;
     } else {
       label = 'Search Similar Trips';
-      backgroundColor = BxAppColors.primary;
     }
 
     return SizedBox(
       width: double.infinity,
       height: 42,
-      child: ElevatedButton(
+      child: UnaButton(
+        variant: variant,
         onPressed: () {
           if (status == 'price_expired' ||
               status == 'cancelled' ||
@@ -627,17 +624,9 @@ class _BookingCard extends StatelessWidget {
             );
           }
         },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          foregroundColor: BxAppColors.onPrimary,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
         child: Text(
           label,
-          style: textTheme.bodyMedium?.copyWith(
+          style: textTheme.p.copyWith(
             fontWeight: FontWeight.w600,
             fontFamily: 'lao-mn',
           ),

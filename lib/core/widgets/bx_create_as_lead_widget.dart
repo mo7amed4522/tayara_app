@@ -1,16 +1,13 @@
 // Copyright (c) 2026 Tayara. All rights reserved.
 //
 // File: lib/core/widgets/bx_create_as_lead_widget.dart
-// Description: A widget that displays a lead creation form card with gradient background,
-// includes name field, international phone selector (default UAE), specialty dropdown,
-// and a gradient submit button.
+// Description: The country picker used by the lead form: an una search field
+// over a list of una list tiles, with the flag, name and dial code.
 
-// ignore_for_file: deprecated_member_use
-
-import 'package:tayara/core/constant/bx_app_constant.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
+import 'package:flutter/widgets.dart';
 import 'package:intl_phone_selector/intl_phone_selector.dart';
+import 'package:una/una.dart';
 
 class CountryPickerBottomSheet extends StatefulWidget {
   final Function(Country) onCountrySelected;
@@ -30,7 +27,6 @@ class CountryPickerBottomSheet extends StatefulWidget {
 class _CountryPickerBottomSheetState extends State<CountryPickerBottomSheet> {
   late List<Country> _filteredCountries;
   final TextEditingController _searchController = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -57,126 +53,80 @@ class _CountryPickerBottomSheetState extends State<CountryPickerBottomSheet> {
   @override
   void dispose() {
     _searchController.dispose();
-    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _select(Country country) {
+    FocusScope.of(context).unfocus();
+    widget.onCountrySelected(country);
+    Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = UnaTheme.of(context);
+    final spacing = theme.spacing;
+
     return Container(
-      height: MediaQuery.of(context).size.height * 0.8,
+      height: MediaQuery.sizeOf(context).height * 0.8,
       decoration: BoxDecoration(
-        color: const Color(0xFF415239),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        color: theme.colorScheme.background,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(theme.radius.topLeft.x * 1.5),
+        ),
       ),
       child: Column(
         children: [
+          // Drag handle.
           Container(
-            margin: const EdgeInsets.only(top: 12, bottom: 8),
+            margin: EdgeInsets.only(top: spacing.sm, bottom: spacing.sm),
             height: 4,
             width: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.3),
+              color: theme.colorScheme.border,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              'Select Country',
-              style: TextStyle(
-                fontSize: 20.sp,
-                fontFamily: BxAppFonts.bxAppFonts,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
+            padding: spacing.symmetric(horizontal: 4, vertical: 1),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text('Select Country', style: theme.textTheme.h4),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
+            padding: spacing.symmetric(horizontal: 4),
+            child: UnaSearchField(
               controller: _searchController,
-              autofocus: false,
-              keyboardType: TextInputType.text,
-              textInputAction: TextInputAction.search,
-              style: TextStyle(
-                color: Colors.white,
-                fontFamily: BxAppFonts.bxAppFonts,
-              ),
+              placeholder: const Text('Search country...'),
               onSubmitted: (_) => FocusScope.of(context).unfocus(),
-              decoration: InputDecoration(
-                hintText: 'Search country...',
-                hintStyle: TextStyle(color: Colors.white70),
-                prefixIcon: const Icon(Icons.search, color: Colors.white70),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear, color: Colors.white70),
-                        onPressed: () {
-                          _searchController.clear();
-                          FocusScope.of(context).requestFocus();
-                        },
-                      )
-                    : null,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.white.withOpacity(0.3)),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.white.withOpacity(0.3)),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.white, width: 2),
-                ),
-                filled: true,
-                fillColor: Colors.white.withOpacity(0.15),
-              ),
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: spacing.md),
           Expanded(
             child: ListView.builder(
-              controller: _scrollController,
+              padding: spacing.only(bottom: 4),
               itemCount: _filteredCountries.length,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               itemBuilder: (context, index) {
                 final country = _filteredCountries[index];
                 final isSelected =
                     country.code == widget.phoneController.selectedCountry.code;
-                return Material(
-                  color: Colors.transparent,
-                  child: ListTile(
-                    leading: Text(
-                      country.flagEmoji,
-                      style: const TextStyle(fontSize: 28),
-                    ),
-                    title: Text(
-                      country.name,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: BxAppFonts.bxAppFonts,
-                        color: Colors.white,
-                      ),
-                    ),
-                    subtitle: Text(
-                      country.dialCode,
-                      style: TextStyle(fontSize: 12, color: Colors.white70),
-                    ),
-                    trailing: isSelected
-                        ? Icon(
-                            Icons.check_circle,
-                            color: Colors.white,
-                            size: 20,
-                          )
-                        : null,
-                    onTap: () {
-                      FocusScope.of(context).unfocus();
-                      widget.onCountrySelected(country);
-                      Navigator.pop(context);
-                    },
-                  ),
+
+                return UnaListTile(
+                  leading: Text(country.flagEmoji, style: theme.textTheme.h4),
+                  title: Text(country.name),
+                  subtitle: Text(country.dialCode),
+                  selected: isSelected,
+                  trailing: isSelected
+                      ? Icon(
+                          CupertinoIcons.check_mark_circled_solid,
+                          size: 20,
+                          color: theme.colorScheme.primary,
+                        )
+                      : null,
+                  padding: spacing.symmetric(horizontal: 4, vertical: 1),
+                  onTap: () => _select(country),
                 );
               },
             ),

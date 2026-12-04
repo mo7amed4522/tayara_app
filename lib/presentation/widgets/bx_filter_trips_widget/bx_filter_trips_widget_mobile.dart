@@ -6,27 +6,27 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxFilterTripsWidgetMobile extends StatelessWidget {
   const BxFilterTripsWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: colorScheme.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: Text(
           'Filter Trips',
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: colorScheme.card,
         actions: [
           TextButton(
             onPressed: () {},
@@ -58,8 +58,8 @@ class BxFilterTripsWidgetMobile extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('\$0', style: textTheme.bodyMedium),
-                Text('\$5,000+', style: textTheme.bodyMedium),
+                Text('\$0', style: textTheme.p),
+                Text('\$5,000+', style: textTheme.p),
               ],
             ),
             const SizedBox(height: 20),
@@ -88,15 +88,8 @@ class BxFilterTripsWidgetMobile extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               height: 52,
-              child: ElevatedButton(
+              child: UnaButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: BxAppColors.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: const Text(
                   'Apply Filters',
                   style: TextStyle(
@@ -116,10 +109,8 @@ class BxFilterTripsWidgetMobile extends StatelessWidget {
   Widget _filterSection(BuildContext context, String title) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.bold,
-        fontFamily: 'lao-mn',
-      ),
+      style: UnaTheme.of(context).textTheme.h4
+          .copyWith(fontWeight: FontWeight.bold, fontFamily: 'lao-mn'),
     );
   }
 
@@ -135,13 +126,13 @@ class BxFilterTripsWidgetMobile extends StatelessWidget {
               label: Text(item, style: const TextStyle(fontFamily: 'lao-mn')),
               selected: isFirst,
               onSelected: (_) {},
-              backgroundColor: Theme.of(context).colorScheme.surface,
+              backgroundColor: UnaTheme.of(context).colorScheme.card,
               selectedColor: BxAppColors.primary.withOpacity(0.12),
               checkmarkColor: BxAppColors.primary,
               labelStyle: TextStyle(
                 color: isFirst
                     ? BxAppColors.primary
-                    : Theme.of(context).colorScheme.onSurface,
+                    : UnaTheme.of(context).colorScheme.cardForeground,
                 fontWeight: isFirst ? FontWeight.w600 : FontWeight.normal,
               ),
             ),
@@ -175,12 +166,12 @@ class BxFilterTripsWidgetMobile extends StatelessWidget {
                   (_) => const Icon(Icons.star, size: 14, color: Colors.amber),
                 ),
                 const SizedBox(width: 4),
-                Text('$stars+', style: Theme.of(context).textTheme.bodySmall),
+                Text('$stars+', style: UnaTheme.of(context).textTheme.small),
               ],
             ),
             selected: stars == 4,
             onSelected: (_) {},
-            backgroundColor: Theme.of(context).colorScheme.surface,
+            backgroundColor: UnaTheme.of(context).colorScheme.card,
             selectedColor: BxAppColors.primary.withOpacity(0.12),
             checkmarkColor: BxAppColors.primary,
           ),

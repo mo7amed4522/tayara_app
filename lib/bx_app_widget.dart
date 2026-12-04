@@ -14,30 +14,30 @@ import 'package:tayara/l10n/generated/app_localizations.dart';
 import 'package:tayara/presentation/bloc/bx_localization_controller/bx_localization_controller_bloc.dart';
 import 'package:tayara/presentation/bloc/bx_splash_screen_controller/bx_splash_screen_controller_bloc.dart';
 import 'package:tayara/presentation/bloc/bx_theme_controller/bx_theme_controller_bloc.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:una/material.dart';
+import 'package:una/una.dart';
 
 /// Root widget of the application that sets up all necessary
-/// [BlocProvider]s and builds the [MaterialApp] with theming,
-/// localization and routing.
+/// [BlocProvider]s and builds the [UnaApp] with theming, localization and
+/// routing.
 ///
 /// This widget is intended to be the top‑most widget in the widget tree
 /// (e.g. passed to `runApp`). It injects the following BLoCs:
-/// - [SplashScreenControllerBloc] – manages the splash screen timer and
+/// - [BxSplashScreenControllerBloc] – manages the splash screen timer and
 ///   APNs token registration.
-/// - [BottomSideNavBarProfileControllerBloc] – handles profile‑related
-///   actions and logout.
-/// - [ThemeControllerBloc] – manages the app theme (light/dark/system).
-/// - [LocalizationControllerBloc] – manages the app locale.
-/// - [HomeScreenControllerBloc] – controls home screen state.
+/// - [BxThemeControllerBloc] – manages the app theme (light/dark/system).
+/// - [BxLocalizationControllerBloc] – manages the app locale.
 ///
-/// The [MaterialApp] is configured with:
+/// The [UnaApp] is configured with:
 /// * Light and dark themes from [BxAppTheme].
-/// * Theme mode from [ThemeControllerBloc].
-/// * Locale from [LocalizationControllerBloc].
-/// * Localization delegates for generated [AppLocalizations] and the
-///   standard Material, Widgets, and Cupertino localizations.
+/// * Theme mode from [BxThemeControllerBloc].
+/// * Locale from [BxLocalizationControllerBloc].
+/// * Localization delegates for generated [AppLocalizations]; una adds its
+///   own, and [UnaMaterial] adds the Material and Cupertino ones its widgets
+///   need.
 /// * Route generation via [BxRouteGenerator].
 class BxAppWidget extends StatelessWidget {
   const BxAppWidget({super.key});
@@ -46,7 +46,7 @@ class BxAppWidget extends StatelessWidget {
       GlobalKey<NavigatorState>();
 
   /// Builds the application widget tree with multi‑bloc providers and
-  /// nested [BlocBuilder]s to reactively configure the [MaterialApp].
+  /// nested [BlocBuilder]s to reactively configure the [UnaApp].
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -81,25 +81,21 @@ class BxAppWidget extends StatelessWidget {
                 BxSplashScreenControllerBloc,
                 BxSplashScreenControllerState
               >(
-                builder: (context, state) {
-                  debugPrint(state.status.toString());
-                  return MaterialApp(
+                builder: (context, splashState) {
+                  return UnaApp(
                     navigatorKey: navigatorKey,
-                    title: BxAppConfiguration.bxAppName(context),
+                    onGenerateTitle: (context) =>
+                        BxAppConfiguration.bxAppName(context),
                     debugShowCheckedModeBanner: false,
                     theme: BxAppTheme.lightTheme,
                     darkTheme: BxAppTheme.darkTheme,
-                    themeMode: themeState.themeMode,
+                    themeMode: _unaThemeMode(themeState.themeMode),
                     locale: locale,
-                    localizationsDelegates: const [
-                      AppLocalizations.delegate,
-                      GlobalMaterialLocalizations.delegate,
-                      GlobalWidgetsLocalizations.delegate,
-                      GlobalCupertinoLocalizations.delegate,
-                    ],
+                    localizationsDelegates: const [AppLocalizations.delegate],
                     supportedLocales: AppLocalizations.supportedLocales,
                     initialRoute: BxRouteNames.bxSplashScreen,
                     onGenerateRoute: BxRouteGenerator.generateRoute,
+                    builder: (context, child) => UnaMaterial(child: child!),
                   );
                 },
               );
@@ -108,5 +104,14 @@ class BxAppWidget extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// Maps the persisted Material [ThemeMode] onto una's theme mode.
+  static UnaThemeMode _unaThemeMode(ThemeMode mode) {
+    return switch (mode) {
+      ThemeMode.light => UnaThemeMode.light,
+      ThemeMode.dark => UnaThemeMode.dark,
+      ThemeMode.system => UnaThemeMode.system,
+    };
   }
 }

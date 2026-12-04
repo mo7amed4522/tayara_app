@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Bx Home Widget
 // Purpose: Tablet home screen with a horizontal tab slider and PageView
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_home_screen_controller/bx_home_screen_controller_bloc.dart';
@@ -12,6 +12,7 @@ import 'package:tayara/presentation/views/bx_booking_bottom_screen/bx_booking_bo
 import 'package:tayara/presentation/views/bx_explore_bottom_screen/bx_explore_bottom_screen_tablet.dart';
 import 'package:tayara/presentation/views/bx_home_bottom_screen/bx_home_bottom_screen_tablet.dart';
 import 'package:tayara/presentation/views/bx_profile_bottom_screen/bx_profile_bottom_screen_tablet.dart';
+import 'package:una/una.dart';
 
 /// Tablet home screen featuring a top tab slider instead of a bottom nav bar.
 ///
@@ -74,7 +75,7 @@ class _BxHomeWidgetTabletState extends State<BxHomeWidgetTablet>
     return BlocBuilder<BxHomeScreenControllerBloc, BxHomeScreenControllerState>(
       builder: (context, state) {
         _sliderController.forward(from: 0);
-        return Scaffold(
+        return UnaScaffold(
           backgroundColor: BxAppColors.background,
           body: Column(
             children: [

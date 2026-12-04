@@ -4,8 +4,8 @@
 // Architecture: Presentation Layer - Filter Trips Screen
 // Purpose: Screen that delegates to mobile/tablet filter widgets
 
-import 'package:flutter/material.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:una/una.dart';
 import 'package:tayara/presentation/widgets/bx_filter_trips_widget/bx_filter_trips_widget_mobile.dart';
 import 'package:tayara/presentation/widgets/bx_filter_trips_widget/bx_filter_trips_widget_tablet.dart';
 
@@ -14,10 +14,12 @@ class BxFilterTripsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BxResponsiveBuilder(
-        mobileBuilder: (context) => const BxFilterTripsWidgetMobile(),
-        tabletBuilder: (context) => const BxFilterTripsWidgetTablet(),
+    return UnaScaffold(
+      body: ResponsiveBuilder(
+        builder: (context, breakpoint) =>
+            breakpoint >= UnaTheme.of(context).breakpoints.sm
+            ? const BxFilterTripsWidgetTablet()
+            : const BxFilterTripsWidgetMobile(),
       ),
     );
   }

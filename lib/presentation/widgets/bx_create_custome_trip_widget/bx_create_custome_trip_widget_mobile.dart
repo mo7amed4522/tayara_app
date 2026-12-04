@@ -6,7 +6,7 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_create_custome_trip_screen_controller/bx_create_custome_trip_screen_controller_bloc.dart';
@@ -15,17 +15,18 @@ import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget
 import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget/bx_activities_widget.dart';
 import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget/bx_itinerary_widget.dart';
 import 'package:tayara/presentation/widgets/bx_create_custome_trip_widget/widget/bx_review_widget.dart';
+import 'package:una/una.dart';
 
 class BxCreateCustomTripWidgetMobile extends StatelessWidget {
   const BxCreateCustomTripWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = UnaTheme.of(context).colorScheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: cs.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: const Text(
           'Custom Trip Planning',
           style: TextStyle(fontFamily: 'lao-mn', fontWeight: FontWeight.bold),
@@ -37,7 +38,7 @@ class BxCreateCustomTripWidgetMobile extends StatelessWidget {
               BxCreateCustomTripScreenControllerState
             >(
               builder: (context, state) {
-                return IconButton(
+                return UnaIconButton(
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () {
                     if (state.currentStep > 1) {
@@ -187,7 +188,7 @@ class _StepIndicator extends StatelessWidget {
                     children: [
                       if (index != 0)
                         Expanded(
-                          child: Divider(
+                          child: UnaDivider(
                             color: isCompleted || isActive
                                 ? BxAppColors.primary
                                 : Colors.grey.shade300,
@@ -217,7 +218,7 @@ class _StepIndicator extends StatelessWidget {
                       ),
                       if (index != 4)
                         Expanded(
-                          child: Divider(
+                          child: UnaDivider(
                             color: isCompleted
                                 ? BxAppColors.primary
                                 : Colors.grey.shade300,
@@ -295,16 +296,8 @@ class _BottomBar extends StatelessWidget {
               const SizedBox(width: 16), // Add spacing
               Expanded(
                 // <--- FIX: Constrain the button width
-                child: ElevatedButton(
+                child: UnaButton(
                   onPressed: onTap,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: BxAppColors.primary,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
                   child: Text(
                     buttonText,
                     style: const TextStyle(

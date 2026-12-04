@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Custom Trip Widget (Tablet)
 // Purpose: Tablet UI for custom trip planning screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_custom_trip_widget/bx_custom_trip_widget_mobile.dart';
 
 class BxCustomTripWidgetTablet extends StatelessWidget {

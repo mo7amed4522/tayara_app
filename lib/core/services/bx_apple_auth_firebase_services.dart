@@ -148,9 +148,8 @@ class BxAppleAuthFirebaseServices {
       }
 
       // 3. Create a Firebase OAuth credential from the Apple identity token.
-      final OAuthCredential credential = OAuthProvider(
-        'apple.com',
-      ).credential(idToken: idToken);
+      final OAuthCredential credential = OAuthProvider('apple.com')
+          .credential(idToken: idToken);
 
       // 4. Sign in to Firebase with the credential.
       final UserCredential userCredential = await _auth.signInWithCredential(

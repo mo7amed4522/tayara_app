@@ -63,7 +63,8 @@ project_overview: |
 version: 1.0.3
 
 environment:
-  sdk: ^3.12.2
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -98,8 +99,6 @@ dependencies:
   shimmer: ^3.0.0
   # shared preference for small local storage
   shared_preferences: ^2.5.4
-  # screen utils
-  flutter_screenutil: ^5.9.3
   # country code picker
   intl_phone_selector: ^1.0.0
   # lottie animation for app
@@ -126,6 +125,13 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   package_info_plus: ^10.2.2
   uuid: ^4.6.0
+  una:
+    git:
+      url: https://github.com/serverpod/una.git
+      ref: main
+  cupertino_ui: ^1.1.7
+  material_ui: any
+  timezone: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

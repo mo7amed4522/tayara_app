@@ -5,12 +5,13 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/utils/bx_custom_notification_widget.dart';
 import 'package:tayara/core/utils/bx_push_token_helper.dart';
 import 'package:tayara/domain/usecase/bx_upsert_push_token_usecase.dart';
+
 import 'dart:io' show Platform;
 
 import 'package:tayara/firebase_options.dart';

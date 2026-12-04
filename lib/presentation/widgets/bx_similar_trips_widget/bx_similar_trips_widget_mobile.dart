@@ -6,16 +6,17 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxSimilarTripsWidgetMobile extends StatelessWidget {
   const BxSimilarTripsWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     final trips = const [
       {
@@ -62,16 +63,15 @@ class BxSimilarTripsWidgetMobile extends StatelessWidget {
       },
     ];
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: colorScheme.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: Text(
           'Similar Trips',
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: colorScheme.card,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -92,19 +92,19 @@ class BxSimilarTripsWidgetMobile extends StatelessWidget {
 
 class _TripCard extends StatelessWidget {
   final Map<String, String> trip;
-  final TextTheme textTheme;
+  final UnaTextTheme textTheme;
   const _TripCard({required this.trip, required this.textTheme});
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     return InkWell(
       onTap: () {},
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: colorScheme.surface,
+          color: colorScheme.card,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -147,7 +147,7 @@ class _TripCard extends StatelessWidget {
                 children: [
                   Text(
                     trip['name']!,
-                    style: textTheme.bodyMedium?.copyWith(
+                    style: textTheme.p.copyWith(
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF111827),
                       fontFamily: 'lao-mn',
@@ -166,8 +166,8 @@ class _TripCard extends StatelessWidget {
                       const SizedBox(width: 2),
                       Text(
                         '${trip['rating']} (${trip['reviews']})',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurface.withOpacity(0.5),
+                        style: textTheme.small.copyWith(
+                          color: colorScheme.cardForeground.withOpacity(0.5),
                           fontFamily: 'lao-mn',
                         ),
                       ),
@@ -176,7 +176,7 @@ class _TripCard extends StatelessWidget {
                   const Spacer(),
                   Text(
                     trip['price']!,
-                    style: textTheme.titleSmall?.copyWith(
+                    style: textTheme.h4.copyWith(
                       fontWeight: FontWeight.bold,
                       color: BxAppColors.primary,
                       fontFamily: 'lao-mn',

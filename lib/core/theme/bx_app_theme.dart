@@ -1,302 +1,92 @@
 // Copyright (c) 2026 Tayara. All rights reserved.
 //
-// File: lib/core/themes/bx_app_theme.dart
+// File: lib/core/theme/bx_app_theme.dart
 // Architecture: Core Layer - Bx App Theme
-// Purpose: Define the app theme for the application
+// Purpose: Build the Tayara Una themes from the brand palette
 
-// ignore_for_file: deprecated_member_use
+import 'package:material_ui/material_ui.dart';
+import 'package:una/una.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tayara/core/constant/bx_app_constant.dart';
+
 import 'bx_app_colors.dart';
 
-/// Provides the light and dark [ThemeData] for the application.
+/// Builds the light and dark [UnaThemeData] used by the application.
 ///
-/// Both themes use Material 3 with colours from [BxAppColors], responsive
-/// text sizes via [flutter_screenutil], and consistent component styles for
-/// app bars, buttons, inputs, text, and cards.
+/// The palette in [BxAppColors] is mapped onto a [UnaColorScheme], so every
+/// Una component (buttons, cards, inputs, sheets, navigation) picks the brand
+/// colours up from the theme instead of from per-screen constants.
+///
+/// Breakpoints keep the app's existing widths: phones below 600, tablets from
+/// 600 to 1199 (breakpoints `sm`/`md`), desktop from 1200 (`lg`). Una also
+/// switches its mobile/desktop metrics at `md`, so the touch metrics end at
+/// the phone width.
 ///
 /// This class cannot be instantiated.
 class BxAppTheme {
   BxAppTheme._();
 
-  /// Returns the light theme configuration.
-  ///
-  /// Uses [BxAppColors.primary] as the seed colour and defines:
-  /// - A centred, flat [AppBar] with primary background and white text.
-  /// - Full‑width elevated buttons with rounded corners and bold text.
-  /// - Rounded, filled input fields with subtle borders that highlight on focus.
-  /// - A [TextTheme] with scalable sizes (`.sp`) and appropriate contrast.
-  /// - Elevated cards with a soft primary shadow.
-  static ThemeData get lightTheme {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: BxAppColors.primary,
-      brightness: Brightness.light,
+  /// The breakpoints the whole app is laid out against.
+  static Breakpoints get breakpoints =>
+      Breakpoints(sm: 600, md: 601, lg: 1200, xl: 1600, xxl: 1920);
+
+  /// Light theme: white cards on the cool off-white canvas.
+  static UnaThemeData get lightTheme => _build(Brightness.light);
+
+  /// Dark theme: the same hierarchy on the dark surfaces.
+  static UnaThemeData get darkTheme => _build(Brightness.dark);
+
+  static UnaThemeData _build(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final scheme = UnaColorScheme(
+      background: isDark ? BxAppColors.darkBackground : BxAppColors.background,
+      foreground: isDark
+          ? BxAppColors.darkOnBackground
+          : BxAppColors.onBackground,
+      card: isDark ? BxAppColors.darkSurface : BxAppColors.surface,
+      cardForeground: isDark
+          ? BxAppColors.darkOnSurface
+          : BxAppColors.onSurface,
+      popover: isDark ? BxAppColors.darkSurface : BxAppColors.surface,
+      popoverForeground: isDark
+          ? BxAppColors.darkOnSurface
+          : BxAppColors.onSurface,
       primary: BxAppColors.primary,
-      secondary: BxAppColors.secondary,
-      error: BxAppColors.error,
-      surface: BxAppColors.surface,
-      background: BxAppColors.background,
-      onPrimary: BxAppColors.onPrimary,
-      onSecondary: BxAppColors.onSecondary,
-      onBackground: BxAppColors.onBackground,
-      onSurface: BxAppColors.onSurface,
-      onError: BxAppColors.onError,
+      primaryForeground: BxAppColors.onPrimary,
+      secondary: isDark ? const Color(0xFF374151) : const Color(0xFFF3F4F6),
+      secondaryForeground: isDark
+          ? BxAppColors.darkOnBackground
+          : BxAppColors.onBackground,
+      muted: isDark ? const Color(0xFF262626) : const Color(0xFFF3F4F6),
+      mutedForeground: isDark ? BxAppColors.darkMuted : const Color(0xFF6B7280),
+      accent: isDark ? const Color(0xFF1F2937) : const Color(0xFFEEF2FF),
+      accentForeground: isDark
+          ? const Color(0xFF93C5FD)
+          : BxAppColors.primaryDark,
+      destructive: BxAppColors.error,
+      destructiveForeground: BxAppColors.onError,
+      border: isDark ? BxAppColors.darkBorder : BxAppColors.border,
+      input: isDark ? BxAppColors.darkBorder : BxAppColors.border,
+      ring: BxAppColors.primary,
+      selection: isDark ? const Color(0xFF1E3A8A) : const Color(0xFFDBEAFE),
+      success: BxAppColors.success,
+      warning: isDark ? BxAppColors.amber : BxAppColors.warning,
+      tint: isDark ? const Color(0xFF1E3A8A) : const Color(0xFFDBEAFE),
+      tintForeground: isDark
+          ? const Color(0xFFBFDBFE)
+          : BxAppColors.primaryDark,
     );
 
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: BxAppColors.background,
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: BxAppColors.primary,
-        foregroundColor: BxAppColors.onPrimary,
-        titleTextStyle: TextStyle(
-          color: BxAppColors.onPrimary,
-          fontSize: 20.sp,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: BxAppColors.primary,
-          foregroundColor: BxAppColors.onPrimary, // This ensures text is white
-          minimumSize: const Size(double.infinity, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
-          ),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: BxAppColors.surface,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: BxAppColors.onBackground.withOpacity(0.2),
-            width: 1,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: BxAppColors.primary, width: 2),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: BxAppColors.error, width: 1.5),
-        ),
-        labelStyle: TextStyle(color: BxAppColors.onBackground.withOpacity(0.7)),
-        hintStyle: TextStyle(color: BxAppColors.onBackground.withOpacity(0.5)),
-      ),
-      textTheme: TextTheme(
-        displayLarge: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 57.sp,
-        ),
-        displayMedium: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 45.sp,
-        ),
-        displaySmall: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 36.sp,
-        ),
-        headlineLarge: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 32.sp,
-        ),
-        headlineMedium: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 28.sp,
-        ),
-        headlineSmall: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 24.sp,
-        ),
-        titleLarge: TextStyle(color: BxAppColors.onBackground, fontSize: 22.sp),
-        titleMedium: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 18.sp,
-        ),
-        titleSmall: TextStyle(color: BxAppColors.onBackground, fontSize: 16.sp),
-        bodyLarge: TextStyle(color: BxAppColors.onBackground, fontSize: 16.sp),
-        bodyMedium: TextStyle(color: BxAppColors.onBackground, fontSize: 14.sp),
-        bodySmall: TextStyle(color: BxAppColors.onBackground, fontSize: 12.sp),
-        labelLarge: TextStyle(color: BxAppColors.onBackground, fontSize: 14.sp),
-        labelMedium: TextStyle(
-          color: BxAppColors.onBackground,
-          fontSize: 12.sp,
-        ),
-        labelSmall: TextStyle(color: BxAppColors.onBackground, fontSize: 11.sp),
-      ),
-      cardTheme: CardThemeData(
-        color: BxAppColors.surface,
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        shadowColor: BxAppColors.primary.withOpacity(0.1),
-      ),
-    );
-  }
-
-  /// Returns the dark theme configuration.
-  ///
-  /// Mirrors the light theme but uses dark surface/background colours from
-  /// [BxAppColors] and adjusts the shadow and text contrast accordingly.
-  static ThemeData get darkTheme {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: BxAppColors.primary,
-      brightness: Brightness.dark,
-      primary: BxAppColors.primary,
-      secondary: BxAppColors.secondary,
-      error: BxAppColors.error,
-      surface: BxAppColors.darkSurface,
-      background: BxAppColors.darkBackground,
-      onPrimary: BxAppColors.onPrimary,
-      onSecondary: BxAppColors.onSecondary,
-      onBackground: BxAppColors.darkOnBackground,
-      onSurface: BxAppColors.darkOnSurface,
-      onError: BxAppColors.onError,
-    );
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: BxAppColors.darkBackground,
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: BxAppColors.primaryDark,
-        foregroundColor: BxAppColors.onPrimary,
-        titleTextStyle: TextStyle(
-          color: BxAppColors.onPrimary,
-          fontSize: 20.sp,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: BxAppColors.primary,
-          foregroundColor: BxAppColors.onPrimary, // This ensures text is white
-          minimumSize: const Size(double.infinity, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
-          ),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: BxAppColors.darkSurface,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: BxAppColors.darkOnBackground.withOpacity(0.2),
-            width: 1,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: BxAppColors.primary, width: 2),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: BxAppColors.error, width: 1.5),
-        ),
-        labelStyle: TextStyle(
-          color: BxAppColors.darkOnBackground.withOpacity(0.7),
-        ),
-        hintStyle: TextStyle(
-          color: BxAppColors.darkOnBackground.withOpacity(0.5),
-        ),
-      ),
-      textTheme: TextTheme(
-        displayLarge: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 57.sp,
-        ),
-        displayMedium: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 45.sp,
-        ),
-        displaySmall: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 36.sp,
-        ),
-        headlineLarge: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 32.sp,
-        ),
-        headlineMedium: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 28.sp,
-        ),
-        headlineSmall: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 24.sp,
-        ),
-        titleLarge: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 22.sp,
-        ),
-        titleMedium: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 18.sp,
-        ),
-        titleSmall: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 16.sp,
-        ),
-        bodyLarge: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 16.sp,
-        ),
-        bodyMedium: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 14.sp,
-        ),
-        bodySmall: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 12.sp,
-        ),
-        labelLarge: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 14.sp,
-        ),
-        labelMedium: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 12.sp,
-        ),
-        labelSmall: TextStyle(
-          color: BxAppColors.darkOnBackground,
-          fontSize: 11.sp,
-        ),
-      ),
-      cardTheme: CardThemeData(
-        color: BxAppColors.darkSurface,
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        shadowColor: BxAppColors.primary.withOpacity(0.2),
+    return UnaThemeData(
+      brightness: brightness,
+      colorScheme: scheme,
+      breakpoints: breakpoints,
+      radius: BorderRadius.circular(12),
+      textTheme: UnaTextTheme(family: BxAppFonts.bxAppFonts),
+      cardTheme: UnaCardTheme(
+        backgroundColor: isDark ? BxAppColors.darkSurface : BxAppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        padding: const EdgeInsets.all(16),
       ),
     );
   }

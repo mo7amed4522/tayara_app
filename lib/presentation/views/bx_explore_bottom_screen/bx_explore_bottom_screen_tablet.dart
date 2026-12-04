@@ -4,7 +4,8 @@
 // Architecture: Presentation Layer - Explore Bottom Screen
 // Purpose: Tablet explore bottom screen implementation
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'bx_explore_bottom_screen_mobile.dart';
 
 class BxExploreBottomScreenTablet extends StatelessWidget {

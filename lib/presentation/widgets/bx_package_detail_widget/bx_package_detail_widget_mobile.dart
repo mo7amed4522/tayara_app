@@ -6,11 +6,11 @@
 
 // ignore_for_file: unnecessary_underscores, unused_field, deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tayara/domain/model/response/bx_get_package_detail_response.dart';
 import 'package:tayara/presentation/bloc/bx_package_detail_screen_controller/bx_package_detail_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxPackageDetailWidgetMobile extends StatelessWidget {
   const BxPackageDetailWidgetMobile({super.key});
@@ -27,19 +27,19 @@ class BxPackageDetailWidgetMobile extends StatelessWidget {
         switch (state.status) {
           case BxPackageDetailScreenControllerStatus.initial:
           case BxPackageDetailScreenControllerStatus.loading:
-            return Scaffold(
+            return UnaScaffold(
               backgroundColor: p.background,
-              body: const Center(child: CircularProgressIndicator()),
+              body: const Center(child: UnaSpinner()),
             );
           case BxPackageDetailScreenControllerStatus.failure:
-            return Scaffold(
+            return UnaScaffold(
               backgroundColor: p.background,
               body: _ErrorView(p: p, packageId: state.packageId),
             );
           case BxPackageDetailScreenControllerStatus.success:
             final data = state.packageDetail?.data;
             if (data == null) {
-              return Scaffold(
+              return UnaScaffold(
                 backgroundColor: p.background,
                 body: _ErrorView(p: p, packageId: state.packageId),
               );
@@ -78,7 +78,7 @@ class _MobileBody extends StatelessWidget {
     final images = _imagesFor(data);
     final nights = (data.daysDuration ?? 1) - 1;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: p.background,
       body: SafeArea(
         bottom: false,
@@ -87,7 +87,7 @@ class _MobileBody extends StatelessWidget {
             _AppBar(p: p),
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.only(bottom: 32.h),
+                padding: EdgeInsets.only(bottom: 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -98,67 +98,67 @@ class _MobileBody extends StatelessWidget {
                       p: p,
                       badge: data.promoTag,
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 12),
                     _TagChipsRow(p: p, data: data),
-                    SizedBox(height: 14.h),
+                    SizedBox(height: 14),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _TitleAndDescription(p: p, data: data),
                     ),
-                    SizedBox(height: 10.h),
+                    SizedBox(height: 10),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _RatingRow(p: p),
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 12),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _MetaRow(
                         p: p,
                         days: data.daysDuration,
                         location: data.location,
                       ),
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: 16),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _FeatureChips(p: p, highlights: data.highlights),
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: 16),
                     _Divider(p: p),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: 16),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _PriceBlock(p: p, data: data),
                     ),
                     if (images.length > 1) ...[
-                      SizedBox(height: 20.h),
+                      SizedBox(height: 20),
                       _SectionHeader(title: 'Image Gallery', p: p),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 10),
                       _GalleryGrid(p: p, images: images),
                     ],
                     if (data.itineraryDays.isNotEmpty) ...[
-                      SizedBox(height: 22.h),
+                      SizedBox(height: 22),
                       _SectionHeader(title: 'Daily Itinerary', p: p),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 10),
                       _ItineraryList(p: p, days: data.itineraryDays),
                     ],
                     if (data.includes.isNotEmpty) ...[
-                      SizedBox(height: 22.h),
+                      SizedBox(height: 22),
                       _SectionHeader(title: "What's Included", p: p),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 10),
                       _IncludedSection(p: p, includes: data.includes),
                     ],
                     if (data.excludes.isNotEmpty) ...[
-                      SizedBox(height: 20.h),
+                      SizedBox(height: 20),
                       _SectionHeader(title: 'Not Included', p: p),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 10),
                       _NotIncludedSection(p: p, excludes: data.excludes),
                     ],
                     if (data.documentRequirements.isNotEmpty) ...[
-                      SizedBox(height: 22.h),
+                      SizedBox(height: 22),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        padding: EdgeInsets.symmetric(horizontal: 16),
                         child: _DocumentsCard(
                           p: p,
                           requirements: data.documentRequirements,
@@ -166,9 +166,9 @@ class _MobileBody extends StatelessWidget {
                       ),
                     ],
                     if (data.addons.isNotEmpty) ...[
-                      SizedBox(height: 22.h),
+                      SizedBox(height: 22),
                       _SectionHeader(title: 'Optional Add-ons', p: p),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 10),
                       _AddOnsList(
                         p: p,
                         addons: data.addons,
@@ -177,15 +177,15 @@ class _MobileBody extends StatelessWidget {
                       ),
                     ],
                     if (data.highlights.isNotEmpty) ...[
-                      SizedBox(height: 22.h),
+                      SizedBox(height: 22),
                       _SectionHeader(title: 'Highlights', p: p),
-                      SizedBox(height: 12.h),
+                      SizedBox(height: 12),
                       _AmenitiesGrid(p: p, highlights: data.highlights),
                     ],
                     if (data.availability.isNotEmpty) ...[
-                      SizedBox(height: 22.h),
+                      SizedBox(height: 22),
                       _SectionHeader(title: 'Available Dates & Pricing', p: p),
-                      SizedBox(height: 12.h),
+                      SizedBox(height: 12),
                       _CalendarSection(
                         p: p,
                         availability: data.availability,
@@ -194,22 +194,22 @@ class _MobileBody extends StatelessWidget {
                         onSelect: (i) => bloc.add(BxSelectDate(i)),
                       ),
                     ],
-                    SizedBox(height: 22.h),
+                    SizedBox(height: 22),
                     _SectionHeader(title: 'Write a Review', p: p),
-                    SizedBox(height: 10.h),
+                    SizedBox(height: 10),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _ReviewForm(
                         p: p,
                         rating: state.userRating,
                         onRating: (r) => bloc.add(BxSetUserRating(r)),
                       ),
                     ),
-                    SizedBox(height: 22.h),
+                    SizedBox(height: 22),
                     _SectionHeader(title: 'Book Your Cruise', p: p),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 12),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _BookingForm(
                         p: p,
                         hotels: data.hotels,
@@ -218,12 +218,12 @@ class _MobileBody extends StatelessWidget {
                         nights: nights,
                       ),
                     ),
-                    SizedBox(height: 22.h),
+                    SizedBox(height: 22),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       child: _NeedHelpTile(p: p),
                     ),
-                    SizedBox(height: 100.h),
+                    SizedBox(height: 100),
                   ],
                 ),
               ),
@@ -289,7 +289,7 @@ class _PackagePalette {
   });
 
   factory _PackagePalette.of(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = UnaTheme.of(context).brightness == Brightness.dark;
     return _PackagePalette(
       isDark: isDark,
       background: isDark ? const Color(0xFF0F1115) : const Color(0xFFFFFFFF),
@@ -322,37 +322,29 @@ class _ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(24.w),
+        padding: EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.error_outline, size: 48, color: p.error),
-            SizedBox(height: 12.h),
+            SizedBox(height: 12),
             Text(
               'Unable to load package details',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 15.sp,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: p.textPrimary,
                 fontFamily: 'lao-mn',
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: 16),
             SizedBox(
               height: 42,
-              child: ElevatedButton(
+              child: UnaButton(
                 onPressed: () => context
                     .read<BxPackageDetailScreenControllerBloc>()
                     .add(BxLoadPackageDetail(packageId: packageId)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: p.primary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: const Text('Retry'),
               ),
             ),
@@ -374,10 +366,10 @@ class _AppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 56,
-      padding: EdgeInsets.symmetric(horizontal: 8.w),
+      padding: EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         children: [
-          IconButton(
+          UnaIconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: Icon(Icons.arrow_back, size: 18, color: p.textPrimary),
           ),
@@ -386,7 +378,7 @@ class _AppBar extends StatelessWidget {
               child: Text(
                 'Package Details',
                 style: TextStyle(
-                  fontSize: 16.sp,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: p.textPrimary,
                   fontFamily: 'lao-mn',
@@ -394,11 +386,11 @@ class _AppBar extends StatelessWidget {
               ),
             ),
           ),
-          IconButton(
+          UnaIconButton(
             onPressed: () {},
             icon: Icon(Icons.ios_share, size: 20, color: p.textPrimary),
           ),
-          IconButton(
+          UnaIconButton(
             onPressed: () {},
             icon: Icon(Icons.favorite_border, size: 22, color: p.textPrimary),
           ),
@@ -468,7 +460,7 @@ class _ImageCarousel extends StatelessWidget {
                 if (badge != null && badge!.isNotEmpty)
                   Container(
                     height: 28,
-                    padding: EdgeInsets.symmetric(horizontal: 12.w),
+                    padding: EdgeInsets.symmetric(horizontal: 12),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: p.warning,
@@ -478,7 +470,7 @@ class _ImageCarousel extends StatelessWidget {
                       badge!,
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 11.sp,
+                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                         fontFamily: 'lao-mn',
                       ),
@@ -505,7 +497,7 @@ class _ImageCarousel extends StatelessWidget {
                 final active = i == safeIndex;
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  margin: EdgeInsets.only(right: 6.w),
+                  margin: EdgeInsets.only(right: 6),
                   width: active ? 18 : 6,
                   height: 6,
                   decoration: BoxDecoration(
@@ -538,19 +530,19 @@ class _TagChipsRow extends StatelessWidget {
       chips.add(_chip('Save $discount%', p.success));
     }
     if ((data.promoTag ?? '').isNotEmpty) {
-      if (chips.isNotEmpty) chips.add(SizedBox(width: 8.w));
+      if (chips.isNotEmpty) chips.add(SizedBox(width: 8));
       chips.add(_chip(data.promoTag!, p.warning));
     }
     if (chips.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Row(children: chips),
     );
   }
 
   Widget _chip(String text, Color color) => Container(
     height: 28,
-    padding: EdgeInsets.symmetric(horizontal: 12.w),
+    padding: EdgeInsets.symmetric(horizontal: 12),
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: color,
@@ -560,7 +552,7 @@ class _TagChipsRow extends StatelessWidget {
       text,
       style: TextStyle(
         color: Colors.white,
-        fontSize: 11.sp,
+        fontSize: 11,
         fontWeight: FontWeight.w600,
         fontFamily: 'lao-mn',
       ),
@@ -584,7 +576,7 @@ class _TitleAndDescription extends StatelessWidget {
         Text(
           data.name ?? '',
           style: TextStyle(
-            fontSize: 20.sp,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
             color: p.textPrimary,
             fontFamily: 'lao-mn',
@@ -592,11 +584,11 @@ class _TitleAndDescription extends StatelessWidget {
           ),
         ),
         if ((data.description ?? '').isNotEmpty) ...[
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
           Text(
             data.description!,
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               color: p.textSecondary,
               fontFamily: 'lao-mn',
               height: 1.55,
@@ -623,21 +615,21 @@ class _RatingRow extends StatelessWidget {
           5,
           (_) => Icon(Icons.star, size: 16, color: p.starFilled),
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: 8),
         Text(
           '4.9',
           style: TextStyle(
-            fontSize: 13.sp,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
             color: p.textPrimary,
             fontFamily: 'lao-mn',
           ),
         ),
-        SizedBox(width: 6.w),
+        SizedBox(width: 6),
         Text(
           '(127 reviews)',
           style: TextStyle(
-            fontSize: 12.sp,
+            fontSize: 12,
             color: p.textMuted,
             fontFamily: 'lao-mn',
           ),
@@ -661,12 +653,12 @@ class _MetaRow extends StatelessWidget {
     final parts = <Widget>[];
     if (days != null && days! > 0) {
       parts.add(Icon(Icons.access_time, size: 16, color: p.primary));
-      parts.add(SizedBox(width: 6.w));
+      parts.add(SizedBox(width: 6));
       parts.add(
         Text(
           '$days Days / ${days! - 1} Nights',
           style: TextStyle(
-            fontSize: 12.sp,
+            fontSize: 12,
             color: p.textSecondary,
             fontFamily: 'lao-mn',
           ),
@@ -674,14 +666,14 @@ class _MetaRow extends StatelessWidget {
       );
     }
     if ((location ?? '').isNotEmpty) {
-      if (parts.isNotEmpty) parts.add(SizedBox(width: 16.w));
+      if (parts.isNotEmpty) parts.add(SizedBox(width: 16));
       parts.add(Icon(Icons.location_on_outlined, size: 16, color: p.primary));
-      parts.add(SizedBox(width: 6.w));
+      parts.add(SizedBox(width: 6));
       parts.add(
         Text(
           location!,
           style: TextStyle(
-            fontSize: 12.sp,
+            fontSize: 12,
             color: p.textSecondary,
             fontFamily: 'lao-mn',
           ),
@@ -709,13 +701,13 @@ class _FeatureChips extends StatelessWidget {
         .toList();
     if (names.isEmpty) return const SizedBox.shrink();
     return Wrap(
-      spacing: 8.w,
-      runSpacing: 8.h,
+      spacing: 8,
+      runSpacing: 8,
       children: [
         for (final n in names)
           Container(
             height: 28,
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            padding: EdgeInsets.symmetric(horizontal: 12),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: p.primary.withOpacity(0.12),
@@ -726,7 +718,7 @@ class _FeatureChips extends StatelessWidget {
               n,
               style: TextStyle(
                 color: p.primary,
-                fontSize: 11.sp,
+                fontSize: 11,
                 fontWeight: FontWeight.w500,
                 fontFamily: 'lao-mn',
               ),
@@ -748,7 +740,7 @@ class _Divider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 1,
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
+      margin: EdgeInsets.symmetric(horizontal: 16),
       color: p.divider,
     );
   }
@@ -776,28 +768,28 @@ class _PriceBlock extends StatelessWidget {
           Text(
             _fmtPrice(original),
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               color: p.textMuted,
               fontFamily: 'lao-mn',
               decoration: TextDecoration.lineThrough,
             ),
           ),
-          SizedBox(height: 2.h),
+          SizedBox(height: 2),
         ],
         Text(
           _fmtPrice(display),
           style: TextStyle(
-            fontSize: 22.sp,
+            fontSize: 22,
             fontWeight: FontWeight.w700,
             color: p.primary,
             fontFamily: 'lao-mn',
           ),
         ),
-        SizedBox(height: 4.h),
+        SizedBox(height: 4),
         Text(
           'per person • All inclusive',
           style: TextStyle(
-            fontSize: 11.sp,
+            fontSize: 11,
             color: p.textMuted,
             fontFamily: 'lao-mn',
           ),
@@ -818,11 +810,11 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Text(
         title,
         style: TextStyle(
-          fontSize: 16.sp,
+          fontSize: 16,
           fontWeight: FontWeight.w700,
           color: p.textPrimary,
           fontFamily: 'lao-mn',
@@ -849,7 +841,7 @@ class _GalleryGrid extends StatelessWidget {
     final extra = gallery.length - shown.length;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: LayoutBuilder(
         builder: (context, c) {
           const spacing = 8.0;
@@ -889,7 +881,7 @@ class _GalleryGrid extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       fontWeight: FontWeight.w600,
                       fontFamily: 'lao-mn',
                     ),
@@ -914,7 +906,7 @@ class _ItineraryList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         children: [
           for (final d in days)
@@ -951,7 +943,7 @@ class _DayTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 10.h),
+      padding: EdgeInsets.only(bottom: 10),
       child: Material(
         color: p.cardSurface,
         clipBehavior: Clip.antiAlias,
@@ -960,16 +952,16 @@ class _DayTile extends StatelessWidget {
           side: BorderSide(color: p.border),
         ),
         child: Theme(
-          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          data: ThemeData(dividerColor: Colors.transparent),
           child: ExpansionTile(
-            tilePadding: EdgeInsets.symmetric(horizontal: 14.w),
-            childrenPadding: EdgeInsets.fromLTRB(14.w, 0, 14.w, 14.h),
+            tilePadding: EdgeInsets.symmetric(horizontal: 14),
+            childrenPadding: EdgeInsets.fromLTRB(14, 0, 14, 14),
             iconColor: p.primary,
             collapsedIconColor: p.textMuted,
             title: Text(
               title,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: p.textPrimary,
                 fontFamily: 'lao-mn',
@@ -978,11 +970,11 @@ class _DayTile extends StatelessWidget {
             subtitle: subtitle.isEmpty
                 ? null
                 : Padding(
-                    padding: EdgeInsets.only(top: 4.h),
+                    padding: EdgeInsets.only(top: 4),
                     child: Text(
                       subtitle,
                       style: TextStyle(
-                        fontSize: 11.sp,
+                        fontSize: 11,
                         color: p.textSecondary,
                         fontFamily: 'lao-mn',
                       ),
@@ -990,12 +982,12 @@ class _DayTile extends StatelessWidget {
                   ),
             children: items.map((t) {
               return Padding(
-                padding: EdgeInsets.symmetric(vertical: 6.h),
+                padding: EdgeInsets.symmetric(vertical: 6),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      margin: EdgeInsets.only(top: 6.h),
+                      margin: EdgeInsets.only(top: 6),
                       width: 6,
                       height: 6,
                       decoration: BoxDecoration(
@@ -1003,12 +995,12 @@ class _DayTile extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                     ),
-                    SizedBox(width: 10.w),
+                    SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         t,
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: p.textSecondary,
                           fontFamily: 'lao-mn',
                           height: 1.5,
@@ -1064,11 +1056,11 @@ class _IncludedSection extends StatelessWidget {
       ..sort((a, b) => a.key.compareTo(b.key));
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         children: [
           for (int i = 0; i < entries.length; i++) ...[
-            if (i > 0) SizedBox(height: 10.h),
+            if (i > 0) SizedBox(height: 10),
             _IncludedCard(
               p: p,
               icon: _iconForCategory(entries[i].key),
@@ -1103,7 +1095,7 @@ class _IncludedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: p.cardSurface,
         borderRadius: BorderRadius.circular(14),
@@ -1123,11 +1115,11 @@ class _IncludedCard extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 18, color: color),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 10),
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 13.sp,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: p.textPrimary,
                   fontFamily: 'lao-mn',
@@ -1135,10 +1127,10 @@ class _IncludedCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 10),
           ...items.map(
             (t) => Padding(
-              padding: EdgeInsets.symmetric(vertical: 4.h),
+              padding: EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1147,12 +1139,12 @@ class _IncludedCard extends StatelessWidget {
                     size: 16,
                     color: color,
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       t,
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         color: p.textSecondary,
                         fontFamily: 'lao-mn',
                         height: 1.4,
@@ -1185,7 +1177,7 @@ class _NotIncludedSection extends StatelessWidget {
         .toList();
     if (items.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: _IncludedCard(
         p: p,
         icon: Icons.info_outline,
@@ -1229,7 +1221,7 @@ class _DocumentsCard extends StatelessWidget {
     if (docs.isEmpty) return const SizedBox.shrink();
 
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: p.cardSurface,
         borderRadius: BorderRadius.circular(14),
@@ -1241,42 +1233,42 @@ class _DocumentsCard extends StatelessWidget {
           Text(
             'Documents Required for This Trip',
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               color: p.textPrimary,
               fontFamily: 'lao-mn',
             ),
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 6),
           Row(
             children: [
               Icon(Icons.access_time, size: 13, color: p.textMuted),
-              SizedBox(width: 4.w),
+              SizedBox(width: 4),
               Text(
                 'Most travelers complete this in 2–3 minutes',
                 style: TextStyle(
-                  fontSize: 11.sp,
+                  fontSize: 11,
                   color: p.textMuted,
                   fontFamily: 'lao-mn',
                 ),
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 12),
           Wrap(
-            spacing: 40.w,
-            runSpacing: 8.h,
+            spacing: 40,
+            runSpacing: 8,
             children: docs
                 .map(
                   (r) => Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.check, size: 14, color: p.success),
-                      SizedBox(width: 4.w),
+                      SizedBox(width: 4),
                       Text(
                         _labelForType(r.documentTypeId),
                         style: TextStyle(
-                          fontSize: 11.sp,
+                          fontSize: 11,
                           color: p.textSecondary,
                           fontFamily: 'lao-mn',
                         ),
@@ -1314,19 +1306,16 @@ class _AddOnsList extends StatelessWidget {
     if (visible.isEmpty) return const SizedBox.shrink();
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         children: [
           for (var i = 0; i < visible.length; i++)
             Padding(
-              padding: EdgeInsets.only(bottom: 10.h),
+              padding: EdgeInsets.only(bottom: 10),
               child: GestureDetector(
                 onTap: () => onToggle(i),
                 child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    vertical: 12.h,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
                     color: selected.contains(i)
                         ? p.primary.withOpacity(0.08)
@@ -1358,7 +1347,7 @@ class _AddOnsList extends StatelessWidget {
                             ? Icon(Icons.check, size: 14, color: Colors.white)
                             : null,
                       ),
-                      SizedBox(width: 12.w),
+                      SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -1367,18 +1356,18 @@ class _AddOnsList extends StatelessWidget {
                             Text(
                               visible[i].addonType ?? 'Add-on',
                               style: TextStyle(
-                                fontSize: 12.sp,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: p.textPrimary,
                                 fontFamily: 'lao-mn',
                               ),
                             ),
                             if ((visible[i].priceModel ?? '').isNotEmpty) ...[
-                              SizedBox(height: 2.h),
+                              SizedBox(height: 2),
                               Text(
                                 visible[i].priceModel!,
                                 style: TextStyle(
-                                  fontSize: 10.sp,
+                                  fontSize: 10,
                                   color: p.textMuted,
                                   fontFamily: 'lao-mn',
                                 ),
@@ -1387,12 +1376,12 @@ class _AddOnsList extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: 8),
                       if (visible[i].estimatedPrice != null)
                         Text(
                           '+${_fmtPrice(visible[i].estimatedPrice)}',
                           style: TextStyle(
-                            fontSize: 12.sp,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: p.primary,
                             fontFamily: 'lao-mn',
@@ -1446,22 +1435,22 @@ class _AmenitiesGrid extends StatelessWidget {
     if (items.isEmpty) return const SizedBox.shrink();
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Wrap(
-        spacing: 12.w,
-        runSpacing: 12.h,
+        spacing: 12,
+        runSpacing: 12,
         children: items.map((e) {
           return SizedBox(
-            width: (MediaQuery.of(context).size.width - 32.w - 12.w) / 2,
+            width: (MediaQuery.of(context).size.width - 32 - 12) / 2,
             child: Row(
               children: [
                 Icon(e.key, size: 18, color: p.primary),
-                SizedBox(width: 8.w),
+                SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     e.value,
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: p.textSecondary,
                       fontFamily: 'lao-mn',
                     ),
@@ -1507,7 +1496,7 @@ class _CalendarSection extends StatelessWidget {
     };
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1519,7 +1508,7 @@ class _CalendarSection extends StatelessWidget {
                       child: Text(
                         d,
                         style: TextStyle(
-                          fontSize: 10.sp,
+                          fontSize: 10,
                           fontWeight: FontWeight.w600,
                           color: p.textMuted,
                           fontFamily: 'lao-mn',
@@ -1530,7 +1519,7 @@ class _CalendarSection extends StatelessWidget {
                 )
                 .toList(),
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -1561,7 +1550,7 @@ class _CalendarSection extends StatelessWidget {
                   child: Text(
                     '$day',
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       fontWeight: isSelected
                           ? FontWeight.w700
                           : FontWeight.w500,
@@ -1573,10 +1562,10 @@ class _CalendarSection extends StatelessWidget {
               );
             },
           ),
-          SizedBox(height: 14.h),
+          SizedBox(height: 14),
           Wrap(
-            spacing: 16.w,
-            runSpacing: 8.h,
+            spacing: 16,
+            runSpacing: 8,
             children: [
               _legend(p.primary, 'Standard Rate: ${_fmtPrice(basePrice)}'),
               if (departureDays.isNotEmpty)
@@ -1596,11 +1585,11 @@ class _CalendarSection extends StatelessWidget {
         height: 10,
         decoration: BoxDecoration(color: c, shape: BoxShape.circle),
       ),
-      SizedBox(width: 6.w),
+      SizedBox(width: 6),
       Text(
         text,
         style: TextStyle(
-          fontSize: 11.sp,
+          fontSize: 11,
           color: p.textSecondary,
           fontFamily: 'lao-mn',
         ),
@@ -1640,7 +1629,7 @@ class _ReviewFormState extends State<_ReviewForm> {
   Widget build(BuildContext context) {
     final p = widget.p;
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: p.cardSurface,
         borderRadius: BorderRadius.circular(14),
@@ -1652,19 +1641,19 @@ class _ReviewFormState extends State<_ReviewForm> {
           Text(
             'Rating:',
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: p.textPrimary,
               fontFamily: 'lao-mn',
             ),
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 6),
           Row(
             children: List.generate(5, (i) {
               return GestureDetector(
                 onTap: () => widget.onRating(i + 1),
                 child: Padding(
-                  padding: EdgeInsets.only(right: 4.w),
+                  padding: EdgeInsets.only(right: 4),
                   child: Icon(
                     i < widget.rating ? Icons.star : Icons.star_border,
                     size: 26,
@@ -1674,31 +1663,31 @@ class _ReviewFormState extends State<_ReviewForm> {
               );
             }),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 12),
           TextField(
             controller: _controller,
             maxLines: 4,
             maxLength: 500,
             style: TextStyle(
-              fontSize: 12.sp,
+              fontSize: 12,
               color: p.textPrimary,
               fontFamily: 'lao-mn',
             ),
             decoration: InputDecoration(
               hintText: 'Share your experience...',
               hintStyle: TextStyle(
-                fontSize: 12.sp,
+                fontSize: 12,
                 color: p.textMuted,
                 fontFamily: 'lao-mn',
               ),
               counterStyle: TextStyle(
-                fontSize: 10.sp,
+                fontSize: 10,
                 color: p.textMuted,
                 fontFamily: 'lao-mn',
               ),
               filled: true,
               fillColor: p.surface,
-              contentPadding: EdgeInsets.all(12.w),
+              contentPadding: EdgeInsets.all(12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: p.border),
@@ -1713,24 +1702,16 @@ class _ReviewFormState extends State<_ReviewForm> {
               ),
             ),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
             height: 44,
-            child: ElevatedButton(
+            child: UnaButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: p.primary,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(26),
-                ),
-              ),
               child: Text(
                 'Submit Review',
                 style: TextStyle(
-                  fontSize: 13.sp,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'lao-mn',
                 ),
@@ -1801,10 +1782,10 @@ class _BookingFormState extends State<_BookingForm> {
           icon: Icons.calendar_today_outlined,
           p: p,
         ),
-        SizedBox(height: 14.h),
+        SizedBox(height: 14),
         _label('Full Name', p),
         _field(_nameCtrl, 'John Doe', p: p),
-        SizedBox(height: 14.h),
+        SizedBox(height: 14),
         Row(
           children: [
             Expanded(
@@ -1821,7 +1802,7 @@ class _BookingFormState extends State<_BookingForm> {
                 ],
               ),
             ),
-            SizedBox(width: 12.w),
+            SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1839,21 +1820,21 @@ class _BookingFormState extends State<_BookingForm> {
           ],
         ),
         if (cabins.isNotEmpty) ...[
-          SizedBox(height: 14.h),
+          SizedBox(height: 14),
           _label('Cabin Type', p),
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
           Row(
             children: List.generate(cabins.length, (i) {
               final isSel = i == widget.selectedCabinIndex;
               return Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(right: i == 0 ? 8.w : 0),
+                  padding: EdgeInsets.only(right: i == 0 ? 8 : 0),
                   child: GestureDetector(
                     onTap: () => widget.onCabinSelected(i),
                     child: Container(
                       padding: EdgeInsets.symmetric(
-                        vertical: 12.h,
-                        horizontal: 12.w,
+                        vertical: 12,
+                        horizontal: 12,
                       ),
                       decoration: BoxDecoration(
                         color: isSel
@@ -1873,19 +1854,19 @@ class _BookingFormState extends State<_BookingForm> {
                                 cabins[i].roomType ??
                                 'Room',
                             style: TextStyle(
-                              fontSize: 12.sp,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: p.textPrimary,
                               fontFamily: 'lao-mn',
                             ),
                           ),
-                          SizedBox(height: 4.h),
+                          SizedBox(height: 4),
                           Text(
                             cabins[i].pricePerNightEst != null
                                 ? _fmtPrice(cabins[i].pricePerNightEst)
                                 : '—',
                             style: TextStyle(
-                              fontSize: 12.sp,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: p.primary,
                               fontFamily: 'lao-mn',
@@ -1900,30 +1881,30 @@ class _BookingFormState extends State<_BookingForm> {
             }),
           ),
         ],
-        SizedBox(height: 14.h),
+        SizedBox(height: 14),
         _label('Special Requests', p),
         _field(_requestsCtrl, 'Any special requests...', maxLines: 3, p: p),
-        SizedBox(height: 14.h),
+        SizedBox(height: 14),
         _label('Contact Information', p),
-        SizedBox(height: 8.h),
+        SizedBox(height: 8),
         _field(
           _emailCtrl,
           'Email address',
           keyboard: TextInputType.emailAddress,
           p: p,
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: 10),
         _field(_phoneCtrl, 'Phone number', keyboard: TextInputType.phone, p: p),
       ],
     );
   }
 
   Widget _label(String t, _PackagePalette p) => Padding(
-    padding: EdgeInsets.only(bottom: 6.h),
+    padding: EdgeInsets.only(bottom: 6),
     child: Text(
       t,
       style: TextStyle(
-        fontSize: 12.sp,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
         color: p.textPrimary,
         fontFamily: 'lao-mn',
@@ -1944,14 +1925,14 @@ class _BookingFormState extends State<_BookingForm> {
       maxLines: maxLines,
       keyboardType: keyboard,
       style: TextStyle(
-        fontSize: 12.sp,
+        fontSize: 12,
         color: p.textPrimary,
         fontFamily: 'lao-mn',
       ),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(
-          fontSize: 12.sp,
+          fontSize: 12,
           color: p.textMuted,
           fontFamily: 'lao-mn',
         ),
@@ -1960,7 +1941,7 @@ class _BookingFormState extends State<_BookingForm> {
             : null,
         filled: true,
         fillColor: p.surface,
-        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+        contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: p.border),
@@ -1991,7 +1972,7 @@ class _NeedHelpTile extends StatelessWidget {
       onTap: () => _showHelpSheet(context, p),
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(14.w),
+        padding: EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: p.cardSurface,
           borderRadius: BorderRadius.circular(14),
@@ -2008,7 +1989,7 @@ class _NeedHelpTile extends StatelessWidget {
               ),
               child: Icon(Icons.support_agent, size: 18, color: p.primary),
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2016,17 +1997,17 @@ class _NeedHelpTile extends StatelessWidget {
                   Text(
                     'Need Help?',
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: p.textPrimary,
                       fontFamily: 'lao-mn',
                     ),
                   ),
-                  SizedBox(height: 2.h),
+                  SizedBox(height: 2),
                   Text(
                     'Our support team is here for you',
                     style: TextStyle(
-                      fontSize: 10.sp,
+                      fontSize: 10,
                       color: p.textMuted,
                       fontFamily: 'lao-mn',
                     ),
@@ -2050,7 +2031,7 @@ class _NeedHelpTile extends StatelessWidget {
       ),
       builder: (_) {
         return Padding(
-          padding: EdgeInsets.all(20.w),
+          padding: EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -2062,28 +2043,28 @@ class _NeedHelpTile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(99),
                 ),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 16),
               Icon(Icons.support_agent, size: 40, color: p.primary),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
               Text(
                 'Need Help?',
                 style: TextStyle(
-                  fontSize: 16.sp,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: p.textPrimary,
                   fontFamily: 'lao-mn',
                 ),
               ),
-              SizedBox(height: 6.h),
+              SizedBox(height: 6),
               Text(
                 'Our support team is here for you',
                 style: TextStyle(
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   color: p.textSecondary,
                   fontFamily: 'lao-mn',
                 ),
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 20),
             ],
           ),
         );
@@ -2103,7 +2084,7 @@ class _BottomPayBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+      padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
       decoration: BoxDecoration(
         color: p.cardSurface,
         border: Border(top: BorderSide(color: p.border)),
@@ -2126,7 +2107,7 @@ class _BottomPayBar extends StatelessWidget {
                 Text(
                   _fmtPrice(data.displayPrice),
                   style: TextStyle(
-                    fontSize: 18.sp,
+                    fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: p.textPrimary,
                     fontFamily: 'lao-mn',
@@ -2135,7 +2116,7 @@ class _BottomPayBar extends StatelessWidget {
                 Text(
                   'per person',
                   style: TextStyle(
-                    fontSize: 10.sp,
+                    fontSize: 10,
                     color: p.textMuted,
                     fontFamily: 'lao-mn',
                   ),
@@ -2146,20 +2127,12 @@ class _BottomPayBar extends StatelessWidget {
             SizedBox(
               width: 118.97,
               height: 45,
-              child: ElevatedButton(
+              child: UnaButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: p.primary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: Text(
                   'Pay Now',
                   style: TextStyle(
-                    fontSize: 13.sp,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'lao-mn',
                   ),

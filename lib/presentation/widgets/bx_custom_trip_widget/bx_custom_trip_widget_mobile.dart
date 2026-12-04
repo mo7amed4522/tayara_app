@@ -6,36 +6,36 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_custom_trip_controller/bx_custom_trip_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxCustomTripWidgetMobile extends StatelessWidget {
   const BxCustomTripWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return BlocProvider(
       create: (_) =>
           BxCustomTripControllerBloc()..add(const BxLoadCustomTrip()),
-      child: Scaffold(
+      child: UnaScaffold(
         backgroundColor: const Color(0xFFF8FAFA),
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          foregroundColor: const Color(0xFF2E2E2E),
+        appBar: UnaAppBar(
+          backgroundColor: UnaTheme.of(context).colorScheme.card,
           title: Text(
             'Custom Trip Planning',
-            style: textTheme.titleMedium?.copyWith(
+            style: textTheme.h4.copyWith(
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2E2E2E),
               fontFamily: 'lao-mn',
             ),
           ),
           centerTitle: true,
-          leading: IconButton(
+          leading: UnaIconButton(
             icon: const Icon(Icons.arrow_back, color: Color(0xFF2E2E2E)),
             onPressed: () => Navigator.of(context).pop(),
           ),
@@ -144,7 +144,7 @@ class _StepIndicator extends StatelessWidget {
       'Itinerary',
       'Review',
     ];
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -167,7 +167,7 @@ class _StepIndicator extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: isActive
                             ? BxAppColors.primary
-                            : colorScheme.onSurface.withOpacity(0.1),
+                            : colorScheme.cardForeground.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Center(
@@ -216,7 +216,7 @@ class _StepIndicator extends StatelessWidget {
 
 // ── Destination Section ──────────────────────────────────────
 class _DestinationSection extends StatelessWidget {
-  final TextTheme textTheme;
+  final UnaTextTheme textTheme;
   final int selectedSegment;
   final ValueChanged<int> onSegmentSelected;
   const _DestinationSection({
@@ -236,7 +236,7 @@ class _DestinationSection extends StatelessWidget {
         children: [
           Text(
             'Choose Your Destination',
-            style: textTheme.titleMedium?.copyWith(
+            style: textTheme.h4.copyWith(
               fontWeight: FontWeight.w600,
               color: const Color(0xFF111827),
               fontFamily: 'lao-mn',
@@ -245,7 +245,7 @@ class _DestinationSection extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Select a destination supported by this agency.',
-            style: textTheme.bodyMedium?.copyWith(
+            style: textTheme.p.copyWith(
               color: const Color(0xFF4A5462),
               fontFamily: 'lao-mn',
             ),
@@ -313,7 +313,7 @@ class _SegmentedPicker extends StatelessWidget {
 
 // ── Popular Destinations Card ────────────────────────────────
 class _PopularDestinationsCard extends StatelessWidget {
-  final TextTheme textTheme;
+  final UnaTextTheme textTheme;
   final String? selectedDestination;
   final ValueChanged<String> onDestinationSelected;
   const _PopularDestinationsCard({
@@ -331,13 +331,13 @@ class _PopularDestinationsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -352,7 +352,7 @@ class _PopularDestinationsCard extends StatelessWidget {
         children: [
           Text(
             'Popular Destinations from This Agency',
-            style: textTheme.titleSmall?.copyWith(
+            style: textTheme.h4.copyWith(
               fontWeight: FontWeight.w600,
               color: const Color(0xFF111827),
               fontFamily: 'lao-mn',
@@ -396,15 +396,15 @@ class _DestinationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
         decoration: BoxDecoration(
-          color: colorScheme.surface,
+          color: colorScheme.card,
           borderRadius: BorderRadius.circular(12),
           border: isSelected
               ? Border.all(color: BxAppColors.primary, width: 2)
@@ -444,7 +444,7 @@ class _DestinationCard extends StatelessWidget {
                 children: [
                   Text(
                     name,
-                    style: textTheme.bodyMedium?.copyWith(
+                    style: textTheme.p.copyWith(
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF111827),
                       fontFamily: 'lao-mn',
@@ -452,7 +452,7 @@ class _DestinationCard extends StatelessWidget {
                   ),
                   Text(
                     country,
-                    style: textTheme.bodySmall?.copyWith(
+                    style: textTheme.small.copyWith(
                       color: const Color(0xFF4A5462),
                       fontFamily: 'lao-mn',
                     ),
@@ -474,7 +474,7 @@ class _SelectedDestination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -488,7 +488,7 @@ class _SelectedDestination extends StatelessWidget {
         children: [
           Text(
             'Selected Destination',
-            style: textTheme.bodyMedium?.copyWith(
+            style: textTheme.p.copyWith(
               fontWeight: FontWeight.w600,
               color: const Color(0xFF111827),
               fontFamily: 'lao-mn',
@@ -497,7 +497,7 @@ class _SelectedDestination extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             destination ?? 'Rome, Italy',
-            style: textTheme.bodyMedium?.copyWith(
+            style: textTheme.p.copyWith(
               color: const Color(0xFF374151),
               fontFamily: 'lao-mn',
             ),
@@ -518,14 +518,8 @@ class _NextStepButton extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       height: 44,
-      child: ElevatedButton(
+      child: UnaButton(
         onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: BxAppColors.primary,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          elevation: 0,
-        ),
         child: const Text(
           'Next Step',
           style: TextStyle(

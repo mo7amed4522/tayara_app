@@ -6,17 +6,18 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:tayara/presentation/bloc/bx_create_custome_trip_screen_controller/bx_create_custome_trip_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxCreateYourDestinationWidget extends StatelessWidget {
   const BxCreateYourDestinationWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final tt = UnaTheme.of(context).textTheme;
 
     return BlocBuilder<
       BxCreateCustomTripScreenControllerBloc,
@@ -25,7 +26,7 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
       builder: (context, state) {
         if (state.status == BxCreateCustomTripStatus.initial ||
             state.status == BxCreateCustomTripStatus.loading) {
-          return const Center(child: CircularProgressIndicator());
+          return const Center(child: UnaSpinner());
         }
 
         if (state.status == BxCreateCustomTripStatus.failure) {
@@ -41,7 +42,7 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
                     style: TextStyle(color: Colors.grey.shade700),
                   ),
                   const SizedBox(height: 12),
-                  ElevatedButton(
+                  UnaButton(
                     onPressed: () => context
                         .read<BxCreateCustomTripScreenControllerBloc>()
                         .add(
@@ -49,10 +50,6 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
                             state.destinationCountryId ?? 0,
                           ),
                         ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: BxAppColors.primary,
-                      foregroundColor: Colors.white,
-                    ),
                     child: const Text('Retry'),
                   ),
                 ],
@@ -71,7 +68,7 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
             children: [
               Text(
                 'Choose Your Destination',
-                style: tt.titleLarge?.copyWith(
+                style: tt.h3.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: 'lao-mn',
                 ),
@@ -79,7 +76,7 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'Select a destination supported by this agency.',
-                style: tt.bodyMedium?.copyWith(color: Colors.grey.shade600),
+                style: tt.p.copyWith(color: Colors.grey.shade600),
               ),
               const SizedBox(height: 16),
 
@@ -117,7 +114,7 @@ class BxCreateYourDestinationWidget extends StatelessWidget {
 
               Text(
                 'Popular Destinations from This Agency',
-                style: tt.titleMedium?.copyWith(
+                style: tt.h4.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: 'lao-mn',
                 ),

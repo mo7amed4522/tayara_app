@@ -6,77 +6,61 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:intl_phone_selector/intl_phone_selector.dart';
 import 'package:tayara/presentation/bloc/bx_update_profile_screen_controller/bx_update_profile_screen_controller_bloc.dart';
+import 'package:una/una.dart' hide InputDecorator;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Responsive helper – all sizes scale relative to a 390 × 844 reference device.
 // ─────────────────────────────────────────────────────────────────────────────
+// Sizes are logical pixels from the una spacing scale; una does not scale by
+// device, so these keep the layout stable across phone sizes.
 class _R {
-  final double w;
-  final double h;
   final bool isDark;
-  final double textScale;
 
-  _R(BuildContext context)
-    : w = MediaQuery.sizeOf(context).width,
-      h = MediaQuery.sizeOf(context).height,
-      isDark = Theme.of(context).brightness == Brightness.dark,
-      textScale = MediaQuery.textScalerOf(context).scale(1);
+  const _R._(this.isDark);
 
-  // Horizontal scale factor (clamped so tablets don't explode).
-  double get sx => (w / 390).clamp(0.75, 1.35);
+  factory _R(BuildContext context) =>
+      _R._(UnaTheme.of(context).brightness == Brightness.dark);
 
-  // Vertical scale factor.
-  double get sy => (h / 844).clamp(0.75, 1.35);
-
-  // Uniform scale (average of both axes).
-  double get s => ((sx + sy) / 2).clamp(0.8, 1.3);
-
-  // Convenience scaled values.
-  double sp(double v) => v * sx; // horizontal padding / width
-  double vp(double v) => v * sy; // vertical padding / height
-  double r(double v) => v * s; // radius / icon size
-  double fs(double v) => (v * s) / textScale.clamp(0.85, 1.4); // font size
+  double sp(double v) => v; // horizontal padding / width
+  double vp(double v) => v; // vertical padding / height
+  double r(double v) => v; // radius / icon size
+  double fs(double v) => v; // font size
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Adaptive colour palette – derived from ColorScheme but with extra tokens.
+// Adaptive colour palette – derived from UnaColorScheme but with extra tokens.
 // ─────────────────────────────────────────────────────────────────────────────
 class _Palette {
-  final ColorScheme cs;
+  final UnaColorScheme cs;
   final bool dark;
 
   _Palette(this.cs, this.dark);
 
-  Color get cardBg =>
-      dark ? cs.surfaceContainerHigh : cs.surfaceContainerLowest;
+  Color get cardBg => dark ? cs.muted : cs.card;
   Color get cardBorder => dark
-      ? cs.outlineVariant.withValues(alpha: 0.25)
-      : cs.outlineVariant.withValues(alpha: 0.35);
-  Color get fieldFill => dark
-      ? cs.surfaceContainerHighest.withValues(alpha: 0.5)
-      : cs.surfaceContainerLow;
+      ? cs.border.withValues(alpha: 0.25)
+      : cs.border.withValues(alpha: 0.35);
+  Color get fieldFill => dark ? cs.muted.withValues(alpha: 0.5) : cs.card;
   Color get fieldBorder => dark
-      ? cs.outlineVariant.withValues(alpha: 0.3)
-      : cs.outlineVariant.withValues(alpha: 0.45);
+      ? cs.border.withValues(alpha: 0.3)
+      : cs.border.withValues(alpha: 0.45);
   Color get fieldFocused => cs.primary;
-  Color get labelColor => cs.onSurfaceVariant;
-  Color get hintColor => cs.onSurfaceVariant.withValues(alpha: 0.55);
+  Color get labelColor => cs.mutedForeground;
+  Color get hintColor => cs.mutedForeground.withValues(alpha: 0.55);
   Color get sectionIconBg => cs.primary.withValues(alpha: dark ? 0.18 : 0.10);
   Color get avatarRing => cs.primary.withValues(alpha: dark ? 0.35 : 0.20);
   Color get avatarBg => cs.primary.withValues(alpha: dark ? 0.12 : 0.06);
   Color get shadowColor => dark
       ? Colors.black.withValues(alpha: 0.35)
       : Colors.black.withValues(alpha: 0.06);
-  Color get buttonDisabledBg =>
-      dark ? cs.surfaceContainerHighest : cs.surfaceContainerHigh;
-  Color get buttonDisabledFg => cs.onSurface.withValues(alpha: 0.38);
-  Color get dividerColor => cs.outlineVariant.withValues(alpha: 0.18);
+  Color get buttonDisabledBg => dark ? cs.muted : cs.muted;
+  Color get buttonDisabledFg => cs.cardForeground.withValues(alpha: 0.38);
+  Color get dividerColor => cs.border.withValues(alpha: 0.18);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -87,7 +71,7 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final r = _R(context);
     final p = _Palette(theme.colorScheme, r.isDark);
     final bloc = context.read<BxUpdateProfileScreenControllerBloc>();
@@ -162,9 +146,8 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
                           if (v == null || v.trim().isEmpty) {
                             return 'Email is required';
                           }
-                          final ok = RegExp(
-                            r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                          ).hasMatch(v.trim());
+                          final ok = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                              .hasMatch(v.trim());
                           return ok ? null : 'Enter a valid email';
                         },
                       ),
@@ -239,7 +222,7 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
       validator: validator,
       style: TextStyle(
         fontSize: r.fs(15),
-        color: p.cs.onSurface,
+        color: p.cs.cardForeground,
         fontWeight: FontWeight.w500,
       ),
       decoration: _inputDecoration(
@@ -321,7 +304,7 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
       ),
       style: TextStyle(
         fontSize: r.fs(15),
-        color: p.cs.onSurface,
+        color: p.cs.cardForeground,
         fontWeight: FontWeight.w500,
       ),
       items: options
@@ -377,7 +360,7 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
           style: TextStyle(
             fontSize: r.fs(15),
             fontWeight: FontWeight.w500,
-            color: isPlaceholder ? p.hintColor : p.cs.onSurface,
+            color: isPlaceholder ? p.hintColor : p.cs.cardForeground,
           ),
         ),
       ),
@@ -390,20 +373,14 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
     BxUpdateProfileScreenControllerState state,
   ) async {
     final now = DateTime.now();
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final picked = await showDatePicker(
       context: context,
       initialDate: state.dateOfBirth ?? DateTime(now.year - 20),
       firstDate: DateTime(1900),
       lastDate: now,
       builder: (ctx, child) => Theme(
-        data: theme.copyWith(
-          colorScheme: theme.colorScheme.copyWith(
-            surface: theme.brightness == Brightness.dark
-                ? theme.colorScheme.surfaceContainerHigh
-                : theme.colorScheme.surface,
-          ),
-        ),
+        data: ThemeData(brightness: theme.brightness),
         child: child!,
       ),
     );
@@ -464,11 +441,11 @@ class BxUpdateProfileScreenBodyMobile extends StatelessWidget {
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: radius,
-        borderSide: BorderSide(color: p.cs.error, width: 1.2),
+        borderSide: BorderSide(color: p.cs.destructive, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: radius,
-        borderSide: BorderSide(color: p.cs.error, width: 1.8),
+        borderSide: BorderSide(color: p.cs.destructive, width: 1.8),
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: radius,
@@ -511,7 +488,7 @@ class _SaveButton extends StatelessWidget {
                 ),
               ],
       ),
-      child: ElevatedButton(
+      child: UnaButton(
         onPressed: isLoading
             ? null
             : () {
@@ -519,17 +496,6 @@ class _SaveButton extends StatelessWidget {
                   bloc.add(const BxSubmitUpdateProfileEvent());
                 }
               },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: p.cs.primary,
-          foregroundColor: p.cs.onPrimary,
-          disabledBackgroundColor: p.buttonDisabledBg,
-          disabledForegroundColor: p.buttonDisabledFg,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(r.r(16)),
-          ),
-          padding: EdgeInsets.symmetric(horizontal: r.sp(24)),
-        ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: isLoading
@@ -537,10 +503,9 @@ class _SaveButton extends StatelessWidget {
                   key: const ValueKey('loader'),
                   height: r.r(24),
                   width: r.r(24),
-                  child: CircularProgressIndicator(
+                  child: UnaSpinner(
                     strokeWidth: 2.5,
-                    strokeCap: StrokeCap.round,
-                    color: p.cs.onPrimary,
+                    color: p.cs.primaryForeground,
                   ),
                 )
               : Row(
@@ -620,7 +585,7 @@ class _SectionCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: r.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: p.cs.onSurface,
+                    color: p.cs.cardForeground,
                     letterSpacing: 0.25,
                   ),
                 ),
@@ -628,7 +593,7 @@ class _SectionCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: r.vp(6)),
-          Divider(color: p.dividerColor, height: r.vp(20), thickness: 1),
+          UnaDivider(color: p.dividerColor, thickness: 1),
           ...children,
         ],
       ),
@@ -673,7 +638,7 @@ class _AvatarEditor extends StatelessWidget {
                 end: Alignment.bottomRight,
                 colors: [
                   p.cs.primary.withValues(alpha: r.isDark ? 0.40 : 0.25),
-                  p.cs.tertiary.withValues(alpha: r.isDark ? 0.25 : 0.12),
+                  p.cs.accent.withValues(alpha: r.isDark ? 0.25 : 0.12),
                 ],
               ),
               boxShadow: [
@@ -699,7 +664,7 @@ class _AvatarEditor extends StatelessWidget {
                     ? Icon(
                         Icons.person_rounded,
                         size: r.r(56),
-                        color: p.cs.onSurfaceVariant.withValues(alpha: 0.6),
+                        color: p.cs.mutedForeground.withValues(alpha: 0.6),
                       )
                     : null,
               ),
@@ -713,7 +678,7 @@ class _AvatarEditor extends StatelessWidget {
             child: _CircleActionButton(
               icon: Icons.camera_alt_rounded,
               bgColor: p.cs.primary,
-              fgColor: p.cs.onPrimary,
+              fgColor: p.cs.primaryForeground,
               size: r.r(40),
               iconSize: r.r(18),
               onTap: () => _showPickerSheet(context),
@@ -728,12 +693,12 @@ class _AvatarEditor extends StatelessWidget {
               right: r.r(2),
               child: _CircleActionButton(
                 icon: Icons.close_rounded,
-                bgColor: p.cs.error,
-                fgColor: p.cs.onError,
+                bgColor: p.cs.destructive,
+                fgColor: p.cs.destructiveForeground,
                 size: r.r(30),
                 iconSize: r.r(14),
                 onTap: () => bloc.add(const BxRemovePickedHeaderImageEvent()),
-                shadowColor: p.cs.error.withValues(alpha: 0.35),
+                shadowColor: p.cs.destructive.withValues(alpha: 0.35),
               ),
             ),
         ],
@@ -771,11 +736,11 @@ class _AvatarEditor extends StatelessWidget {
                   style: TextStyle(
                     fontSize: r.fs(16),
                     fontWeight: FontWeight.w700,
-                    color: p.cs.onSurface,
+                    color: p.cs.cardForeground,
                   ),
                 ),
               ),
-              Divider(color: p.dividerColor, height: 1),
+              UnaDivider(color: p.dividerColor),
               SizedBox(height: r.vp(8)),
               _SheetTile(
                 icon: Icons.photo_library_outlined,
@@ -797,8 +762,8 @@ class _AvatarEditor extends StatelessWidget {
                 icon: Icons.photo_camera_outlined,
                 title: 'Take a Photo',
                 subtitle: 'Use your camera',
-                iconBg: p.cs.tertiary.withValues(alpha: 0.12),
-                iconColor: p.cs.tertiary,
+                iconBg: p.cs.accent.withValues(alpha: 0.12),
+                iconColor: p.cs.accent,
                 r: r,
                 p: p,
                 onTap: () {
@@ -926,7 +891,7 @@ class _SheetTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: r.fs(15),
                         fontWeight: FontWeight.w600,
-                        color: p.cs.onSurface,
+                        color: p.cs.cardForeground,
                       ),
                     ),
                     SizedBox(height: r.vp(2)),

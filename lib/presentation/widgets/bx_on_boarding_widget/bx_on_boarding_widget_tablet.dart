@@ -6,10 +6,11 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/presentation/bloc/bx_on_boarding_controller/bx_on_boarding_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxOnBoardingWidgetTablet extends StatelessWidget {
   BxOnBoardingWidgetTablet({super.key});
@@ -34,11 +35,11 @@ class BxOnBoardingWidgetTablet extends StatelessWidget {
       },
       builder: (context, state) {
         final pages = state.pages;
-        final theme = Theme.of(context);
+        final theme = UnaTheme.of(context);
         final colorScheme = theme.colorScheme;
 
-        return Scaffold(
-          backgroundColor: theme.scaffoldBackgroundColor,
+        return UnaScaffold(
+          backgroundColor: theme.colorScheme.background,
           body: SafeArea(
             child: Column(
               children: [
@@ -68,8 +69,8 @@ class BxOnBoardingWidgetTablet extends StatelessWidget {
                             child: Text(
                               page.title,
                               textAlign: TextAlign.center,
-                              style: theme.textTheme.headlineMedium?.copyWith(
-                                color: colorScheme.onBackground,
+                              style: theme.textTheme.h2.copyWith(
+                                color: colorScheme.foreground,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -80,10 +81,8 @@ class BxOnBoardingWidgetTablet extends StatelessWidget {
                             child: Text(
                               page.description,
                               textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: colorScheme.onBackground.withOpacity(
-                                  0.7,
-                                ),
+                              style: theme.textTheme.p.copyWith(
+                                color: colorScheme.foreground.withOpacity(0.7),
                               ),
                             ),
                           ),
@@ -124,7 +123,7 @@ class BxOnBoardingWidgetTablet extends StatelessWidget {
                           );
                         }),
                       ),
-                      ElevatedButton(
+                      UnaButton(
                         onPressed: () {
                           if (state.currentPage < pages.length - 1) {
                             context.read<BxOnBoardingControllerBloc>().add(
@@ -136,17 +135,6 @@ class BxOnBoardingWidgetTablet extends StatelessWidget {
                             );
                           }
                         },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: colorScheme.primary,
-                          foregroundColor: colorScheme.onPrimary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(56),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 32,
-                            vertical: 16,
-                          ),
-                        ),
                         child: Text(
                           state.currentPage == pages.length - 1
                               ? 'Get Started'

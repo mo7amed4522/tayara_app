@@ -9,7 +9,7 @@
 
 // ignore_for_file: depend_on_referenced_packages
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
 import 'package:timezone/timezone.dart' as tz;

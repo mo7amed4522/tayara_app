@@ -34,7 +34,7 @@ import 'package:tayara/presentation/views/bx_agencies_screen/bx_agencies_screen.
 import 'package:tayara/presentation/views/bx_similar_trips_screen/bx_similar_trips_screen.dart';
 import 'package:tayara/presentation/views/bx_custom_trip_screen/bx_custom_trip_screen.dart';
 import 'package:tayara/presentation/views/bx_review_travelers_screen/bx_review_travelers_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/views/bx_update_profile_screen/bx_update_profile_screen.dart';
 
 /// Central route generator that maps route names to screens and

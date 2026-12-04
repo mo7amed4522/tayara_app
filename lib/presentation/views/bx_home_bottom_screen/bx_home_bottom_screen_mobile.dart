@@ -8,7 +8,8 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/routes/bx_app_routes.dart';
@@ -20,105 +21,105 @@ import 'package:tayara/domain/model/response/bx_get_recommended_for_customer_res
 import 'package:tayara/domain/model/response/bx_get_top_agent_response.dart';
 import 'package:tayara/domain/model/response/bx_get_top_deals_response.dart';
 import 'package:tayara/presentation/bloc/bx_home_bottom_screen_controller/bx_home_bottom_screen_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxHomeBottomScreenMobile extends StatelessWidget {
   const BxHomeBottomScreenMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return ColoredBox(
-      color: Theme.of(context).colorScheme.background,
-      child: SafeArea(
-        child: Column(
-          children: [
-            // Fixed header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: const _Header(),
-            ),
-            // Scrollable content
-            Expanded(
-              child:
-                  BlocBuilder<
-                    BxHomeBottomScreenControllerBloc,
-                    BxHomeBottomScreenControllerState
-                  >(
-                    builder: (context, state) {
-                      return SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const _SearchField(),
-                            const SizedBox(height: 16),
-                            _CategoryChips(
-                              destinations: state.destinations,
-                              selectedCategory: state.selectedCategory,
+      color: UnaTheme.of(context).colorScheme.background,
+      child: Column(
+        children: [
+          // Fixed header
+          SizedBox(height: MediaQuery.of(context).padding.top),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: const _Header(),
+          ),
+          // Scrollable content
+          Expanded(
+            child:
+                BlocBuilder<
+                  BxHomeBottomScreenControllerBloc,
+                  BxHomeBottomScreenControllerState
+                >(
+                  builder: (context, state) {
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _SearchField(),
+                          const SizedBox(height: 16),
+                          _CategoryChips(
+                            destinations: state.destinations,
+                            selectedCategory: state.selectedCategory,
+                          ),
+                          const SizedBox(height: 16),
+                          Visibility(
+                            visible: state.ads.isNotEmpty,
+                            child: const _AdCarousel(),
+                          ),
+                          const SizedBox(height: 20),
+                          Text(
+                            'Discover Destinations',
+                            style: textTheme.h4.copyWith(
+                              fontWeight: FontWeight.bold,
                             ),
-                            const SizedBox(height: 16),
-                            Visibility(
-                              visible: state.ads.isNotEmpty,
-                              child: const _AdCarousel(),
+                          ),
+                          const SizedBox(height: 12),
+                          _DestinationGrid(
+                            onTap: (destination) => BxAppRouter.push(
+                              context,
+                              BxRouteNames.bxCreateCustomTripScreen,
+                              arguments: {
+                                'destinationCountryId': destination.id ?? 0,
+                              },
                             ),
-                            const SizedBox(height: 20),
-                            Text(
-                              'Discover Destinations',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                            destinations: state.destinations,
+                            selectedCategory: state.selectedCategory,
+                          ),
+                          const SizedBox(height: 20),
+                          Text(
+                            'Top Deals',
+                            style: textTheme.h4.copyWith(
+                              fontWeight: FontWeight.bold,
                             ),
-                            const SizedBox(height: 12),
-                            _DestinationGrid(
-                              onTap: (destination) => BxAppRouter.push(
-                                context,
-                                BxRouteNames.bxCreateCustomTripScreen,
-                                arguments: {
-                                  'destinationCountryId': destination.id ?? 0,
-                                },
-                              ),
-                              destinations: state.destinations,
-                              selectedCategory: state.selectedCategory,
+                          ),
+                          const SizedBox(height: 12),
+                          _TopDealsList(topDeals: state.topDeals),
+                          const SizedBox(height: 20),
+                          const _InsightCard(),
+                          const SizedBox(height: 20),
+                          Text(
+                            'Top Rated Agencies',
+                            style: textTheme.h4.copyWith(
+                              fontWeight: FontWeight.bold,
                             ),
-                            const SizedBox(height: 20),
-                            Text(
-                              'Top Deals',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                          ),
+                          const SizedBox(height: 12),
+                          _AgenciesList(topAgents: state.topAgents),
+                          const SizedBox(height: 20),
+                          Text(
+                            'Recommended For You',
+                            style: textTheme.h4.copyWith(
+                              fontWeight: FontWeight.bold,
                             ),
-                            const SizedBox(height: 12),
-                            _TopDealsList(topDeals: state.topDeals),
-                            const SizedBox(height: 20),
-                            const _InsightCard(),
-                            const SizedBox(height: 20),
-                            Text(
-                              'Top Rated Agencies',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _AgenciesList(topAgents: state.topAgents),
-                            const SizedBox(height: 20),
-                            Text(
-                              'Recommended For You',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _RecommendedList(recommended: state.recommended),
-                            const SizedBox(height: 24),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-            ),
-          ],
-        ),
+                          ),
+                          const SizedBox(height: 12),
+                          _RecommendedList(recommended: state.recommended),
+                          const SizedBox(height: 24),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+          ),
+        ],
       ),
     );
   }
@@ -131,7 +132,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -139,7 +140,7 @@ class _Header extends StatelessWidget {
         // Tayara logo text
         Text(
           'Tayara',
-          style: textTheme.titleLarge?.copyWith(
+          style: textTheme.h3.copyWith(
             fontWeight: FontWeight.bold,
             color: BxAppColors.primary,
             fontSize: 24,
@@ -155,7 +156,7 @@ class _Header extends StatelessWidget {
               height: 50,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.grey.shade200,
+                color: const Color(0xFFE5E7EB),
                 image: DecorationImage(
                   image: NetworkImage(
                     BxAppData.currentUser?.data?.user?.headerImg ??
@@ -221,12 +222,12 @@ class _SearchFieldState extends State<_SearchField> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     return SizedBox(
       width: double.infinity,
       height: 48,
-      child: TextField(
+      child: UnaTextField(
         controller: _controller,
         textInputAction: TextInputAction.search,
         onSubmitted: (_) => _goToSearch(),
@@ -236,44 +237,27 @@ class _SearchFieldState extends State<_SearchField> {
           // _goToSearch();
         },
         style: TextStyle(
-          color: colorScheme.onSurface,
+          color: colorScheme.cardForeground,
           fontSize: 14,
           fontFamily: 'Poppins',
         ),
-        decoration: InputDecoration(
-          hintText: 'Search destinations, trips, or agencies...',
-          hintStyle: TextStyle(
-            color: colorScheme.onSurface.withOpacity(0.4),
+        placeholder: Text(
+          'Search destinations, trips, or agencies...',
+          style: TextStyle(
+            color: colorScheme.cardForeground.withOpacity(0.4),
             fontSize: 14,
             fontFamily: 'Poppins',
           ),
-          suffixIcon: IconButton(
-            icon: Icon(
-              Icons.search,
-              color: colorScheme.onSurface.withOpacity(0.4),
-              size: 20,
-            ),
-            onPressed: _goToSearch,
-          ),
-          filled: true,
-          fillColor: colorScheme.surface,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 0,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide(color: BxAppColors.primary, width: 2),
-          ),
         ),
+        trailing: UnaIconButton(
+          icon: PhosphorIcon(
+            PhosphorIconsRegular.magnifyingGlass,
+            color: colorScheme.cardForeground.withOpacity(0.4),
+            size: 20,
+          ),
+          onPressed: _goToSearch,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
       ),
     );
   }
@@ -289,8 +273,8 @@ class _CategoryChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     // Extract unique destination names as categories
     final categories = destinations
@@ -323,12 +307,12 @@ class _CategoryChips extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: isSelected ? BxAppColors.primary : colorScheme.surface,
+                color: isSelected ? BxAppColors.primary : colorScheme.card,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: isSelected
                       ? BxAppColors.primary
-                      : colorScheme.onSurface.withOpacity(0.15),
+                      : colorScheme.cardForeground.withOpacity(0.15),
                   width: 1,
                 ),
                 boxShadow: isSelected
@@ -343,8 +327,10 @@ class _CategoryChips extends StatelessWidget {
               ),
               child: Text(
                 category,
-                style: textTheme.bodySmall?.copyWith(
-                  color: isSelected ? Colors.white : colorScheme.onSurface,
+                style: textTheme.small.copyWith(
+                  color: isSelected
+                      ? colorScheme.primaryForeground
+                      : colorScheme.cardForeground,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                   fontFamily: 'Poppins',
                 ),
@@ -400,7 +386,7 @@ class _AdCarouselState extends State<_AdCarousel> {
   Widget _buildBody(BxHomeBottomScreenControllerState state) {
     switch (state.status) {
       case BxHomeBottomScreenControllerStatus.loading:
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: UnaSpinner());
       case BxHomeBottomScreenControllerStatus.success:
         return _AdPageView(
           ads: state.ads,
@@ -434,7 +420,8 @@ class _AdPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     return Stack(
       children: [
@@ -474,8 +461,8 @@ class _AdPageView extends StatelessWidget {
                       children: [
                         Text(
                           ad.overlayTitle ?? '',
-                          style: textTheme.titleMedium?.copyWith(
-                            color: Colors.white,
+                          style: textTheme.h4.copyWith(
+                            color: colorScheme.primaryForeground,
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           ),
@@ -483,8 +470,10 @@ class _AdPageView extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           ad.overlaySubtitle ?? '',
-                          style: textTheme.bodySmall?.copyWith(
-                            color: Colors.white.withOpacity(0.9),
+                          style: textTheme.small.copyWith(
+                            color: colorScheme.primaryForeground.withOpacity(
+                              0.9,
+                            ),
                             fontSize: 13,
                           ),
                         ),
@@ -492,23 +481,8 @@ class _AdPageView extends StatelessWidget {
                         SizedBox(
                           height: 36,
                           width: 150,
-                          child: ElevatedButton(
+                          child: UnaButton(
                             onPressed: () {},
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: BxAppColors.primary,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 20,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              textStyle: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Poppins',
-                              ),
-                            ),
                             child: Text(ad.ctaLabel ?? 'Explore Now'),
                           ),
                         ),
@@ -541,14 +515,15 @@ class _AdPageView extends StatelessWidget {
   }
 
   Widget _buildDot({required bool active, required BuildContext context}) {
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       width: active ? 20 : 8,
       height: 8,
       decoration: BoxDecoration(
         color: active
-            ? Theme.of(context).colorScheme.primary
-            : Colors.white.withOpacity(0.5),
+            ? UnaTheme.of(context).colorScheme.primary
+            : colorScheme.primaryForeground.withOpacity(0.5),
         borderRadius: BorderRadius.circular(4),
       ),
     );
@@ -570,7 +545,8 @@ class _DestinationGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
 
     // Filter destinations by selected category
     final filteredDestinations =
@@ -612,8 +588,8 @@ class _DestinationGrid extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Colors.transparent,
-                        Colors.black.withOpacity(0.65),
+                        const Color(0x00000000),
+                        const Color(0xA6000000),
                       ],
                       stops: const [0.5, 1.0],
                     ),
@@ -630,8 +606,8 @@ class _DestinationGrid extends StatelessWidget {
                     children: [
                       Text(
                         item.name ?? '',
-                        style: textTheme.titleSmall?.copyWith(
-                          color: Colors.white,
+                        style: textTheme.h4.copyWith(
+                          color: colorScheme.primaryForeground,
                           fontWeight: FontWeight.bold,
                         ),
                         maxLines: 1,
@@ -641,8 +617,8 @@ class _DestinationGrid extends StatelessWidget {
                       Text(
                         // Using the priceLabel getter from the model
                         item.priceLabel ?? '',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: Colors.white.withOpacity(0.9),
+                        style: textTheme.small.copyWith(
+                          color: colorScheme.primaryForeground.withOpacity(0.9),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -693,8 +669,8 @@ class _TopDealCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     // Calculate discount percent if we have original and display price
     String? discountText;
@@ -719,7 +695,7 @@ class _TopDealCard extends StatelessWidget {
       width: 280,
       height: 320,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -774,7 +750,7 @@ class _TopDealCard extends StatelessWidget {
                     child: Text(
                       discountText,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFFFFFFF),
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Poppins',
@@ -792,11 +768,11 @@ class _TopDealCard extends StatelessWidget {
                     width: 32,
                     height: 32,
                     decoration: BoxDecoration(
-                      color: colorScheme.surface,
+                      color: colorScheme.card,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.favorite_border,
+                    child: const PhosphorIcon(
+                      PhosphorIconsRegular.heart,
                       size: 18,
                       color: BxAppColors.pink,
                     ),
@@ -815,7 +791,7 @@ class _TopDealCard extends StatelessWidget {
                   // Title
                   Text(
                     deal.name ?? '',
-                    style: textTheme.titleSmall?.copyWith(
+                    style: textTheme.h4.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Poppins',
                     ),
@@ -826,7 +802,7 @@ class _TopDealCard extends StatelessWidget {
                   // Price
                   Text(
                     formatPrice(deal.displayPrice),
-                    style: textTheme.bodyMedium?.copyWith(
+                    style: textTheme.p.copyWith(
                       color: BxAppColors.primary,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Poppins',
@@ -836,16 +812,16 @@ class _TopDealCard extends StatelessWidget {
                   // Viewer count with eye icon
                   Row(
                     children: [
-                      const Icon(
-                        Icons.visibility,
+                      const PhosphorIcon(
+                        PhosphorIconsRegular.eye,
                         size: 14,
-                        color: Colors.grey,
+                        color: Color(0xFF9CA3AF),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         '${deal.viewCount ?? 0} people are viewing this trip',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurface.withOpacity(0.6),
+                        style: textTheme.small.copyWith(
+                          color: colorScheme.cardForeground.withOpacity(0.6),
                           fontFamily: 'Poppins',
                         ),
                       ),
@@ -856,7 +832,7 @@ class _TopDealCard extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     height: 36,
-                    child: ElevatedButton(
+                    child: UnaButton(
                       onPressed: () {
                         final packageId = deal.id;
                         BxAppRouter.push(
@@ -865,19 +841,6 @@ class _TopDealCard extends StatelessWidget {
                           arguments: {'packageId': packageId},
                         );
                       },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: BxAppColors.primary,
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        textStyle: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'Poppins',
-                        ),
-                      ),
                       child: const Text('Explore Deal'),
                     ),
                   ),
@@ -898,8 +861,8 @@ class _InsightCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       width: double.infinity,
@@ -926,8 +889,8 @@ class _InsightCard extends StatelessWidget {
                 // Badge row
                 Row(
                   children: [
-                    const Icon(
-                      Icons.lightbulb_outline,
+                    const PhosphorIcon(
+                      PhosphorIconsRegular.lightbulb,
                       size: 14,
                       color: BxAppColors.primary,
                     ),
@@ -958,8 +921,8 @@ class _InsightCard extends StatelessWidget {
                 // Main text
                 Text(
                   'Looking for a quick escape?',
-                  style: textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSurface,
+                  style: textTheme.small.copyWith(
+                    color: colorScheme.cardForeground,
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                     fontFamily: 'Poppins',
@@ -968,7 +931,7 @@ class _InsightCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   'Check out weekend trips in UAE.',
-                  style: textTheme.bodySmall?.copyWith(
+                  style: textTheme.small.copyWith(
                     color: BxAppColors.primary,
                     fontSize: 12,
                     fontFamily: 'Poppins',
@@ -1029,13 +992,13 @@ class _AgencyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       width: 170,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -1095,7 +1058,7 @@ class _AgencyCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Text(
               agent.companyName ?? '',
-              style: textTheme.titleSmall?.copyWith(
+              style: textTheme.h4.copyWith(
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Poppins',
                 fontSize: 11,
@@ -1113,12 +1076,16 @@ class _AgencyCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.star, size: 14, color: Colors.amber),
+                const PhosphorIcon(
+                  PhosphorIconsFill.star,
+                  size: 14,
+                  color: Color(0xFFF59E0B),
+                ),
                 const SizedBox(width: 2),
                 Text(
                   agent.averageRating?.toStringAsFixed(1) ?? '0.0',
-                  style: textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSurface,
+                  style: textTheme.small.copyWith(
+                    color: colorScheme.cardForeground,
                     fontFamily: 'Poppins',
                   ),
                 ),
@@ -1130,21 +1097,8 @@ class _AgencyCard extends StatelessWidget {
           SizedBox(
             width: 100,
             height: 28,
-            child: ElevatedButton(
+            child: UnaButton(
               onPressed: onTap,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: BxAppColors.primary,
-                foregroundColor: Colors.white,
-                padding: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Poppins',
-                ),
-              ),
               child: const Text('View Agencie'),
             ),
           ),
@@ -1188,14 +1142,14 @@ class _RecommendedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
     return Container(
       width: double.infinity,
       height: 90,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: colorScheme.card,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -1240,7 +1194,7 @@ class _RecommendedCard extends StatelessWidget {
                 children: [
                   Text(
                     trip.name ?? '',
-                    style: textTheme.titleSmall?.copyWith(
+                    style: textTheme.h4.copyWith(
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Poppins',
                     ),
@@ -1250,17 +1204,21 @@ class _RecommendedCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.star, size: 14, color: Colors.amber),
+                      const PhosphorIcon(
+                        PhosphorIconsFill.star,
+                        size: 14,
+                        color: Color(0xFFF59E0B),
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         trip.rating?.toString() ?? '0',
-                        style: textTheme.bodySmall,
+                        style: textTheme.small,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         trip.reviewCount?.toString() ?? '0',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurface.withOpacity(0.5),
+                        style: textTheme.small.copyWith(
+                          color: colorScheme.cardForeground.withOpacity(0.5),
                         ),
                       ),
                     ],
@@ -1270,7 +1228,7 @@ class _RecommendedCard extends StatelessWidget {
                     trip.displayPrice != null
                         ? '\$${(trip.displayPrice! / 100).toStringAsFixed(0)}'
                         : '',
-                    style: textTheme.bodyMedium?.copyWith(
+                    style: textTheme.p.copyWith(
                       color: BxAppColors.primary,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Poppins',

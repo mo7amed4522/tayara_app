@@ -6,21 +6,22 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/presentation/bloc/bx_login_controller/bx_login_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxLoginWidgetTablet extends StatelessWidget {
   const BxLoginWidgetTablet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
+    return UnaScaffold(
+      backgroundColor: theme.colorScheme.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 48),
@@ -39,7 +40,7 @@ class BxLoginWidgetTablet extends StatelessWidget {
                 child: Text(
                   "Ready for your next adventure?",
                   style: TextStyle(
-                    color: colorScheme.onPrimary,
+                    color: colorScheme.primaryForeground,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -60,8 +61,8 @@ class BxLoginWidgetTablet extends StatelessWidget {
               Text(
                 "Welcome to Taiyara",
                 textAlign: TextAlign.center,
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: colorScheme.onBackground,
+                style: theme.textTheme.h2.copyWith(
+                  color: colorScheme.foreground,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -71,8 +72,8 @@ class BxLoginWidgetTablet extends StatelessWidget {
               Text(
                 "Discover amazing trips, compare trusted agencies, and book your next adventure in minutes.",
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colorScheme.onBackground.withOpacity(0.7),
+                style: theme.textTheme.p.copyWith(
+                  color: colorScheme.foreground.withOpacity(0.7),
                 ),
               ),
               const SizedBox(height: 40),
@@ -110,8 +111,8 @@ class BxLoginWidgetTablet extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Divider(
-                      color: colorScheme.onBackground.withOpacity(0.2),
+                    child: UnaDivider(
+                      color: colorScheme.foreground.withOpacity(0.2),
                     ),
                   ),
                   Padding(
@@ -119,14 +120,14 @@ class BxLoginWidgetTablet extends StatelessWidget {
                     child: Text(
                       'OR',
                       style: TextStyle(
-                        color: colorScheme.onBackground.withOpacity(0.6),
+                        color: colorScheme.foreground.withOpacity(0.6),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                   Expanded(
-                    child: Divider(
-                      color: colorScheme.onBackground.withOpacity(0.2),
+                    child: UnaDivider(
+                      color: colorScheme.foreground.withOpacity(0.2),
                     ),
                   ),
                 ],
@@ -174,13 +175,13 @@ class BxLoginWidgetTablet extends StatelessWidget {
                   Icon(
                     Icons.lock_outline,
                     size: 18,
-                    color: colorScheme.onBackground.withOpacity(0.5),
+                    color: colorScheme.foreground.withOpacity(0.5),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     "Secure login • Your data is protected",
                     style: TextStyle(
-                      color: colorScheme.onBackground.withOpacity(0.5),
+                      color: colorScheme.foreground.withOpacity(0.5),
                       fontSize: 13,
                     ),
                   ),
@@ -193,7 +194,7 @@ class BxLoginWidgetTablet extends StatelessWidget {
                 textAlign: TextAlign.center,
                 text: TextSpan(
                   style: TextStyle(
-                    color: colorScheme.onBackground.withOpacity(0.7),
+                    color: colorScheme.foreground.withOpacity(0.7),
                     fontSize: 13,
                   ),
                   children: [
@@ -233,13 +234,13 @@ class BxLoginWidgetTablet extends StatelessWidget {
     required String text,
     required VoidCallback onTap,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 420,
       height: 60,
       decoration: BoxDecoration(
         border: Border.all(
-          color: theme.colorScheme.onBackground.withOpacity(0.2),
+          color: theme.colorScheme.foreground.withOpacity(0.2),
         ),
         borderRadius: BorderRadius.circular(16),
       ),
@@ -256,7 +257,7 @@ class BxLoginWidgetTablet extends StatelessWidget {
               Text(
                 text,
                 style: TextStyle(
-                  color: theme.colorScheme.onBackground,
+                  color: theme.colorScheme.foreground,
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
                 ),

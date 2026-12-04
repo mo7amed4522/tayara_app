@@ -4,8 +4,11 @@
 // Architecture: Presentation Layer - Booking Detail Widget (Tablet)
 // Purpose: Tablet UI for booking detail screen — stub, no business logic
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'bx_booking_detail_widget_mobile.dart';
+
+import 'package:una/una.dart';
 
 class BxBookingDetailWidgetTablet extends StatelessWidget {
   final String status;
@@ -13,7 +16,7 @@ class BxBookingDetailWidgetTablet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return UnaScaffold(
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),

@@ -5,7 +5,7 @@
 // Purpose: BLoC for managing theme state and persistence
 
 import 'package:tayara/data/data_source/local/bx_shared_preferences_datasource.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 part 'bx_theme_controller_event.dart';

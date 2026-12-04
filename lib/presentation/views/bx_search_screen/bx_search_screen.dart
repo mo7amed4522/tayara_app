@@ -4,9 +4,9 @@
 // Architecture: Presentation Layer - Search Screen
 // Purpose: Screen that delegates to mobile/tablet search widgets
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tayara/core/responsive/bx_responsive_builder.dart';
+import 'package:una/una.dart';
 import 'package:tayara/domain/usecase/bx_custom_search_usecase.dart';
 import 'package:tayara/injection/bx_dependency_injector.dart';
 import 'package:tayara/presentation/bloc/bx_search_screen_controller/bx_search_screen_controller_bloc.dart';
@@ -28,12 +28,12 @@ class BxSearchScreen extends StatelessWidget {
         customSearchUsecase: BxDependencyInjector.instance
             .get<BxCustomSearchUsecase>(),
       )..add(const BxLoadSearch()),
-      child: Scaffold(
-        body: BxResponsiveBuilder(
-          mobileBuilder: (context) =>
-              BxSearchWidgetMobile(initialKeyword: initialKeyword),
-          tabletBuilder: (context) =>
-              BxSearchWidgetTablet(initialKeyword: initialKeyword),
+      child: UnaScaffold(
+        body: ResponsiveBuilder(
+          builder: (context, breakpoint) =>
+              breakpoint >= UnaTheme.of(context).breakpoints.sm
+              ? BxSearchWidgetTablet(initialKeyword: initialKeyword)
+              : BxSearchWidgetMobile(initialKeyword: initialKeyword),
         ),
       ),
     );

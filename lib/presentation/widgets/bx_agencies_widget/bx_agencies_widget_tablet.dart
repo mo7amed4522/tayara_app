@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Agencies Widget (Tablet)
 // Purpose: Tablet UI for agency profile screen
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/presentation/widgets/bx_agencies_widget/bx_agencies_widget_mobile.dart';
 
 class BxAgenciesWidgetTablet extends StatelessWidget {

@@ -4,15 +4,18 @@
 // Architecture: Presentation Layer - Sign Up Widget (Tablet)
 // Purpose: Tablet UI for sign up screen — Figma design, no business logic
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'bx_sign_up_widget_mobile.dart';
+
+import 'package:una/una.dart';
 
 class BxSignUpWidgetTablet extends StatelessWidget {
   const BxSignUpWidgetTablet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return UnaScaffold(
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),

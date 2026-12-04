@@ -4,7 +4,8 @@
 // Architecture: Presentation Layer - Booking Bottom Screen
 // Purpose: Tablet booking bottom screen implementation
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'bx_booking_bottom_screen_mobile.dart';
 
 class BxBookingBottomScreenTablet extends StatelessWidget {

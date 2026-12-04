@@ -6,27 +6,27 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tayara/core/theme/bx_app_colors.dart';
+import 'package:una/una.dart';
 
 class BxPaymentWidgetMobile extends StatelessWidget {
   const BxPaymentWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
+    final textTheme = UnaTheme.of(context).textTheme;
 
-    return Scaffold(
+    return UnaScaffold(
       backgroundColor: colorScheme.background,
-      appBar: AppBar(
+      appBar: UnaAppBar(
         title: Text(
           'Payment',
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: textTheme.h4.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: colorScheme.card,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -39,11 +39,11 @@ class BxPaymentWidgetMobile extends StatelessWidget {
             _orderRow(context, 'Trip', 'Bali Paradise 5D/4N'),
             _orderRow(context, 'Date', '15 Jan – 19 Jan 2026'),
             _orderRow(context, 'Travelers', '2 adults'),
-            const Divider(height: 24),
+            const UnaDivider(),
             _orderRow(context, 'Subtotal', '\$2,000'),
             _orderRow(context, 'Service Fee', '\$300'),
             _orderRow(context, 'Taxes', '\$200'),
-            const Divider(height: 24),
+            const UnaDivider(),
             _orderRow(context, 'Total', '\$2,500', isTotal: true),
             const SizedBox(height: 24),
             // Payment method
@@ -77,15 +77,8 @@ class BxPaymentWidgetMobile extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               height: 52,
-              child: ElevatedButton(
+              child: UnaButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: BxAppColors.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: const Text(
                   'Pay \$2,500',
                   style: TextStyle(
@@ -105,10 +98,8 @@ class BxPaymentWidgetMobile extends StatelessWidget {
   Widget _sectionTitle(BuildContext context, String title) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.bold,
-        fontFamily: 'lao-mn',
-      ),
+      style: UnaTheme.of(context).textTheme.h4
+          .copyWith(fontWeight: FontWeight.bold, fontFamily: 'lao-mn'),
     );
   }
 
@@ -118,7 +109,7 @@ class BxPaymentWidgetMobile extends StatelessWidget {
     String value, {
     bool isTotal = false,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -127,7 +118,9 @@ class BxPaymentWidgetMobile extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(isTotal ? 1.0 : 0.6),
+              color: colorScheme.cardForeground.withOpacity(
+                isTotal ? 1.0 : 0.6,
+              ),
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
               fontFamily: 'lao-mn',
             ),
@@ -135,7 +128,7 @@ class BxPaymentWidgetMobile extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              color: isTotal ? colorScheme.primary : colorScheme.onSurface,
+              color: isTotal ? colorScheme.primary : colorScheme.cardForeground,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
               fontSize: isTotal ? 18 : 14,
               fontFamily: 'lao-mn',
@@ -153,19 +146,19 @@ class BxPaymentWidgetMobile extends StatelessWidget {
     required String subtitle,
     required bool selected,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = UnaTheme.of(context).colorScheme;
     return InkWell(
       onTap: () {},
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: colorScheme.surface,
+          color: colorScheme.card,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: selected
                 ? BxAppColors.primary
-                : colorScheme.outline.withOpacity(0.2),
+                : colorScheme.border.withOpacity(0.2),
             width: selected ? 2 : 1,
           ),
         ),
@@ -175,7 +168,7 @@ class BxPaymentWidgetMobile extends StatelessWidget {
               icon,
               color: selected
                   ? BxAppColors.primary
-                  : colorScheme.onSurface.withOpacity(0.6),
+                  : colorScheme.cardForeground.withOpacity(0.6),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -184,7 +177,7 @@ class BxPaymentWidgetMobile extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    style: UnaTheme.of(context).textTheme.p.copyWith(
                       fontWeight: FontWeight.w500,
                       fontFamily: 'lao-mn',
                     ),
@@ -192,8 +185,8 @@ class BxPaymentWidgetMobile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurface.withOpacity(0.5),
+                    style: UnaTheme.of(context).textTheme.small.copyWith(
+                      color: colorScheme.cardForeground.withOpacity(0.5),
                       fontFamily: 'lao-mn',
                     ),
                   ),

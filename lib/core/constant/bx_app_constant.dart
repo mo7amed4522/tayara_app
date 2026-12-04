@@ -22,7 +22,7 @@ library;
 
 import 'package:tayara/domain/model/response/bx_login_user_response.dart';
 import 'package:tayara/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Holds asset paths for all images and animations used by the app.
 ///

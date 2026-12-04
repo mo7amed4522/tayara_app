@@ -5,7 +5,7 @@
 // Purpose: Define the auth interceptor for the application
 
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class BxErrorInterceptor extends Interceptor {
   @override

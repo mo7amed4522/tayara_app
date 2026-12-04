@@ -6,20 +6,21 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tayara/core/constant/bx_app_constant.dart';
 import 'package:tayara/core/routes/bx_app_routes.dart';
 import 'package:tayara/core/routes/bx_route_names.dart';
 import 'package:tayara/core/widgets/bx_custom_snack_bar.dart';
 import 'package:tayara/presentation/bloc/bx_login_controller/bx_login_controller_bloc.dart';
+import 'package:una/una.dart';
 
 class BxLoginWidgetMobile extends StatelessWidget {
   const BxLoginWidgetMobile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final colorScheme = theme.colorScheme;
 
     return BlocConsumer<BxLoginControllerBloc, BxLoginControllerState>(
@@ -41,8 +42,8 @@ class BxLoginWidgetMobile extends StatelessWidget {
       builder: (context, state) {
         final isLoading = state.status == BxLoginControllerStatus.loading;
 
-        return Scaffold(
-          backgroundColor: theme.scaffoldBackgroundColor,
+        return UnaScaffold(
+          backgroundColor: theme.colorScheme.background,
           body: Stack(
             children: [
               SafeArea(
@@ -74,7 +75,7 @@ class BxLoginWidgetMobile extends StatelessWidget {
                         child: Text(
                           "Ready for your next adventure ?",
                           style: TextStyle(
-                            color: colorScheme.onBackground,
+                            color: colorScheme.foreground,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -95,8 +96,8 @@ class BxLoginWidgetMobile extends StatelessWidget {
                       Text(
                         "Welcome to Taiyara",
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          color: colorScheme.onBackground,
+                        style: theme.textTheme.h3.copyWith(
+                          color: colorScheme.foreground,
                           fontWeight: FontWeight.bold,
                           fontFamily: 'lao-mn',
                         ),
@@ -109,8 +110,8 @@ class BxLoginWidgetMobile extends StatelessWidget {
                         child: Text(
                           "Discover amazing trips, compare trusted agencies, and book your next adventure in minutes.",
                           textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.onBackground.withOpacity(0.7),
+                          style: theme.textTheme.p.copyWith(
+                            color: colorScheme.foreground.withOpacity(0.7),
                             fontSize: 14,
                           ),
                         ),
@@ -153,8 +154,8 @@ class BxLoginWidgetMobile extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Divider(
-                              color: colorScheme.onBackground.withOpacity(0.2),
+                            child: UnaDivider(
+                              color: colorScheme.foreground.withOpacity(0.2),
                             ),
                           ),
                           Padding(
@@ -162,16 +163,14 @@ class BxLoginWidgetMobile extends StatelessWidget {
                             child: Text(
                               'OR',
                               style: TextStyle(
-                                color: colorScheme.onBackground.withOpacity(
-                                  0.6,
-                                ),
+                                color: colorScheme.foreground.withOpacity(0.6),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
                           Expanded(
-                            child: Divider(
-                              color: colorScheme.onBackground.withOpacity(0.2),
+                            child: UnaDivider(
+                              color: colorScheme.foreground.withOpacity(0.2),
                             ),
                           ),
                         ],
@@ -223,13 +222,13 @@ class BxLoginWidgetMobile extends StatelessWidget {
                           Icon(
                             Icons.lock_outline,
                             size: 16,
-                            color: colorScheme.onBackground.withOpacity(0.5),
+                            color: colorScheme.foreground.withOpacity(0.5),
                           ),
                           const SizedBox(width: 6),
                           Text(
                             "Secure login • Your data is protected",
                             style: TextStyle(
-                              color: colorScheme.onBackground.withOpacity(0.5),
+                              color: colorScheme.foreground.withOpacity(0.5),
                               fontSize: 12,
                             ),
                           ),
@@ -244,7 +243,7 @@ class BxLoginWidgetMobile extends StatelessWidget {
                           textAlign: TextAlign.center,
                           text: TextSpan(
                             style: TextStyle(
-                              color: colorScheme.onBackground.withOpacity(0.7),
+                              color: colorScheme.foreground.withOpacity(0.7),
                               fontSize: 12,
                             ),
                             children: [
@@ -281,7 +280,7 @@ class BxLoginWidgetMobile extends StatelessWidget {
                 const Positioned.fill(
                   child: ColoredBox(
                     color: Colors.black26,
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(child: UnaSpinner()),
                   ),
                 ),
             ],
@@ -299,7 +298,7 @@ class BxLoginWidgetMobile extends StatelessWidget {
     required VoidCallback onTap,
     bool enabled = true,
   }) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Opacity(
       opacity: enabled ? 1 : 0.5,
       child: Container(
@@ -307,7 +306,7 @@ class BxLoginWidgetMobile extends StatelessWidget {
         height: 56,
         decoration: BoxDecoration(
           border: Border.all(
-            color: theme.colorScheme.onBackground.withOpacity(0.2),
+            color: theme.colorScheme.foreground.withOpacity(0.2),
           ),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -325,7 +324,7 @@ class BxLoginWidgetMobile extends StatelessWidget {
                 Text(
                   text,
                   style: TextStyle(
-                    color: theme.colorScheme.onBackground,
+                    color: theme.colorScheme.foreground,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

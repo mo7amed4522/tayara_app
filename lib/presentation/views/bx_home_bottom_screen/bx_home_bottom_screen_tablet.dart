@@ -4,7 +4,7 @@
 // Architecture: Presentation Layer - Bx Home Bottom Screen
 // Purpose: Tablet home bottom screen implementation
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BxHomeBottomScreenTablet extends StatelessWidget {
   const BxHomeBottomScreenTablet({super.key});
